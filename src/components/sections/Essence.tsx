@@ -18,7 +18,7 @@ import { Decor } from "@/components/ui/Decor";
 import { Botanical } from "@/components/ui/Botanical";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
 import { image } from "@/content/media";
-import { essence } from "@/content/site";
+import { useContent } from "@/i18n/LocaleProvider";
 
 import decorDrawing from "@/assets/decor-decoration-drawing-svgrepo-com.svg";
 import rightLeaf from "@/assets/decor/colored_leaf.jpeg";
@@ -32,6 +32,7 @@ import rightLeaf from "@/assets/decor/colored_leaf.jpeg";
  */
 export function Essence() {
   const scope = useRef<HTMLDivElement>(null);
+  const { essence, ui } = useContent();
   const walkway = image("palm-walkway");
   const porthole = image("entrance-sign");
 
@@ -41,6 +42,7 @@ export function Essence() {
       scroll: true,
     });
 
+    reveal(".essence-eyebrow", { scroll: true });
     reveal(".essence-body", { stagger: STAGGER.base, scroll: true });
     reveal(".essence-stat", { stagger: STAGGER.tight, scroll: true });
 
@@ -109,7 +111,7 @@ export function Essence() {
             </span>
 
             <div className="relative">
-              <Eyebrow index="01" data-reveal>
+              <Eyebrow index="01" className="essence-eyebrow" data-reveal>
                 {essence.eyebrow}
               </Eyebrow>
 
@@ -186,7 +188,7 @@ export function Essence() {
             <figcaption className="mt-4 flex items-baseline justify-between gap-6 font-sans text-[0.65rem] uppercase tracking-[0.22em] text-stone lg:mt-14">
               <span>{essence.caption}</span>
               <span aria-hidden className="hidden sm:block">
-                Fig. 01
+                {ui.essence.figure}
               </span>
             </figcaption>
           </figure>

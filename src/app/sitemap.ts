@@ -1,29 +1,38 @@
 import type { MetadataRoute } from "next";
 
-import { site, villas } from "@/content/site";
+import { site } from "@/content/site";
+import { localePath, locales } from "@/i18n/config";
 
-/** All indexable routes, for /sitemap.xml. */
+const PAGES: { path: string; priority: number }[] = [
+  { path: "/", priority: 1 },
+  { path: "/villas", priority: 0.9 },
+  { path: "/experiences", priority: 0.8 },
+  { path: "/tamarindo", priority: 0.8 },
+  { path: "/faq", priority: 0.6 },
+  { path: "/terms", priority: 0.4 },
+  { path: "/privacy", priority: 0.4 },
+  { path: "/accessibility", priority: 0.4 },
+];
+
+/**
+ * All indexable routes, for /sitemap.xml — every page in both languages, each
+ * entry listing its counterpart so search engines pair them up.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = site.url;
   const now = new Date();
+  const url = (path: string) => `${site.url}${path === "/" ? "" : path}`;
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: `${base}`, priority: 1 },
-    { url: `${base}/villas`, priority: 0.9 },
-    { url: `${base}/experiences`, priority: 0.8 },
-    { url: `${base}/reservation`, priority: 0.9 },
-    { url: `${base}/faq`, priority: 0.6 },
-    { url: `${base}/terms`, priority: 0.4 },
-    { url: `${base}/privacy`, priority: 0.4 },
-    { url: `${base}/accessibility`, priority: 0.4 },
-  ].map((p) => ({ ...p, lastModified: now, changeFrequency: "monthly" }));
-
-  const villaPages: MetadataRoute.Sitemap = villas.map((v) => ({
-    url: `${base}/villas/${v.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...villaPages];
+  return PAGES.flatMap(({ path, priority }) =>
+    locales.map((locale) => ({
+      url: url(localePath(locale, path)),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority,
+      alternates: {
+        languages: Object.fromEntries(
+          locales.map((l) => [l, url(localePath(l, path))]),
+        ),
+      },
+    })),
+  );
 }

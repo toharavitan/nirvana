@@ -5,20 +5,8 @@ import { enUS, es } from "react-day-picker/locale";
 import type { DateRange } from "react-day-picker";
 
 import { Calendar } from "@/components/ui/calendar";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-type Locale = "en" | "es";
-
-const STRINGS: Record<Locale, { label: string; placeholder: string }> = {
-  en: { label: "Your dates", placeholder: "Select your arrival and departure" },
-  es: { label: "Tus fechas", placeholder: "Selecciona llegada y salida" },
-};
+import { localeTags, type Locale } from "@/i18n/config";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
 // Mirrors Inquiry's own LABEL token. Duplicated rather than imported so this
 // component has no dependency on the section that happens to host it.
@@ -36,7 +24,7 @@ function toISODate(date?: Date): string {
 
 function formatRange(range: DateRange | undefined, locale: Locale): string {
   if (!range?.from) return "";
-  const fmt = new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-US", {
+  const fmt = new Intl.DateTimeFormat(localeTags[locale].intl, {
     month: "short",
     day: "numeric",
   });
@@ -49,15 +37,14 @@ function formatRange(range: DateRange | undefined, locale: Locale): string {
 /**
  * Replaces the two separate "Arriving" / "Leaving" date inputs with a single
  * range picker — a stay is one decision, not two fields that happen to
- * bracket it. Bilingual because a Tamarindo villa's guest list isn't
- * English-only, and a hidden guest shouldn't have to guess month names in a
- * language they don't read.
+ * bracket it. Month and day names follow the site's language.
  *
  * Still submits as plain `arrival` / `departure` strings via hidden inputs,
  * so Inquiry's existing FormData handling needed no changes.
  */
 export function ReservationCalendar() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const locale = useLocale();
+  const t = useContent().ui.calendar;
   const [range, setRange] = useState<DateRange | undefined>(undefined);
   const [wide, setWide] = useState(false);
 
@@ -69,23 +56,9 @@ export function ReservationCalendar() {
     return () => query.removeEventListener("change", update);
   }, []);
 
-  const t = STRINGS[locale];
-
   return (
     <div className="inquiry-field" data-reveal>
-      <div className="flex items-center justify-between gap-4">
-        <label className={LABEL}>{t.label}</label>
-
-        <Select value={locale} onValueChange={(value) => setLocale(value as Locale)}>
-          <SelectTrigger className="h-auto w-[4.5rem] shrink-0 border-bone/25 py-0.5 text-[0.65rem] uppercase tracking-[0.15em] text-bone/60">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end">
-            <SelectItem value="en">EN</SelectItem>
-            <SelectItem value="es">ES</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <label className={LABEL}>{t.label}</label>
 
       <p className="mt-2 min-h-6 font-sans text-base font-light text-bone">
         {range?.from ? (

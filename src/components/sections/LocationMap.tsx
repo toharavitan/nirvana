@@ -7,6 +7,7 @@ import { reveal, textReveal, useGSAPAnimation } from "@leadstrikes/motion-engine
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Headline } from "@/components/ui/Typography";
 import { site } from "@/content/site";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
 // The property's address (Plus Code + street), pinned by Google, plus its
 // decoded coordinates — Street View needs coordinates, not an address query.
@@ -14,7 +15,8 @@ const QUERY = encodeURIComponent(site.location.mapQuery);
 const { latitude: LAT, longitude: LNG } = site.location;
 
 // Classic Google Maps embeds — no API key required.
-const MAP_SRC = `https://maps.google.com/maps?q=${QUERY}&z=17&hl=en&output=embed`;
+const mapSrc = (lang: string) =>
+  `https://maps.google.com/maps?q=${QUERY}&z=17&hl=${lang}&output=embed`;
 const STREETVIEW_SRC = `https://maps.google.com/maps?layer=c&cbll=${LAT},${LNG}&cbp=11,0,0,0,0&output=svembed`;
 const OPEN_IN_MAPS = `https://www.google.com/maps/search/?api=1&query=${QUERY}`;
 
@@ -38,6 +40,8 @@ type View = "map" | "street";
  */
 export function LocationMap() {
   const scope = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
+  const { map } = useContent();
   const [view, setView] = useState<View>("map");
   const [loaded, setLoaded] = useState(false);
 
@@ -70,9 +74,9 @@ export function LocationMap() {
       <Container width="wide">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <Eyebrow index="—">Find us</Eyebrow>
+            <Eyebrow index="—">{map.eyebrow}</Eyebrow>
             <Headline accent={1} className="map-headline mt-6 text-ink">
-              On the map.
+              {map.headline}
             </Headline>
           </div>
 
@@ -80,13 +84,13 @@ export function LocationMap() {
           {loaded ? (
             <div
               role="tablist"
-              aria-label="Map view"
+              aria-label={map.viewLabel}
               className="inline-flex shrink-0 self-start border hairline sm:self-auto"
             >
               {(
                 [
-                  ["map", "Map"],
-                  ["street", "Street View"],
+                  ["map", map.mapTab],
+                  ["street", map.streetTab],
                 ] as const
               ).map(([value, label]) => (
                 <button
@@ -114,11 +118,9 @@ export function LocationMap() {
               <iframe
                 key={view}
                 title={
-                  view === "map"
-                    ? "Map of Nirvana Villas, Tamarindo"
-                    : "Street view near Nirvana Villas, Tamarindo"
+                  view === "map" ? map.mapTitle : map.streetTitle
                 }
-                src={view === "map" ? MAP_SRC : STREETVIEW_SRC}
+                src={view === "map" ? mapSrc(locale) : STREETVIEW_SRC}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -128,15 +130,14 @@ export function LocationMap() {
               // Consent placeholder — no Google request is made until the click.
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
                 <p className="max-w-md font-sans text-[0.78rem] leading-relaxed tracking-[0.04em] text-clay">
-                  The interactive map is served by Google Maps, which may set its
-                  own cookies. Load it to see the location on the map.
+                  {map.consent}
                 </p>
                 <button
                   type="button"
                   onClick={loadMap}
                   className="inline-flex items-center gap-2 bg-ink px-6 py-3 font-sans text-[0.65rem] uppercase tracking-[0.2em] text-bone transition-opacity hover:opacity-90"
                 >
-                  Load the map
+                  {map.load}
                 </button>
                 <a
                   href={OPEN_IN_MAPS}
@@ -144,7 +145,7 @@ export function LocationMap() {
                   rel="noopener noreferrer"
                   className="font-sans text-[0.62rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
                 >
-                  Or open in Google Maps ↗
+                  {map.openFallback} ↗
                 </a>
               </div>
             )}
@@ -158,7 +159,7 @@ export function LocationMap() {
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
           >
-            Open in Google Maps
+            {map.open}
             <span aria-hidden>↗</span>
           </a>
         ) : null}

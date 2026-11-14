@@ -13,7 +13,7 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Lead } from "@/components/ui/Typography";
-import { location } from "@/content/site";
+import { useContent } from "@/i18n/LocaleProvider";
 
 import rainforestFalls from "@/assets/decor/etienne-delorieux-e5sp18O40yA-unsplash.jpg";
 
@@ -27,6 +27,7 @@ import rainforestFalls from "@/assets/decor/etienne-delorieux-e5sp18O40yA-unspla
  */
 export function Location() {
   const scope = useRef<HTMLDivElement>(null);
+  const { location, ui } = useContent();
 
   useGSAPAnimation(() => {
     // Continuous across the section rather than a one-shot entrance: the drift
@@ -45,7 +46,7 @@ export function Location() {
       <div className="absolute inset-0 overflow-hidden">
         <Image
           src={rainforestFalls}
-          alt="A misty green forested valley"
+          alt={ui.location.imageAlt}
           fill
           sizes="100vw"
           className="location-image object-cover"

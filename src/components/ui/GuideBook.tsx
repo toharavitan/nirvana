@@ -3,6 +3,9 @@
 import HTMLFlipBook from "react-pageflip";
 import { forwardRef, useEffect, useRef, useState } from "react";
 
+import { fill } from "@/i18n/config";
+import { useContent } from "@/i18n/LocaleProvider";
+
 /** A flip-book: rasterised pages in /public + a downloadable source. */
 export interface Book {
   title: string;
@@ -77,6 +80,7 @@ export function GuideBook({
   /** 0-based page index to open on. */
   initialPage?: number;
 }) {
+  const t = useContent().ui.guideBook;
   const src = (n: number) =>
     `${book.pathBase}${String(n).padStart(2, "0")}.webp`;
   const PAGES = Array.from({ length: book.pageCount }, (_, i) => i + 1);
@@ -178,7 +182,7 @@ export function GuideBook({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${book.title} — flip-through guide`}
+      aria-label={fill(t.dialogLabel, { title: book.title })}
       data-lenis-prevent
       className="fixed inset-0 z-[200] flex flex-col overscroll-contain bg-ink/90 backdrop-blur-sm"
     >
@@ -195,7 +199,7 @@ export function GuideBook({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close guide"
+          aria-label={t.close}
           className="-mr-1 shrink-0 rounded-full p-2 text-bone/70 transition-colors hover:text-bone"
         >
           <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
@@ -208,7 +212,7 @@ export function GuideBook({
       <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2 sm:px-6">
         <button
           type="button"
-          aria-label="Close guide"
+          aria-label={t.close}
           onClick={onClose}
           tabIndex={-1}
           className="absolute inset-0 cursor-default"
@@ -255,7 +259,7 @@ export function GuideBook({
                 <Leaf
                   key={n}
                   src={src(n)}
-                  alt={`${book.title} — page ${n}`}
+                  alt={fill(t.pageAlt, { title: book.title, n })}
                   eager={n <= 4}
                 />
               ))}
@@ -270,7 +274,7 @@ export function GuideBook({
           type="button"
           onClick={() => flip(-1)}
           disabled={atStart}
-          aria-label="Previous page"
+          aria-label={t.previous}
           className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-teak hover:bg-teak hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
         >
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
@@ -286,7 +290,7 @@ export function GuideBook({
           type="button"
           onClick={() => flip(1)}
           disabled={atEnd}
-          aria-label="Next page"
+          aria-label={t.next}
           className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-teak hover:bg-teak hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
         >
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
@@ -300,7 +304,7 @@ export function GuideBook({
           rel="noopener noreferrer"
           className="ml-2 hidden font-sans text-[0.65rem] uppercase tracking-[0.22em] text-teak-light transition-colors hover:text-bone sm:inline"
         >
-          Download PDF ↗
+          {t.download} ↗
         </a>
       </div>
     </div>

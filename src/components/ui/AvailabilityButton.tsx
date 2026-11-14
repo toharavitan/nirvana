@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
+
+import { useContent } from "@/i18n/LocaleProvider";
 
 import {
   DURATION,
@@ -22,6 +23,7 @@ import {
  */
 export function AvailabilityButton() {
   const scope = useRef<HTMLDivElement>(null);
+  const { site, ui } = useContent();
 
   useGSAPAnimation(() => {
     fadeIn(".avail-icon", {
@@ -40,16 +42,20 @@ export function AvailabilityButton() {
 
   return (
     <div ref={scope}>
-      <Link
-        href="/reservation"
-        aria-label="Check availability"
+      {/* The reservation page is off for now, so availability is checked on
+          the Airbnb listing — the same place "Book your stay" goes. */}
+      <a
+        href={site.contact.airbnb}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={ui.availability.label}
         className="group flex cursor-pointer items-center gap-3"
       >
         <span
           className="avail-label hidden rounded-full border border-ink/10 bg-bone py-3 px-5 font-sans text-[0.68rem] uppercase tracking-[0.2em] text-ink shadow-[0_8px_30px_rgba(20,25,26,0.18)] transition-transform duration-300 group-hover:-translate-x-0.5 sm:block"
           data-reveal
         >
-          Check availability
+          {ui.availability.label}
         </span>
 
         <span
@@ -69,7 +75,7 @@ export function AvailabilityButton() {
             <path d="M16 3v4M8 3v4M3.5 11h17" />
           </svg>
         </span>
-      </Link>
+      </a>
     </div>
   );
 }

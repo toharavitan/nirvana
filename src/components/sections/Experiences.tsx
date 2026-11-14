@@ -16,7 +16,8 @@ import {
 import { Container } from "@/components/ui/Container";
 import { Botanical } from "@/components/ui/Botanical";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
-import { experiences, guide, site } from "@/content/site";
+import { fill } from "@/i18n/config";
+import { useContent } from "@/i18n/LocaleProvider";
 
 // The flip engine touches the DOM at load, so the book is client-only and
 // mounted only once opened.
@@ -40,6 +41,7 @@ import botanicalVine from "@/assets/decor/botanical-vine.jpg";
  */
 export function Experiences() {
   const scope = useRef<HTMLDivElement>(null);
+  const { experiences, guide, site, ui } = useContent();
 
   // The guide book: null when closed, otherwise the 0-based page to open on.
   const [bookPage, setBookPage] = useState<number | null>(null);
@@ -50,7 +52,7 @@ export function Experiences() {
   // pre-filled — the same number the floating action uses.
   const waNumber = site.contact.whatsapp.replace(/\D/g, "");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-    "Hello! We'd love the Nirvana Concierge's help planning experiences for our stay.",
+    ui.experiences.whatsappMessage,
   )}`;
 
   useGSAPAnimation(() => {
@@ -148,7 +150,7 @@ export function Experiences() {
             <figure className="experiences-map will-change-transform lg:col-span-7 lg:-my-8 lg:justify-self-end">
               <Image
                 src={costaRicaMap}
-                alt="Map of the Republic of Costa Rica, drawn in 1889"
+                alt={ui.experiences.mapAlt}
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 // A real paper shadow, not a box-shadow. box-shadow follows the
                 // element's rectangle, so it boxed the torn, transparent edges.
@@ -179,7 +181,7 @@ export function Experiences() {
                       <button
                         type="button"
                         onClick={() => openGuide(item.page)}
-                        aria-label={`${item.name} — open in the guide`}
+                        aria-label={fill(ui.experiences.openInGuide, { name: item.name })}
                         className="cursor-pointer rounded-full border border-ink/15 px-5 py-2.5 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-clay transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone"
                       >
                         {item.name}

@@ -12,6 +12,7 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Headline } from "@/components/ui/Typography";
+import { useContent } from "@/i18n/LocaleProvider";
 
 import signpost from "@/assets/decor/cr-signpost.jpg";
 import sloth from "@/assets/decor/cr-sloth.jpg";
@@ -19,13 +20,8 @@ import waterfall from "@/assets/decor/cr-waterfall.jpg";
 import surfboards from "@/assets/decor/cr-surfboards.jpg";
 import beach from "@/assets/decor/cr-beach.jpg";
 
-const PHOTOS: { src: StaticImageData; caption: string }[] = [
-  { src: signpost, caption: "In town" },
-  { src: sloth, caption: "The wildlife" },
-  { src: waterfall, caption: "Waterfalls" },
-  { src: surfboards, caption: "The surf" },
-  { src: beach, caption: "The Pacific" },
-];
+// In the same order as `moments.captions` in content/site.ts.
+const PHOTOS: StaticImageData[] = [signpost, sloth, waterfall, surfboards, beach];
 
 /**
  * A horizontal strip of Tamarindo moments — a breath of the place between the
@@ -33,6 +29,7 @@ const PHOTOS: { src: StaticImageData; caption: string }[] = [
  */
 export function Moments() {
   const scope = useRef<HTMLDivElement>(null);
+  const { moments } = useContent();
 
   useGSAPAnimation(() => {
     const cleanup = textReveal(".moments-headline", { split: "lines", scroll: true });
@@ -44,9 +41,9 @@ export function Moments() {
     <section ref={scope} className="bg-bone py-24 sm:py-32">
       <Container width="wide">
         <div className="max-w-2xl">
-          <Eyebrow index="—">Tamarindo</Eyebrow>
+          <Eyebrow index="—">{moments.eyebrow}</Eyebrow>
           <Headline accent={2} className="moments-headline mt-6 text-ink">
-            A few moments.
+            {moments.headline}
           </Headline>
         </div>
       </Container>
@@ -55,14 +52,14 @@ export function Moments() {
           right edge to invite the sideways scroll. */}
       <div className="mt-12 overflow-x-auto sm:mt-16">
         <ul className="flex gap-3 px-6 sm:gap-4 sm:px-10 lg:px-[max(2.5rem,calc((100vw-100rem)/2+2.5rem))]">
-          {PHOTOS.map((photo) => (
+          {PHOTOS.map((src, i) => (
             <li
-              key={photo.caption}
+              key={src.src}
               className="moment-tile group relative aspect-[3/4] w-56 shrink-0 overflow-hidden bg-limestone sm:w-64 lg:w-72"
             >
               <Image
-                src={photo.src}
-                alt={photo.caption}
+                src={src}
+                alt={moments.captions[i]}
                 fill
                 sizes="288px"
                 className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
@@ -72,7 +69,7 @@ export function Moments() {
                 className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent"
               />
               <span className="absolute bottom-4 left-4 font-sans text-[0.62rem] uppercase tracking-[0.22em] text-bone">
-                {photo.caption}
+                {moments.captions[i]}
               </span>
             </li>
           ))}

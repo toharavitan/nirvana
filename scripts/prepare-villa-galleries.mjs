@@ -27,7 +27,7 @@ if (!SOURCE_ROOT) {
 /** Source folder name (as delivered) → villa slug on the site. */
 const SOURCES = [
   { dir: "casa 1 web", slug: "villa-01" },
-  { dir: "2do complejo web", slug: "villa-02" },
+  { dir: "2do complejo web", slug: "almendro" },
   { dir: "3", slug: "villa-03" },
   { dir: "4", slug: "villa-04" },
   { dir: "5", slug: "villa-05" },

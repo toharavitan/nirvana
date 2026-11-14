@@ -150,17 +150,28 @@ const VILLA_GALLERIES = new Map(
 );
 
 /**
+ * Photos left out of a villa's gallery, by their NN.webp number. Kept here
+ * rather than deleted so re-running the gallery script can't bring them back,
+ * and so every other photo keeps its number.
+ */
+const HIDDEN_PHOTOS: Record<string, number[]> = {
+  "villa-01": [4, 5],
+};
+
+/**
  * The photographs for one villa, as delivered by the client and encoded by
- * `scripts/prepare-villa-galleries.mjs`. Alt text is generic per villa — the
- * set is one villa's rooms, pool and terraces — which is enough for assistive
- * tech without a hand-written line per frame. Returns [] for a villa with no
- * gallery yet (e.g. Almendro), so callers can fall back to the shared set.
+ * `scripts/prepare-villa-galleries.mjs`, minus any in HIDDEN_PHOTOS. Alt text
+ * is generic per villa — the set is one villa's rooms, pool and terraces —
+ * which is enough for assistive tech without a hand-written line per frame.
+ * Returns [] for a villa with no gallery yet (e.g. Villa 02), so callers can
+ * fall back to the shared set.
  */
 export function villaGallery(slug: string, label: string): SiteImage[] {
   const entry = VILLA_GALLERIES.get(slug);
   if (!entry) return [];
 
-  return entry.images.map((img, i) => ({
+  const hidden = new Set(HIDDEN_PHOTOS[slug] ?? []);
+  return entry.images.filter((_, i) => !hidden.has(i + 1)).map((img, i) => ({
     src: img.src,
     width: img.width,
     height: img.height,
@@ -178,7 +189,7 @@ export function villaGallery(slug: string, label: string): SiteImage[] {
  */
 const VILLA_CHAPTERS: Record<string, [number, number][]> = {
   "villa-01": [[7, 14], [29, 30], [26, 27], [32, 37]],
-  "villa-02": [[8, 21], [34, 33], [39, 37], [45, 44]],
+  "almendro": [[8, 21], [34, 33], [39, 37], [45, 44]],
   "villa-03": [[9, 27], [18, 36], [16, 17], [15, 3]],
   "villa-04": [[11, 6], [33, 32], [21, 22], [2, 3]],
   "villa-05": [[4, 8], [18, 19], [16, 17], [22, 23]],
@@ -189,7 +200,7 @@ const CHAPTER_ROOM = ["bedroom", "living room", "kitchen", "pool"] as const;
 
 /**
  * The curated main + detail photo for each room chapter of a villa. Returns []
- * for a villa with no curated map (e.g. Almendro), so the section falls back to
+ * for a villa with no curated map (e.g. Villa 02), so the section falls back to
  * the shared house images.
  */
 export function villaChapters(

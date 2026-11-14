@@ -7,7 +7,8 @@ import {
   type ComponentPropsWithoutRef,
 } from "react";
 
-import { reviews } from "@/content/site";
+import { fill } from "@/i18n/config";
+import { useContent } from "@/i18n/LocaleProvider";
 
 /** A row of five filled marks, the rating rendered rather than described. */
 function Stars({ className = "" }: { className?: string }) {
@@ -35,6 +36,8 @@ export function ReviewsDialog({
   ...rest
 }: ComponentPropsWithoutRef<"button">) {
   const [open, setOpen] = useState(false);
+  const { reviews, ui } = useContent();
+  const t = ui.reviews;
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -74,7 +77,7 @@ export function ReviewsDialog({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Guest reviews — rated ${reviews.rating} from ${reviews.count} stays`}
+          aria-label={fill(t.dialogLabel, { rating: reviews.rating, count: reviews.count })}
           className="fixed inset-0 z-[200] flex items-end justify-center p-0 sm:items-center sm:p-6"
         >
           <div
@@ -100,7 +103,7 @@ export function ReviewsDialog({
                   </span>
                   <Stars className="text-teak" />
                   <span className="font-sans text-sm font-light text-clay">
-                    {reviews.badge} · {reviews.count} reviews
+                    {reviews.badge} · {fill(t.countLabel, { count: reviews.count })}
                   </span>
                 </div>
                 <p className="mt-2 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-stone">
@@ -111,7 +114,7 @@ export function ReviewsDialog({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close reviews"
+                aria-label={t.close}
                 className="-mr-2 shrink-0 rounded-full p-2 text-clay transition-colors hover:text-ink"
               >
                 <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
@@ -134,6 +137,11 @@ export function ReviewsDialog({
               data-lenis-prevent
               className="overflow-y-auto overscroll-contain px-6 py-6 sm:px-10 sm:py-8"
             >
+              {t.originalLanguage ? (
+                <p className="mb-6 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-stone">
+                  {t.originalLanguage}
+                </p>
+              ) : null}
               <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                 {reviews.items.map((review) => (
                   <li
@@ -141,7 +149,7 @@ export function ReviewsDialog({
                     className="border-t hairline pt-5"
                   >
                     <Stars className="text-sm text-teak" />
-                    <p className="mt-3 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
+                    <p lang="en" className="mt-3 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
                       {review.text}
                     </p>
                     <p className="mt-4 font-display text-lg font-light text-ink">
@@ -163,7 +171,7 @@ export function ReviewsDialog({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 font-sans text-[0.7rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
               >
-                Read all {reviews.count} reviews on Airbnb
+                {fill(t.readAll, { count: reviews.count })}
                 <span aria-hidden>↗</span>
               </a>
             </footer>

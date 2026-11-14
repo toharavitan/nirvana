@@ -11,7 +11,7 @@ import {
   useGSAPAnimation,
 } from "@leadstrikes/motion-engine";
 
-import { site } from "@/content/site";
+import { useContent } from "@/i18n/LocaleProvider";
 
 /**
  * The faster of the two persistent actions: WhatsApp is the working booking
@@ -29,6 +29,7 @@ import { site } from "@/content/site";
  */
 export function WhatsAppButton() {
   const scope = useRef<HTMLDivElement>(null);
+  const { site, ui } = useContent();
 
   useGSAPAnimation(() => {
     // Lands between the calendar's icon (2.2s) and its label (3.2s), so the
@@ -73,7 +74,7 @@ export function WhatsAppButton() {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${site.contact.whatsappLabel} Message us on WhatsApp`}
+        aria-label={`${site.contact.whatsappLabel} ${ui.whatsapp.messageUs}`}
         className="group relative flex items-center"
       >
         <span

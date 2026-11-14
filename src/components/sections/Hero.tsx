@@ -13,7 +13,7 @@ import {
 import { ScrollVideo } from "@/components/motion/ScrollVideo";
 import { Container } from "@/components/ui/Container";
 import { VIDEO } from "@/content/media";
-import { hero, site, threshold } from "@/content/site";
+import { useContent } from "@/i18n/LocaleProvider";
 
 /**
  * The opening move, unbroken.
@@ -28,6 +28,7 @@ import { hero, site, threshold } from "@/content/site";
 export function Hero() {
   const scope = useRef<HTMLDivElement>(null);
   const scrollTo = useScrollTo();
+  const { hero, site, threshold } = useContent();
 
   useGSAPAnimation(() => {
     // Entrance only — the scroll-linked behaviour belongs to ScrollVideo. The

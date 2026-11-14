@@ -15,7 +15,7 @@ import { Container } from "@/components/ui/Container";
 import { ReviewsDialog } from "@/components/ui/ReviewsDialog";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
 import { image } from "@/content/media";
-import { inquiry, site, villas } from "@/content/site";
+import { useContent } from "@/i18n/LocaleProvider";
 import { ReservationCalendar } from "./ReservationCalendar";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -33,6 +33,9 @@ const FIELD =
 const LABEL =
   "block font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/50";
 
+// Mirrors the server's check in app/api/inquiry/route.ts.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /**
  * The conversion moment, and the last thing on the page.
  *
@@ -43,6 +46,8 @@ const LABEL =
 export function Inquiry() {
   const scope = useRef<HTMLDivElement>(null);
   const backdrop = image("pool-dusk");
+  const { inquiry, site, villas, ui } = useContent();
+  const t = ui.inquiry;
 
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -66,6 +71,16 @@ export function Inquiry() {
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
 
+    // The same checks the server makes, here first so the message can be in
+    // the visitor's language (the API's own errors are English-only).
+    const name = String(payload.name ?? "").trim();
+    const email = String(payload.email ?? "").trim();
+    if (name.length < 2 || !EMAIL.test(email)) {
+      setError(name.length < 2 ? t.errorName : t.errorEmail);
+      setStatus("error");
+      return;
+    }
+
     try {
       const response = await fetch("/api/inquiry", {
         method: "POST",
@@ -79,7 +94,7 @@ export function Inquiry() {
       };
 
       if (!response.ok || !result.received) {
-        setError(result.error ?? "Something went wrong. Please try again.");
+        setError(t.errorGeneric);
         setStatus("error");
         return;
       }
@@ -87,9 +102,7 @@ export function Inquiry() {
       form.reset();
       setStatus("sent");
     } catch {
-      setError(
-        "We couldn't reach the server. Please check your connection and try again.",
-      );
+      setError(t.errorNetwork);
       setStatus("error");
     }
   }
@@ -157,7 +170,7 @@ export function Inquiry() {
                 <div className="grid gap-10 sm:grid-cols-2">
                   <div className="inquiry-field" data-reveal>
                     <label className={LABEL} htmlFor="name">
-                      Name
+                      {t.name}
                     </label>
                     <input
                       id="name"
@@ -166,13 +179,13 @@ export function Inquiry() {
                       required
                       autoComplete="name"
                       className={FIELD}
-                      placeholder="Your name"
+                      placeholder={t.namePlaceholder}
                     />
                   </div>
 
                   <div className="inquiry-field" data-reveal>
                     <label className={LABEL} htmlFor="email">
-                      Email
+                      {t.email}
                     </label>
                     <input
                       id="email"
@@ -181,14 +194,14 @@ export function Inquiry() {
                       required
                       autoComplete="email"
                       className={FIELD}
-                      placeholder="you@example.com"
+                      placeholder={t.emailPlaceholder}
                     />
                   </div>
                 </div>
 
                 <div className="inquiry-field" data-reveal>
                   <label className={LABEL} htmlFor="villa">
-                    Villa
+                    {t.villa}
                   </label>
                   <div className="relative">
                     <select
@@ -198,14 +211,15 @@ export function Inquiry() {
                       className={`${FIELD} cursor-pointer appearance-none pr-8 [&>option]:bg-bone [&>option]:text-ink`}
                     >
                       <option value="" disabled>
-                        Which villa would you like?
+                        {t.villaPlaceholder}
                       </option>
                       {villas.map((v) => (
                         <option key={v.slug} value={v.name}>
                           {v.name}
                         </option>
                       ))}
-                      <option value="Not sure yet">Not sure yet</option>
+                      {/* The value stays English: it is what the booking team receives. */}
+                      <option value="Not sure yet">{t.notSure}</option>
                     </select>
                     <span
                       aria-hidden
@@ -220,7 +234,7 @@ export function Inquiry() {
 
                 <div className="inquiry-field" data-reveal>
                   <label className={LABEL} htmlFor="guests">
-                    Guests
+                    {t.guests}
                   </label>
                   <input
                     id="guests"
@@ -229,20 +243,20 @@ export function Inquiry() {
                     min={1}
                     max={30}
                     className={FIELD}
-                    placeholder="How many of you?"
+                    placeholder={t.guestsPlaceholder}
                   />
                 </div>
 
                 <div className="inquiry-field" data-reveal>
                   <label className={LABEL} htmlFor="message">
-                    Anything else
+                    {t.message}
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     rows={3}
                     className={`${FIELD} resize-none`}
-                    placeholder="Occasion, questions, anything we should know"
+                    placeholder={t.messagePlaceholder}
                   />
                 </div>
 
@@ -265,7 +279,7 @@ export function Inquiry() {
                     disabled={status === "sending"}
                     className="cursor-pointer border border-bone/30 px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.25em] text-bone transition-all duration-300 hover:border-teak hover:bg-teak hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {status === "sending" ? "Sending…" : "Send inquiry"}
+                    {status === "sending" ? t.sending : t.send}
                   </button>
 
                   {status === "error" && error ? (

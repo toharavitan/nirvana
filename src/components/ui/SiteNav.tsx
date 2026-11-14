@@ -14,7 +14,16 @@ import {
   watchPageScrollProgress,
 } from "@leadstrikes/motion-engine";
 
-import { nav, site } from "@/content/site";
+import { getNav } from "@/content";
+import {
+  fill,
+  localeLabels,
+  localePath,
+  locales,
+  switchLocalePath,
+  type Locale,
+} from "@/i18n/config";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
 import nirvanaWordmark from "@/assets/nirvana-wordmark.png";
 
@@ -28,8 +37,63 @@ import nirvanaWordmark from "@/assets/nirvana-wordmark.png";
  * ScrollTrigger, because this header mounts before the hero creates its pin
  * spacer and a trigger built against that early layout keeps a stale start.
  */
-export function SiteNav() {
+/**
+ * EN · ES. Each language is its own root layout, so switching is a full page
+ * load — a plain <a>, carrying the current #hash across so the visitor lands
+ * on the same villa or section in the other language.
+ */
+function LanguageSwitch({ className = "" }: { className?: string }) {
+  const pathname = usePathname();
+  const locale = useLocale();
+  const { ui } = useContent();
+
+  return (
+    <div role="group" aria-label={ui.nav.language} className={`flex items-center ${className}`}>
+      {locales.map((target: Locale, i) => {
+        const href = switchLocalePath(pathname, target);
+        const active = target === locale;
+        return (
+          <span key={target} className="flex items-center">
+            {i > 0 ? <span aria-hidden className="mx-1.5 opacity-40">/</span> : null}
+            <a
+              href={href}
+              hrefLang={target}
+              lang={target}
+              aria-current={active ? "true" : undefined}
+              onClick={(e) => {
+                if (active) {
+                  e.preventDefault();
+                  return;
+                }
+                if (window.location.hash) {
+                  e.preventDefault();
+                  window.location.href = href + window.location.hash;
+                }
+              }}
+              className={`transition-opacity ${active ? "opacity-100" : "opacity-50 hover:opacity-100"}`}
+            >
+              {localeLabels[target]}
+            </a>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SiteNav({ overHero = false }: {
+  /**
+   * The page opens on a full-screen hero: the bar starts see-through over it
+   * and turns solid once the #story section arrives. Without one it is solid
+   * from the start, as on every other page.
+   */
+  overHero?: boolean;
+} = {}) {
   const scope = useRef<HTMLElement>(null);
+  const locale = useLocale();
+  const { site, ui } = useContent();
+  const nav = getNav(locale);
+  const home = localePath(locale, "/");
   const progressRef = useRef<HTMLSpanElement>(null);
   const scrollTo = useScrollTo();
 
@@ -57,11 +121,11 @@ export function SiteNav() {
   // Off home the bar has no dark hero to sit over, so it starts solid and skips
   // the story observer entirely.
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === home;
 
   // A hash target resolves to a section on the home page. On home we scroll to
   // it; from any other route we send the visitor home first, hash and all.
-  const resolveHash = (href: string) => (isHome ? href : `/${href}`);
+  const resolveHash = (href: string) => (isHome ? href : `${home}${href}`);
 
   useGSAPAnimation(() => {
     const bar = scope.current;
@@ -74,13 +138,13 @@ export function SiteNav() {
       autoAlpha: 1,
       y: 0,
       duration: DURATION.slow,
-      delay: isHome ? 1.4 : 0.2,
+      delay: overHero ? 1.4 : 0.2,
       ease: EASING.premium,
     });
 
-    // Only the home page has a #story section to switch the bar's register
-    // against; off home it stays solid, set from the server.
-    if (!isHome) return;
+    // Only a page with a hero has something to switch the bar's register
+    // against; anywhere else it stays solid, set from the server.
+    if (!overHero) return;
 
     const story = document.getElementById("story");
     if (!story) return;
@@ -114,7 +178,7 @@ export function SiteNav() {
     <>
     <header
       ref={scope}
-      data-solid={String(!isHome)}
+      data-solid={String(!overHero)}
       className="group fixed inset-x-0 top-0 z-50 text-bone transition-colors duration-500 data-[solid=true]:border-b data-[solid=true]:border-ink/5 data-[solid=true]:bg-bone/85 data-[solid=true]:text-ink data-[solid=true]:backdrop-blur-md"
     >
       <span
@@ -123,15 +187,15 @@ export function SiteNav() {
         className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-teak"
       />
 
-      <div className="relative mx-auto flex max-w-[100rem] items-center justify-between px-6 py-5 sm:px-10">
+      <div className="relative mx-auto flex max-w-[100rem] items-center justify-between px-6 py-5 sm:px-10 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8">
         {/* Logo, left. White over the hero; darkened to ink once the bar is
             solid (the wordmark art is white on transparent). */}
         {isHome ? (
           <button
             type="button"
             onClick={() => scrollTo(0)}
-            aria-label={`${site.name} — back to top`}
-            className="flex cursor-pointer items-center leading-none"
+            aria-label={fill(ui.nav.backToTop, { name: site.name })}
+            className="flex cursor-pointer items-center justify-self-start leading-none"
           >
             <Image
               src={nirvanaWordmark}
@@ -142,9 +206,9 @@ export function SiteNav() {
           </button>
         ) : (
           <Link
-            href="/"
-            aria-label={`${site.name} — home`}
-            className="flex items-center leading-none"
+            href={home}
+            aria-label={fill(ui.nav.home, { name: site.name })}
+            className="flex items-center justify-self-start leading-none"
           >
             <Image
               src={nirvanaWordmark}
@@ -155,9 +219,11 @@ export function SiteNav() {
           </Link>
         )}
 
-        {/* Links, centred. Absolutely centred so they stay put regardless of
-            the logo and button widths on either side. */}
-        <nav className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-10 md:flex">
+        {/* Links, centred. The bar is a three-column grid whose side columns
+            share the leftover space equally, so the links sit dead centre —
+            and when a narrow window can't afford that, the sides keep their
+            full width and the links shift over rather than overlap them. */}
+        <nav className="col-start-2 hidden items-center gap-8 lg:flex xl:gap-10">
           {nav.map((item) => {
             const linkClass =
               "relative cursor-pointer font-sans text-[0.68rem] uppercase tracking-[0.25em] opacity-70 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-teak after:transition-all after:duration-300 hover:opacity-100 hover:after:w-full";
@@ -259,22 +325,25 @@ export function SiteNav() {
 
         {/* Right cluster: book button (all sizes) and, on mobile, the menu
             toggle. Borders/text inherit the bar's current colour. */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="col-start-3 flex items-center gap-3 justify-self-end sm:gap-4">
+          <LanguageSwitch className="hidden font-sans text-[0.65rem] uppercase tracking-[0.22em] lg:flex" />
+
           <a
             href={site.contact.airbnb}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-current px-4 py-2.5 font-sans text-[0.6rem] uppercase tracking-[0.22em] transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone sm:px-5 sm:text-[0.68rem]"
+            className="whitespace-nowrap border border-current px-4 py-2.5 font-sans text-[0.6rem] uppercase tracking-[0.22em] transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone sm:px-5 sm:text-[0.68rem]"
           >
-            Book your stay
+            <span className="sm:hidden">{ui.nav.bookShort}</span>
+            <span className="hidden sm:inline">{ui.nav.bookYourStay}</span>
           </a>
 
           <button
             type="button"
-            aria-label="Open menu"
+            aria-label={ui.nav.openMenu}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
-            className="-mr-1 flex size-9 items-center justify-center md:hidden"
+            className="-mr-1 flex size-9 items-center justify-center lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
               <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
@@ -290,7 +359,7 @@ export function SiteNav() {
       {mobileOpen ? (
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-[120] flex flex-col overscroll-contain bg-bone text-ink md:hidden"
+          className="fixed inset-0 z-[120] flex flex-col overscroll-contain bg-bone text-ink lg:hidden"
         >
           <div className="flex items-center justify-between px-6 py-5">
             <Image
@@ -301,7 +370,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
-              aria-label="Close menu"
+              aria-label={ui.nav.closeMenu}
               className="-mr-1 flex size-9 items-center justify-center text-clay transition-colors hover:text-ink"
             >
               <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
@@ -341,6 +410,7 @@ export function SiteNav() {
           </nav>
 
           <div className="px-8 pb-10">
+            <LanguageSwitch className="mb-6 font-sans text-[0.75rem] uppercase tracking-[0.24em] text-ink" />
             <a
               href={site.contact.airbnb}
               target="_blank"
@@ -348,7 +418,7 @@ export function SiteNav() {
               onClick={() => setMobileOpen(false)}
               className="block border border-ink px-6 py-4 text-center font-sans text-[0.7rem] uppercase tracking-[0.24em] text-ink transition-colors hover:border-teak hover:bg-teak hover:text-bone"
             >
-              Book your stay
+              {ui.nav.bookYourStay}
             </a>
           </div>
         </div>

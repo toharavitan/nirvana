@@ -2,7 +2,8 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
-import { manual, nav, site } from "@/content/site";
+import { getContent, getNav } from "@/content";
+import { localePath, type Locale } from "@/i18n/config";
 
 import nirvanaLogo from "@/assets/nirvana-logo.png";
 import leadstrikesIcon from "@/assets/leadstrikes-icon.svg";
@@ -11,7 +12,12 @@ import leadstrikesIcon from "@/assets/leadstrikes-icon.svg";
  * The colophon. The wordmark runs at plate scale — the last thing the visitor
  * reads is the name, set the way it opened the page, closing the loop.
  */
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const { manual, site, ui } = getContent(locale);
+  const t = ui.footer;
+  const nav = getNav(locale);
+  const to = (path: string) => localePath(locale, path);
+
   return (
     <footer className="border-t border-bone/10 bg-ink pb-16 pt-20 text-bone">
       <Container width="wide">
@@ -37,14 +43,14 @@ export function SiteFooter() {
 
           <div>
             <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
-              Info
+              {t.info}
             </p>
             <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
               {[
-                { label: "FAQ", href: "/faq" },
-                { label: "Terms & Conditions", href: "/terms" },
-                { label: "Privacy Policy", href: "/privacy" },
-                { label: "Accessibility", href: "/accessibility" },
+                { label: t.faq, href: to("/faq") },
+                { label: t.terms, href: to("/terms") },
+                { label: t.privacy, href: to("/privacy") },
+                { label: t.accessibility, href: to("/accessibility") },
               ].map((page) => (
                 <li key={page.href}>
                   <a
@@ -61,7 +67,7 @@ export function SiteFooter() {
                   book={manual}
                   className="w-fit cursor-pointer text-left transition-colors hover:text-bone"
                 >
-                  House Manual
+                  {t.houseManual}
                 </GuideFlipbook>
               </li>
             </ul>
@@ -69,7 +75,7 @@ export function SiteFooter() {
 
           <div>
             <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
-              Contact
+              {t.contact}
             </p>
             <div className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
               <a
@@ -90,24 +96,27 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="w-fit transition-colors hover:text-bone"
               >
-                Book on Airbnb
+                {t.bookOnAirbnb}
               </a>
             </div>
           </div>
 
           <div>
             <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
-              The property
+              {t.property}
             </p>
             <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
-              {nav.map((item) => {
-                // A menu item (Villas) points at its first villa page; hash
-                // targets live on the home page, so prefix them with "/" to
-                // resolve from any route; path links pass through unchanged.
+              {nav
+                // FAQ is already listed under Info.
+                .filter((item) => item.href !== to("/faq"))
+                .map((item) => {
+                // A menu item (Villas) points at its first entry, the villas
+                // page; hash targets live on the home page, so prefix them
+                // with the home path to resolve from any route.
                 const href = item.menu
                   ? item.menu[0].href
                   : item.href.startsWith("#")
-                    ? `/${item.href}`
+                    ? `${to("/")}${item.href}`
                     : item.href;
                 return (
                   <li key={item.label}>
@@ -126,7 +135,7 @@ export function SiteFooter() {
 
         <div className="mt-16 flex flex-col gap-4 border-t border-bone/10 pt-8 font-sans text-xs font-light text-bone/30 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.fullName}. All rights reserved.
+            © {new Date().getFullYear()} {site.fullName}. {t.rights}
           </p>
 
           {/* Operator credit — LeadStrikes. The mark carries its own dark tile,
@@ -138,7 +147,7 @@ export function SiteFooter() {
             className="group inline-flex items-center gap-2 transition-colors hover:text-bone/70"
           >
             <span className="uppercase tracking-[0.18em]">
-              Proudly operated by
+              {t.operatedBy}
             </span>
             <Image
               src={leadstrikesIcon}
