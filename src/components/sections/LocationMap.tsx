@@ -74,7 +74,7 @@ export function LocationMap() {
       <Container width="wide">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
-            <Eyebrow index="—">{map.eyebrow}</Eyebrow>
+            <Eyebrow>{map.eyebrow}</Eyebrow>
             <Headline accent={1} className="map-headline mt-6 text-ink">
               {map.headline}
             </Headline>

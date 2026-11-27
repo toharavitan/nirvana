@@ -5,7 +5,7 @@ import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
 import { getContent, getNav } from "@/content";
 import { localePath, type Locale } from "@/i18n/config";
 
-import nirvanaLogo from "@/assets/nirvana-logo.png";
+import nirvanaLogo from "@/assets/nirvana-logo-bold.png";
 import leadstrikesIcon from "@/assets/leadstrikes-icon.svg";
 
 /**
@@ -33,7 +33,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <Image
               src={nirvanaLogo}
               alt={site.fullName}
-              className="h-16 w-auto"
+              className="h-28 w-auto sm:h-32"
               priority={false}
             />
             <p className="mt-4 font-sans text-sm font-light leading-relaxed text-bone/50">
@@ -73,7 +73,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </ul>
           </div>
 
-          <div>
+          <div id="contact" className="scroll-mt-32">
             <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
               {t.contact}
             </p>
@@ -107,8 +107,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </p>
             <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
               {nav
-                // FAQ is already listed under Info.
-                .filter((item) => item.href !== to("/faq"))
+                // FAQ is already listed under Info, and Contact is the column
+                // beside this one.
+                .filter((item) => item.href !== to("/faq") && !item.href.startsWith("#"))
                 .map((item) => {
                 // A menu item (Villas) points at its first entry, the villas
                 // page; hash targets live on the home page, so prefix them

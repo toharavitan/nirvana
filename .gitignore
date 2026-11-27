@@ -50,6 +50,10 @@ pngs/
 # limit — production serves them from R2 (see R2_MEDIA_BASE in media.ts), not
 # from this repo. No `!` exemption for /public/videos/*.mp4 anymore: if that
 # script is re-run, its output should stay local-only, not get committed.
+#
+# The home intro clip (prepare-intro-video.mjs) is the exception: its
+# renditions are a few MB, well under that limit, so they ship from /public.
+!/public/videos/intro-*.mp4
 
 # vercel
 .vercel

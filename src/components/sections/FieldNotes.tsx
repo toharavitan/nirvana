@@ -123,7 +123,7 @@ export function FieldNotes() {
       </div>
 
       <Container width="narrow" className="relative z-10">
-        <Eyebrow index="06" className="text-clay">
+        <Eyebrow className="text-clay">
           {fieldNotes.eyebrow}
         </Eyebrow>
 

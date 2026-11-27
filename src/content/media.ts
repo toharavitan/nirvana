@@ -282,3 +282,19 @@ export const VIDEO: Record<"journey", ScrollVideoSource> = {
       "Aerial descent over Tamarindo, coming to rest at the Nirvana gate — then moving through it, down the palm-lined walkway, up to a villa's private gate, past the pool, inside through the living room and kitchen to the bedroom, and back out to the pool and palapa",
   },
 };
+
+/**
+ * The home page's intro, played muted and looping behind the hero copy: a
+ * drone glide past a villa's pool to its terrace, a cut to an aerial orbit
+ * over the villa, then along the front wall to the gate and the sign.
+ * `scripts/prepare-intro-video.mjs` encodes it. Unlike the journey, it plays
+ * forward only, so a normal GOP keeps both renditions small enough to ship
+ * from /public with the rest of the site.
+ */
+export const INTRO_VIDEO = {
+  desktop: "/videos/intro-desktop.mp4",
+  mobile: "/videos/intro-mobile.mp4",
+  poster: "/videos/intro-poster.webp",
+  description:
+    "A slow drone glide through tropical gardens past a villa's turquoise pool to its shaded terrace, then an aerial view circling the villa and its pool among the palms, and finally along the front wall to the entrance gate and the Nirvana sign",
+} as const;

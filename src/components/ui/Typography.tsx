@@ -2,20 +2,15 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 
 /**
  * The small tracked-out label that opens a section. Deliberately quiet — it
- * orients the reader without competing with the headline underneath.
- *
- * With an `index` it becomes drawing-sheet notation — "01 · THE IDEA ——" —
- * numbering the chapters of the page the way an architectural set numbers
- * its sheets. Rest props are spread so `data-reveal` reaches the DOM.
+ * orients the reader without competing with the headline underneath. Rest
+ * props are spread so `data-reveal` reaches the DOM.
  */
 export function Eyebrow({
   children,
-  index,
   className = "",
   ...rest
 }: {
   children: ReactNode;
-  index?: string;
   className?: string;
 } & ComponentPropsWithoutRef<"p">) {
   return (
@@ -26,15 +21,7 @@ export function Eyebrow({
       }
       {...rest}
     >
-      {index ? (
-        <span aria-hidden className="text-teak">
-          {index}
-        </span>
-      ) : null}
       <span>{children}</span>
-      {index ? (
-        <span aria-hidden className="h-px w-12 bg-current opacity-40" />
-      ) : null}
     </p>
   );
 }

@@ -98,7 +98,7 @@ export function Gallery({ photos }: { photos?: SiteImage[] } = {}) {
       <header className="bg-bone py-28 sm:py-40">
         <Container width="wide">
           <div className="max-w-2xl">
-            <Eyebrow index="04">The property</Eyebrow>
+            <Eyebrow>The property</Eyebrow>
             <Headline accent={2} className="gallery-headline mt-6 text-ink">
               A closer look.
             </Headline>

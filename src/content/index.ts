@@ -54,12 +54,16 @@ export type NavItem = {
 export function getNav(locale: Locale): readonly NavItem[] {
   const { ui } = getContent(locale);
   const to = (path: string) => localePath(locale, path);
+  // In the client's order. The reservation page is off for now; booking goes
+  // through Airbnb.
   return [
     // One link: every villa is on the villas page, so no per-villa dropdown.
     { label: ui.nav.villas, href: to("/villas") },
+    { label: ui.nav.tamarindo, href: to("/tamarindo") },
     { label: ui.nav.concierge, href: to("/experiences") },
     { label: ui.nav.faq, href: to("/faq") },
-    // The reservation page is off for now; booking goes through Airbnb.
-    { label: ui.nav.tamarindo, href: to("/tamarindo") },
+    // The footer's contact column — every page has the footer, so this
+    // scrolls in place wherever the visitor is.
+    { label: ui.nav.contact, href: "#contact" },
   ];
 }

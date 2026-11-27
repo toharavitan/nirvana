@@ -34,11 +34,8 @@ export function Details() {
     <section ref={scope} className="bg-ink py-28 text-bone sm:py-40" id="details">
       <Container width="wide">
         <header className="relative max-w-2xl">
-          <span aria-hidden className="ghost-numeral ghost-numeral--light absolute -top-14 -left-6">
-            03
-          </span>
           <div className="relative">
-            <Eyebrow index="03" className="text-stone">
+            <Eyebrow className="text-stone">
               {details.eyebrow}
             </Eyebrow>
             <Headline className="details-headline mt-6 text-bone">

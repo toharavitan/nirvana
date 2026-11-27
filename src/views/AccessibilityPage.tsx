@@ -4,16 +4,12 @@ import Image from "next/image";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
-import { Decor } from "@/components/ui/Decor";
-import { Botanical } from "@/components/ui/Botanical";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { pageAlternates } from "@/i18n/metadata";
 
-import decorBotanic from "@/assets/beautiful-beauty-botanic-svgrepo-com.svg";
-import botanicalVine from "@/assets/decor/botanical-vine.jpg";
 import accessEntrance from "@/assets/decor/access-entrance.webp";
 import accessPath from "@/assets/decor/access-path.webp";
 
@@ -42,14 +38,8 @@ export function AccessibilityPage({ locale }: { locale: Locale }) {
 
       <main>
         <section className="relative overflow-hidden bg-bone pb-16 pt-36 sm:pb-20 sm:pt-52">
-          <Decor
-            src={decorBotanic}
-            className="-right-20 -top-12 size-[460px] sm:size-[560px]"
-            color="var(--color-teak)"
-            opacity={0.06}
-          />
           <Container width="default" className="relative z-10">
-            <Eyebrow index="—">{accessibility.eyebrow}</Eyebrow>
+            <Eyebrow>{accessibility.eyebrow}</Eyebrow>
             <Headline as="h1" className="mt-6 text-ink">
               {accessibility.headline}
             </Headline>
@@ -94,27 +84,19 @@ export function AccessibilityPage({ locale }: { locale: Locale }) {
         </section>
 
         <section className="relative overflow-hidden bg-bone pb-28 sm:pb-40">
-          <Botanical
-            src={botanicalVine}
-            className="bottom-16 right-[-4%] hidden w-60 lg:block xl:w-72"
-            opacity={0.55}
-          />
           <Container width="default" className="relative z-10">
             <ol className="flex flex-col gap-12 sm:gap-14">
-              {accessibility.sections.map((section, index) => (
+              {accessibility.sections.map((section) => (
                 <li
                   key={section.heading}
                   className="grid gap-x-10 gap-y-3 border-t hairline pt-8 sm:grid-cols-12"
                 >
                   <div className="flex items-baseline gap-4 sm:col-span-5">
-                    <span className="font-sans text-[0.65rem] tracking-[0.22em] text-teak/70">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <h2 className="font-display text-2xl font-light text-ink sm:text-[1.75rem]">
                       {section.heading}
                     </h2>
                   </div>
-                  <p className="font-sans text-[0.95rem] font-light leading-relaxed text-clay text-pretty sm:col-span-7">
+                  <p className="font-sans text-[0.95rem] font-light leading-relaxed text-clay text-pretty whitespace-pre-line sm:col-span-7">
                     {section.body}
                   </p>
                 </li>

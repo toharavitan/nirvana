@@ -12,7 +12,7 @@
  * TODO(client): have a native speaker review, especially the legal pages.
  */
 import type { Translation } from "./index";
-import { reviews, site, type content } from "./site";
+import { site, type content } from "./site";
 
 export const es: Translation<typeof content> = {
   site: {
@@ -59,22 +59,26 @@ export const es: Translation<typeof content> = {
   },
 
   essence: {
-    eyebrow: "Introducción",
-    headline: "Su oasis tropical privado en el corazón de Tamarindo.",
+    eyebrow: "Bienvenida",
+    headline: "Bienvenido a Nirvana Villas.",
     body: [
-      "Nirvana Villas es una colección familiar de villas de lujo, diseñada con " +
-        "cuidado para reunir arquitectura moderna, belleza natural, privacidad " +
-        "y comodidad.",
-      "Rodeada de exuberantes jardines tropicales y a pocos pasos de la playa, " +
-        "cada villa ofrece su propia piscina privada y un espacio tranquilo para " +
-        "relajarse, desconectarse y disfrutar la verdadera esencia Pura Vida. " +
-        "Bienvenido a Nirvana: su hogar en el paraíso.",
+      "Somos una colección familiar de villas de lujo en el corazón de " +
+        "Tamarindo, creada para ofrecer el equilibrio perfecto entre comodidad " +
+        "y descanso. Rodeadas de jardines tropicales, nuestras villas combinan " +
+        "la arquitectura moderna con la calidez natural de la madera y el " +
+        "concreto, creando un oasis tranquilo y elegante pensado para sus " +
+        "vacaciones perfectas.",
+      "Cada detalle ha sido pensado con cuidado para crear una estadía " +
+        "memorable, en la que pueda bajar el ritmo, relajarse y vivir el " +
+        "verdadero espíritu Pura Vida. Le damos la más cálida bienvenida a " +
+        "Nirvana Villas y esperamos que su estadía con nosotros sea agradable " +
+        "y cómoda.",
     ],
+    signoff: "Bienvenido a Nirvana. Bienvenido a la Pura Vida.",
     stats: [
       { label: "villas privadas" },
-      { label: "huéspedes por villa" },
-      { label: "a pie de la playa" },
-      { label: "calificación · 206 estadías" },
+      { value: "8 min", label: "a pie de la playa" },
+      { label: "calificación" },
     ],
     caption: "El sendero de palmeras, a mediodía",
   },
@@ -108,10 +112,10 @@ export const es: Translation<typeof content> = {
       "ritmo: relajado, cálido y sin prisa. Baje el ritmo, reconéctese, viva el " +
       "momento y descubra el verdadero espíritu Pura Vida.",
     distances: [
-      { value: "7 min a pie" },
+      { value: "8 min a pie" },
       { label: "Tiendas y restaurantes", value: "1 min a pie" },
       { value: "15 min a pie" },
-      { label: "Aeropuerto de Liberia (LIR)", value: "1 h 15 en carro" },
+      { label: "Aeropuerto de Liberia (LIR)", value: "1.5 h en carro" },
     ],
   },
 
@@ -130,17 +134,42 @@ export const es: Translation<typeof content> = {
 
   experiences: {
     concierge: {
-      headline: "Más que un servicio, un toque personal para su estadía.",
+      eyebrow: "Servicio de Concierge Nirvana",
+      headline: "La mejor manera de vivir Tamarindo no siempre está en una guía.",
       body: [
-        "Nuestro Nirvana Concierge está aquí para ayudarle a vivir lo mejor de " +
-          "Tamarindo y Costa Rica, encargándose de los detalles para que usted " +
-          "solo disfrute cada momento.",
-        "Desde catamaranes al atardecer, surf y tours de aventura hasta chefs " +
-          "privados, masajes en la villa, playas escondidas, experiencias en la " +
-          "naturaleza y traslados al aeropuerto, le ayudamos a crear una " +
-          "estadía completamente a su medida.",
+        "Viene de saber adónde ir, a quién llamar y qué experiencias realmente " +
+          "valen la pena.",
+        "**Ahí es donde entra nuestro concierge.**",
+        "Vivir aquí nos ha dado la oportunidad de descubrir a las personas, los " +
+          "lugares y las experiencias que hacen tan especial esta parte de " +
+          "Costa Rica. A través de nuestro servicio de concierge compartimos " +
+          "ese conocimiento local con usted, para que viva Tamarindo y sus " +
+          "alrededores de una manera sencilla, personal y auténtica.",
+        "Para algunos, eso significa aventura: navegar el Pacífico al " +
+          "atardecer, recorrer Guanacaste en cuadraciclo o UTV, descubrir " +
+          "cataratas y vida silvestre, o atrapar su primera ola. Para otros, " +
+          "puede ser un masaje en la villa, una cena preparada por un chef " +
+          "privado, una playa tranquila lejos de la gente o simplemente saber " +
+          "cuál es el lugar perfecto para pasar la tarde.",
+        "Desde el transporte al aeropuerto hasta reservaciones y " +
+          "recomendaciones locales, nos encargamos de los detalles para que " +
+          "usted pase menos tiempo planeando y más tiempo disfrutando.",
+        "No hay una sola manera de vivir Costa Rica. Algunos días son para la " +
+          "aventura; otros son mejores sin ningún lugar adonde ir.",
       ],
-      tagline: "Su estadía. Su experiencia. Su Pura Vida.",
+      tagline: "Cuéntenos cómo imagina sus vacaciones perfectas y le ayudamos a hacerlas realidad.",
+    },
+    transfers: {
+      eyebrow: "Transporte privado",
+      headline: "Un chofer esperándole al aterrizar.",
+      body:
+        "Coordinamos transporte privado desde y hacia las villas, desde los " +
+        "aeropuertos de Liberia, San José y Tamarindo. Envíenos los datos de " +
+        "su vuelo y nosotros nos encargamos del resto.",
+      airports: [
+        { name: "Aeropuerto de Liberia (LIR)", value: "1.5 h en carro" },
+        { name: "Aeropuerto de San José (SJO)", value: "5 h en carro" },
+      ],
     },
     eyebrow: "Experiencias",
     headline: "Descubra Costa Rica, a su manera.",
@@ -218,8 +247,9 @@ export const es: Translation<typeof content> = {
   },
 
   reviews: {
-    eyebrow: "Reseñas",
+    eyebrow: "Experiencias de huéspedes",
     headline: "Lo que dicen los huéspedes.",
+    ratingLabel: "Calificación de {rating} · {count} estadías en Airbnb",
     badge: "Favorito de los huéspedes",
     distinction: "Entre el 10 % de los mejores alojamientos de Airbnb",
     items: [
@@ -294,8 +324,9 @@ export const es: Translation<typeof content> = {
       backToTop: "{name} — volver arriba",
       home: "{name} — inicio",
       language: "Idioma",
+      contact: "Contacto",
+      logoLine: "Tamarindo",
     },
-    essence: { figure: "Fig. 01" },
     location: { imageAlt: "Un valle verde y boscoso entre la neblina" },
     experiences: {
       whatsappMessage:
@@ -333,6 +364,7 @@ export const es: Translation<typeof content> = {
       countLabel: "{count} reseñas",
       close: "Cerrar reseñas",
       readAll: "Leer las {count} reseñas en Airbnb",
+      showAll: "Ver más reseñas",
       originalLanguage: "Las reseñas se muestran en su idioma original.",
     },
     guideBook: {
@@ -383,8 +415,9 @@ export const es: Translation<typeof content> = {
     tamarindo: {
       title: "Tamarindo",
       description:
-        "Tamarindo, Guanacaste: la playa, las estaciones, cómo llegar desde los " +
-        "aeropuertos de Liberia y San José, y qué hacer en los alrededores.",
+        "Tamarindo, Guanacaste: la aldea de pescadores que se volvió pueblo de " +
+        "surf, el estilo de vida Pura Vida, un poco sobre Guanacaste y nuestra " +
+        "guía local.",
     },
     reservation: {
       title: "Reservación",
@@ -421,42 +454,94 @@ export const es: Translation<typeof content> = {
   },
 
   tamarindoPage: {
-    eyebrow: "Tamarindo",
-    headline: "Un pueblo de playa con su propio ritmo.",
-    lead:
-      "Tamarindo está en la costa pacífica de Guanacaste, en el noroeste de " +
-      "Costa Rica: un pueblo de playa vibrante donde se unen la naturaleza " +
-      "tropical, el agua cálida, los atardeceres sobre el mar, la cultura local " +
-      "y una comunidad internacional. Aquí la vida va a otro ritmo: relajado, " +
-      "cálido y sin prisa.",
-    seasons: {
-      eyebrow: "Cuándo venir",
-      headline: "Cálido todo el año.",
-      items: [
-        {
-          name: "Estación seca",
-          months: "Más o menos de diciembre a abril",
-          body: "Cielos despejados y el mayor sol del año.",
-        },
-        {
-          name: "Estación verde",
-          months: "De mayo a noviembre",
-          body: "Paisajes exuberantes, menos gente y lluvias cortas por la tarde.",
-        },
+    article: {
+      title: "Tamarindo y el estilo de vida Pura Vida",
+      paragraphs: [
+        "Mucho antes de convertirse en uno de los pueblos de playa más " +
+          "conocidos de Costa Rica, Tamarindo era una pequeña aldea de " +
+          "pescadores en la costa pacífica de Guanacaste. La vida aquí era " +
+          "sencilla y muy ligada al mar, y llegar a esta parte del país era " +
+          "toda una aventura.",
+        "Luego llegaron los surfistas.",
+        "Atraídos por el agua cálida, las playas hermosas y las olas " +
+          "constantes, los surfistas empezaron a llegar y, con el tiempo, los " +
+          "siguieron viajeros de todo el mundo. La pequeña aldea de pescadores " +
+          "creció poco a poco hasta convertirse en el animado pueblo costero " +
+          "que se ve hoy, donde se unen la cultura costarricense, la " +
+          "naturaleza, el surf y una comunidad internacional.",
+        "El surf sigue siendo parte importante de la identidad de Tamarindo. " +
+          "La bahía tiene olas suaves que la hacen ideal para aprender, sobre " +
+          "todo para principiantes, niños y familias. Los surfistas con más " +
+          "experiencia pueden explorar algunas de las playas de surf más " +
+          "conocidas de Guanacaste, como Playa Grande, Langosta, Avellanas y " +
+          "Playa Negra.",
+        "Pero Tamarindo es mucho más que surf.",
+        "La naturaleza siempre está cerca. Los monos congo se escuchan en los " +
+          "árboles, las aves tropicales son parte de la banda sonora de la " +
+          "mañana y, al otro lado del estero, está el Parque Nacional Marino " +
+          "Las Baulas, un sitio de anidación importante para la tortuga baula.",
+        "Tamarindo también se ha convertido en hogar de personas de todo el " +
+          "mundo. Distintos idiomas y culturas comparten este pequeño pueblo " +
+          "junto al mar y le dan el carácter relajado, colorido y acogedor que " +
+          "tiene hoy.",
+        "Y quizá la mejor manera de entender la vida aquí es con dos palabras " +
+          "sencillas: **Pura Vida**.",
+        "Las escuchará en todas partes en Costa Rica. Pura Vida puede " +
+          "significar hola, gracias o simplemente que todo está bien. Pero es " +
+          "más que una expresión: es una manera de ver la vida, de valorar lo " +
+          "que se tiene, de sacar tiempo para la gente, de estar cerca de la " +
+          "naturaleza y de disfrutar las cosas simples.",
+        "En Tamarindo, eso puede ser surfear temprano, tomarse un café en la " +
+          "playa, caminar descalzo por la arena, compartir una comida al aire " +
+          "libre o detener lo que esté haciendo para ver el sol desaparecer en " +
+          "el Pacífico.",
+        "Así que, mientras esté aquí, tómese su tiempo. Explore las playas, " +
+          "disfrute el mar, conozca a la gente, vea el atardecer y descubra su " +
+          "propio significado de **Pura Vida**.",
       ],
-      note: "Hay buenas olas en todas las épocas.",
+      images: {
+        aerialAlt: "Tamarindo desde el aire: las villas entre los árboles, el pueblo y la bahía al fondo",
+        surfboardsAlt: "Tablas de surf apoyadas en una palmera sobre la arena",
+        surferAlt: "Un surfista caminando por la playa con su tabla bajo las palmeras",
+      },
     },
-    gettingHere: {
-      eyebrow: "Cómo llegar",
-      headline: "Más cerca de lo que cree.",
-      airports: [
-        { name: "Liberia — Daniel Oduber Quirós (LIR)", value: "Unos 75 minutos por carretera" },
-        { name: "San José — Juan Santamaría (SJO)", value: "Unas 4–5 horas por carretera" },
+    guanacaste: {
+      title: "Un poco sobre Guanacaste",
+      paragraphs: [
+        "Más allá de las playas, Guanacaste tiene un carácter muy propio. Este " +
+          "rincón del noroeste de Costa Rica está marcado por el bosque seco " +
+          "tropical, el campo abierto, las haciendas ganaderas y una fuerte " +
+          "tradición sabanera.",
+        "El sabanero, el vaquero tradicional de Guanacaste, es un símbolo " +
+          "importante de la región. Una forma de vida construida alrededor de " +
+          "los caballos, el ganado y la tierra sigue influyendo en las " +
+          "tradiciones, la música y las celebraciones locales.",
+        "Guanacaste también guarda una rica herencia indígena chorotega. En " +
+          "pueblos como Guaitil y San Vicente, los artesanos siguen creando " +
+          "cerámica tradicional con barro local, pigmentos naturales y técnicas " +
+          "transmitidas de generación en generación.",
+        "Hoy, Guanacaste une todos estos mundos: pueblos de surf y pequeños " +
+          "caseríos, playas y montañas, tradiciones locales y personas que han " +
+          "hecho de este rincón de Costa Rica su hogar.",
+        "Tamarindo puede ser donde usted se hospeda, pero Guanacaste es el " +
+          "paisaje y la cultura que lo rodean.",
       ],
-      transfer:
-        "Nuestro concierge puede coordinar un traslado privado desde el " +
-        "aeropuerto, para que un chofer lo espere a su llegada.",
-      fromVillas: "Desde las villas",
+      mapAlt: "Mapa de la República de Costa Rica dibujado en 1889, con Guanacaste al noroeste",
+    },
+    localGuide: {
+      eyebrow: "Recomendaciones",
+      headline: "Nuestra guía local",
+      lead:
+        "Los lugares que les recomendamos a nuestros propios amigos: dónde " +
+        "comer en Tamarindo y las playas que valen la pena.",
+      dining: {
+        title: "Restaurantes",
+        note: "Nuestros restaurantes favoritos, muy pronto.",
+      },
+      beaches: {
+        title: "Playas cercanas",
+        note: "Las playas que más nos gustan cerca de Tamarindo, muy pronto.",
+      },
     },
     thingsToDo: {
       eyebrow: "Qué hacer",
@@ -470,19 +555,36 @@ export const es: Translation<typeof content> = {
   },
 
   villasPage: {
-    eyebrow: "Las villas",
-    headline: "Nuestras villas.",
-    lead:
-      "Una colección familiar en el corazón de Tamarindo: cada villa es " +
-      "completamente privada, con su propia piscina, tres habitaciones y a una " +
-      "corta caminata de la playa.",
-    rowEyebrow: "Nirvana Villas",
+    headline: "Nuestras villas",
     blurb:
       "Una villa completamente privada en el corazón de Tamarindo: su propia " +
       "piscina con muros y BBQ, tres habitaciones y tres baños completos, y un " +
-      "baño exterior junto al agua. Playa Tamarindo está a siete minutos a pie.",
-    facts: "Para {guests} huéspedes · 3 habitaciones · 3 baños · Piscina privada",
+      "baño exterior junto al agua. Playa Tamarindo está a ocho minutos a pie.",
+    facts: "{guests} huéspedes · 3 habitaciones · 3 baños · Piscina privada",
     viewAmenities: "Ver comodidades",
+    amenities: [
+      "Hasta {guests} huéspedes",
+      "Habitación principal: cama king, baño privado, vestidor y caja fuerte",
+      "Mini master: cama queen, baño privado, clóset y balcón privado con vista a un pequeño jardín",
+      "Habitación central: cama king, clóset y una gran ventana flotante hacia un jardín privado (baño completo al final del pasillo)",
+      "Productos de baño locales",
+      "Ropa de cama y toallas premium",
+      "Toallas de baño y de piscina limpias",
+      "Aire acondicionado con control individual",
+      "Abanicos de techo",
+      "Wi-Fi de alta velocidad confiable",
+      "Cortinas blackout",
+      "Cocina totalmente equipada",
+      "Mesa de comedor",
+      "Agua potable filtrada y hielo",
+      "Sala con un sofá amplio",
+      "Smart TV",
+      "Juegos de mesa",
+      "Piscina privada con muebles de exterior y camas de día",
+      "Ducha exterior",
+      "Parrilla de carbón",
+      "Lavadora, secadora y detergente",
+    ],
     stayHere: "Hospédese aquí",
     photosLabel: "Fotos de {name}",
     previousPhoto: "Foto anterior de {name}",
@@ -496,164 +598,146 @@ export const es: Translation<typeof content> = {
     lead:
       "Todo lo que los huéspedes suelen preguntar antes de su estadía: dónde " +
       "estamos, cómo funcionan las villas y qué esperar al llegar.",
-    closing:
-      "¿Tiene otra pregunta? Escríbanos a {email}; le respondemos personalmente.",
+    closing: "¿Tiene otra pregunta? Escríbanos a {email}; le respondemos personalmente.",
     items: [
+      { q: "¿A qué hora es el check-in?", a: "3:00 p. m." },
+      { q: "¿A qué hora es el check-out?", a: "10:00 a. m." },
       {
-        q: "¿Dónde está ubicado Nirvana Villas Tamarindo?",
+        q: "¿Puedo hacer el check-in temprano?",
         a:
-          `Nirvana Villas está en el corazón de ${site.location.town}, ` +
-          `${site.location.province}, ${site.location.country}, en ` +
-          `${site.location.address}. La propiedad está a unas cuadras tranquilas ` +
-          "de Playa Tamarindo, a poca distancia a pie de la playa, los " +
-          "restaurantes y el centro del pueblo.",
+          "El check-in temprano depende de la disponibilidad de la villa, de si " +
+          "tenemos huéspedes saliendo el día de su llegada y de nuestro horario " +
+          "de limpieza. Haremos lo posible por atender su solicitud siempre que " +
+          "podamos.",
       },
       {
-        q: "¿Cuántas villas hay y para cuántos huéspedes es cada una?",
+        q: "¿Es posible hacer el check-out tarde?",
         a:
-          "Hay seis villas privadas. Cinco de ellas, de la Villa 01 a la Villa " +
-          "05, tienen capacidad para 6 huéspedes cada una, con tres habitaciones " +
-          "y tres baños. La más grande, Almendro, es para hasta 8 huéspedes. La " +
-          "colección completa se puede reservar en conjunto para grupos grandes " +
-          "y eventos.",
+          "El check-out tardío depende de la disponibilidad de la villa, de si " +
+          "tenemos huéspedes llegando el día de su salida y de nuestro horario " +
+          "de limpieza. El check-out a las 12:00 p. m. o más tarde tiene un " +
+          "cargo adicional. Haremos lo posible por atender su solicitud siempre " +
+          "que podamos.",
       },
       {
-        q: "¿Cada villa tiene su propia piscina privada?",
+        q: "¿De qué tamaño es la villa?",
         a:
-          "Sí. Cada villa tiene su propia piscina privada, rodeada de jardines " +
-          "tropicales, así que su espacio exterior nunca se comparte con otros " +
-          "huéspedes.",
-      },
-      {
-        q: "¿Cuáles son los horarios de entrada y salida?",
-        a:
-          "La entrada es a partir de las 3:00 p. m. y la salida a más tardar a " +
-          "las 10:00 a. m. Si necesita una entrada temprana o una salida tardía, " +
-          "consulte a nuestro concierge con anticipación y haremos lo posible " +
-          "por acomodarlo según las demás estadías.",
-      },
-      {
-        q: "¿Cómo reservo una estadía en Nirvana Villas?",
-        a:
-          "Puede reservar directamente en nuestro anuncio de Airbnb, escribirnos a " +
-          `${site.contact.email} o enviarnos un WhatsApp al ` +
-          `${site.contact.phone}. Con gusto le ayudamos a elegir la villa ` +
-          "adecuada para su grupo.",
-      },
-      {
-        q: "¿Qué tan lejos está la playa?",
-        a:
-          "Playa Tamarindo está a una corta caminata, a solo unas cuadras del " +
-          "portón de la propiedad. Es una de las playas de surf y para nadar más " +
-          "conocidas de Guanacaste, con atardeceres sobre el Pacífico casi todas " +
-          "las tardes.",
-      },
-      {
-        q: "¿Cómo llego a Nirvana Villas desde el aeropuerto?",
-        a:
-          "El aeropuerto internacional más cercano es el Aeropuerto " +
-          "Internacional Daniel Oduber Quirós (LIR) en Liberia, a unos 75 " +
-          "minutos en carro. El Aeropuerto Internacional Juan Santamaría (SJO), " +
-          "cerca de San José, está a unas cuatro o cinco horas por carretera. " +
-          "Nuestro concierge puede coordinar un traslado privado para que un " +
-          "chofer lo espere a su llegada.",
-      },
-      {
-        q: "¿La propiedad es adecuada para familias con niños?",
-        a:
-          "Totalmente. Nirvana es una colección familiar pensada para familias, " +
-          "con villas amplias, piscinas privadas y un sendero cerrado y sin " +
-          "carros dentro de la propiedad. Los niños deben estar siempre " +
-          "supervisados por un adulto dentro y alrededor de las piscinas.",
-      },
-      {
-        q: "¿Qué comodidades incluye cada villa?",
-        a:
-          "Cada villa incluye piscina privada, aire acondicionado, wifi de alta " +
-          "velocidad gratuito, cocina totalmente equipada, lavadora y secadora, " +
-          "y un espacio de parqueo asignado dentro de la propiedad. La limpieza " +
-          "diaria, el servicio de concierge y el acceso a la playa forman parte " +
-          "de cada estadía.",
-      },
-      {
-        q: "¿Se incluye limpieza diaria?",
-        a:
-          "Sí. Ofrecemos limpieza diaria entre las 9:00 a. m. y las 12:00 p. m. " +
-          "El equipo refresca las habitaciones y los baños, ordena las áreas " +
-          "comunes y la cocina, lava los platos que queden en el fregadero, saca " +
-          "la basura y hace una limpieza ligera de la villa cada día. Se puede " +
-          "coordinar limpieza adicional durante su estadía cuando sea posible, " +
-          "y podrían aplicar cargos extra según la solicitud.",
-      },
-      {
-        q: "¿Hay una tarifa de limpieza?",
-        a:
-          "Sí. Se agrega una tarifa única de limpieza de $95 a cada reservación. " +
-          "Cubre la limpieza diaria que mantiene su villa fresca, limpia y " +
-          "cómoda durante toda su estadía.",
-      },
-      {
-        q: "¿Hay parqueo disponible?",
-        a:
-          "Sí. Cada villa cuenta con un espacio de parqueo asignado dentro de la " +
-          "propiedad cerrada.",
-      },
-      {
-        q: "¿El wifi es suficientemente rápido para trabajar a distancia?",
-        a:
-          "Sí. Todas las villas tienen wifi de alta velocidad gratuito, apto para " +
-          "teletrabajo y videollamadas, lo que hace de Nirvana una base cómoda " +
-          "para una estadía de trabajo más larga en Tamarindo.",
-      },
-      {
-        q: "¿El concierge puede coordinar actividades y tours?",
-        a:
-          "Sí. Nuestro concierge puede coordinar toda la gama de experiencias en " +
-          "Guanacaste: clases de surf, días en catamarán y yate, esnórquel y " +
-          "buceo, cabalgatas, tours en cuadraciclo, canopy, observación de vida " +
-          "silvestre y perezosos, aguas termales, cataratas y más, y puede " +
-          "reservarlas antes o durante su estadía. La guía de experiencias del " +
-          "sitio tiene la lista completa.",
-      },
-      {
-        q: "¿Qué idiomas habla su equipo?",
-        a: "Nuestro equipo habla inglés y español.",
+          "Cada villa ofrece aproximadamente 240 m² de espacio privado en total, " +
+          "incluyendo la villa y el área de la piscina privada. El área techada " +
+          "mide aproximadamente 160 m².",
       },
       {
         q: "¿Se permiten mascotas?",
         a:
-          "No. No se permiten mascotas en ninguna parte de la propiedad. Las " +
-          "mascotas no autorizadas pueden generar un cargo de $500.",
+          "Nuestras villas son libres de mascotas y no permitimos mascotas en la " +
+          "propiedad. Gracias por su comprensión.",
       },
       {
-        q: "¿Se permite fumar?",
+        q: "¿Y si tengo un perro de servicio?",
         a:
-          "No. Está estrictamente prohibido fumar y usar velas o incienso dentro " +
-          "de las villas. Fumar en el interior genera un cargo de $500 y la " +
-          "terminación inmediata de la estadía.",
+          "Les pedimos a los huéspedes que viajan con un perro de servicio que " +
+          "nos avisen con anticipación y presenten la documentación que exija " +
+          "la ley aplicable.",
       },
       {
-        q: "¿Se permiten fiestas o eventos?",
+        q: "¿Cuáles son sus políticas de cancelación?",
         a:
-          "No. Las fiestas, los eventos y las reuniones grandes están " +
-          "estrictamente prohibidos, y solo se permite el ingreso de los " +
-          "huéspedes registrados en la reservación. Las horas de silencio son de " +
-          "10:00 p. m. a 7:00 a. m., por respeto a los demás huéspedes y vecinos.",
+          "Si la reservación se cancela o se modifica dentro de los 30 días " +
+          "previos a la fecha de llegada, se cobrará el 100 % de la reservación.\n" +
+          "Tenga en cuenta que en caso de no presentarse (no-show) se cobrará el " +
+          "100 % del monto total de la reservación.",
       },
       {
-        q: "¿Cuál es la mejor época del año para visitar Tamarindo?",
+        q: "¿Cómo hago una reservación?",
         a:
-          "Tamarindo es cálido y tropical todo el año. La estación seca va más o " +
-          "menos de diciembre a abril, con más sol, mientras que la estación " +
-          "verde, de mayo a noviembre, trae paisajes exuberantes, menos gente y " +
-          "lluvias cortas por la tarde. Hay buenas olas en todas las épocas.",
+          "Puede reservar en nuestro sitio web haciendo clic en “Reserve su " +
+          "estadía”, en la esquina superior derecha, o escribiéndonos a " +
+          `${site.contact.email}.`,
       },
       {
-        q: "¿Qué tan bien calificado está Nirvana Villas?",
+        q: "¿Cuál es su dirección?",
         a:
-          `Los huéspedes califican a Nirvana Villas con ${reviews.rating} de 5 ` +
-          `en ${reviews.count} estadías, y destacan siempre la privacidad, las ` +
-          "piscinas, la limpieza y la ubicación cerca de la playa.",
+          "Calle Corona, provincia de Guanacaste, Tamarindo.\n" +
+          "Nos encuentra en Google Maps o Waze como: Nirvana Boutique Villas.",
+      },
+      {
+        q: "¿A qué aeropuerto me conviene llegar?",
+        a:
+          "El aeropuerto de Liberia está a 1.5 horas en carro de Nirvana Villas.\n" +
+          "El aeropuerto de San José está a 5 horas en carro de Nirvana Villas.",
+      },
+      {
+        q: "¿Me pueden ayudar a coordinar el transporte?",
+        a:
+          "Sí, con gusto coordinamos su transporte desde y hacia las villas. " +
+          `Escriba a nuestro equipo de concierge a ${site.contact.email} y le ` +
+          "ayudamos con lo que necesite.",
+      },
+      {
+        q: "¿Hay parqueo disponible?",
+        a:
+          "Cada villa tiene un espacio de parqueo asignado. Si trae un vehículo " +
+          "adicional, hay parqueo en la calle junto a la entrada del complejo.",
+      },
+      {
+        q: "¿Las villas son accesibles en silla de ruedas?",
+        a:
+          "Sí, nuestras villas son accesibles en silla de ruedas, con acceso sin " +
+          "escalones y puertas y pasillos amplios para moverse con facilidad por " +
+          "toda la propiedad.",
+      },
+      {
+        q: "¿Se permite fumar en las villas?",
+        a:
+          "Está estrictamente prohibido fumar dentro de las villas. Los huéspedes " +
+          "pueden fumar en los patios exteriores, incluida la terraza de la " +
+          "piscina y el patio trasero. Le pedimos mantener puertas y ventanas " +
+          "cerradas al fumar afuera, para que el humo y los olores no entren a " +
+          "la villa.",
+      },
+      {
+        q: "¿El agua es potable?",
+        a:
+          "Cada villa tiene una refrigeradora con agua filtrada y hielo. Le " +
+          "recomendamos usarla para beber durante su estadía.",
+      },
+      {
+        q: "¿Es fácil moverse por Tamarindo sin carro?",
+        a:
+          "¡Sí! Tamarindo es un pueblo pequeño y caminable, y nuestras villas " +
+          "están a poca distancia a pie de la playa, restaurantes, tiendas y " +
+          "servicios. Recorrer Tamarindo a pie es fácil y agradable, así que no " +
+          "necesita carro durante su estadía.",
+      },
+      { q: "¿Qué tan lejos estamos de la playa?", a: "A 8 minutos a pie de nuestras villas." },
+      {
+        q: "¿Hay un supermercado cerca?",
+        a:
+          "El supermercado más cercano es Vindi, una tienda de conveniencia a 3 " +
+          "minutos a pie de la villa.",
+      },
+      {
+        q: "¿Dónde está el cajero automático más cercano?",
+        a:
+          "El banco más cercano es BAC, junto a Vindi, a 3 minutos a pie de la " +
+          "villa. Para cambiar dinero en el banco necesitará su pasaporte.",
+      },
+      {
+        q: "¿Dónde está la farmacia más cercana?",
+        a:
+          "La farmacia más cercana es Fischel, junto a Vindi, a 3 minutos a pie " +
+          "de la villa.",
+      },
+      {
+        q: "¿Dónde está el médico más cercano?",
+        a:
+          "Para emergencias en el pueblo:\n\n" +
+          "Diria Emergency Center\n+506 6325 7355\nAbierto 24/7\n\n" +
+          "Doctor Piloto\n+506 2653 1974\n9 a. m. – 5 p. m.",
+      },
+      {
+        q: "¿Nirvana tiene secadoras de pelo para los huéspedes?",
+        a: "Sí, cada villa cuenta con 2 secadoras de pelo.",
       },
     ],
   },
@@ -666,81 +750,93 @@ export const es: Translation<typeof content> = {
       "tranquila y privada como debe ser.",
     sections: [
       {
+        heading: "Horario de check-in / check-out",
+        body: "Check-in: 3:00 p. m.\nCheck-out: 10:00 a. m.",
+      },
+      {
+        heading: "Ocupación de la villa",
+        body:
+          "La capacidad máxima de la villa es de 6 huéspedes (Nirvana) y 8 " +
+          "huéspedes (Almendro).",
+      },
+      {
         heading: "Fumar, velas e incienso",
         body:
-          "Está estrictamente prohibido fumar y usar velas o incienso dentro de " +
-          "la villa. Fumar dentro de la villa genera un cargo de $500 y la " +
+          "Está estrictamente prohibido fumar, encender velas o incienso dentro " +
+          "de la villa. Fumar dentro de la villa tendrá una multa de $500 y la " +
           "terminación inmediata de la estadía.",
       },
       {
         heading: "Mascotas",
         body:
           "No se permiten mascotas en la propiedad. Las mascotas no autorizadas " +
-          "pueden generar un cargo de $500.",
+          "pueden generar una multa de $500.\n" +
+          "Animales de servicio: les pedimos a los huéspedes que viajan con un " +
+          "perro de servicio que nos avisen con anticipación y presenten la " +
+          "documentación que exija la ley aplicable.",
       },
       {
         heading: "Horas de silencio",
         body:
-          "Las horas de silencio son de 10:00 p. m. a 7:00 a. m. Por favor sea " +
-          "considerado con los demás huéspedes y nuestros vecinos manteniendo el " +
-          "ruido y la música a un volumen respetuoso.",
+          "Las horas de silencio son de 10:00 p. m. a 7:00 a. m. Por favor, sea " +
+          "considerado con los demás huéspedes y con nuestros vecinos y mantenga " +
+          "el ruido y la música a un volumen respetuoso.",
       },
       {
         heading: "Fiestas y eventos",
         body:
-          "Las fiestas, los eventos y las reuniones grandes están estrictamente " +
-          "prohibidos. Incumplir esta política resultará en la terminación " +
-          "inmediata de la estadía.",
+          "Están estrictamente prohibidas las fiestas, los eventos y las " +
+          "reuniones grandes. Incumplir esta política resultará en la " +
+          "terminación inmediata de la estadía.",
       },
       {
         heading: "Solo huéspedes registrados",
         body:
-          "Solo se permite el ingreso a la propiedad de los huéspedes registrados " +
-          "en la reservación. No se permiten visitas externas ni huéspedes no " +
-          "registrados. Esta política existe por la seguridad, la privacidad y la " +
-          "comodidad de todos los que se hospedan en Nirvana Villas.",
+          "Solo se permiten en la propiedad los huéspedes registrados en la " +
+          "reservación. No se permiten visitas externas ni huéspedes no " +
+          "registrados. Esta política existe por la seguridad, la privacidad y " +
+          "la comodidad de todos los que se hospedan en Nirvana Villas.",
       },
       {
         heading: "Toallas y ropa de cama",
         body:
           "Las toallas de baño y la ropa de cama deben permanecer dentro de la " +
-          "villa. Se proporcionan toallas de piscina y playa para usar durante su " +
-          "estadía. Se aplicará un cargo de reposición de $25 por cada toalla " +
-          "perdida o dañada.",
+          "villa. Durante su estadía le damos toallas de piscina/playa. Se " +
+          "cobrarán $25 por cada toalla perdida o dañada.",
       },
       {
         heading: "Daños",
         body:
-          "Cualquier daño en la villa debe reportarse de inmediato al equipo de " +
-          "Nirvana Villas.",
+          "Cualquier daño a la villa debe reportarse de inmediato al equipo de " +
+          "Nirvana.",
       },
       {
         heading: "Actividades ilegales",
         body:
-          "Cualquier actividad ilegal está estrictamente prohibida en la " +
-          "propiedad y resultará en la terminación inmediata de la estadía.",
+          "Está estrictamente prohibida cualquier actividad ilegal en la " +
+          "propiedad, y resultará en la terminación inmediata de la estadía.",
       },
       {
         heading: "Aire acondicionado",
         body:
-          "Por favor apague el aire acondicionado al salir de la villa y mantenga " +
-          "puertas y ventanas cerradas mientras esté encendido.",
+          "Por favor, apague el aire acondicionado al salir de la villa y " +
+          "mantenga puertas y ventanas cerradas mientras esté encendido.",
       },
       {
         heading: "Seguridad en la piscina",
         body:
           "El uso de la piscina es bajo su propio riesgo. No se permite vidrio " +
-          "dentro ni alrededor del área de la piscina. Los niños deben estar " +
-          "supervisados por un adulto en todo momento mientras usen la piscina o " +
-          "estén cerca de ella.",
+          "dentro ni alrededor de la piscina. Los niños deben estar supervisados " +
+          "por un adulto en todo momento mientras usen la piscina o estén cerca " +
+          "de ella.",
       },
       {
         heading: "Sistema séptico",
         body:
-          "Nuestras villas usan un sistema séptico. Por favor no tire papel " +
+          "Nuestras villas usan un sistema séptico. Por favor, no tire papel " +
           "higiénico, toallitas, productos de higiene femenina ni ningún otro " +
-          "producto sanitario en los inodoros. Deséchelos en los basureros que " +
-          "encontrará en cada baño.",
+          "producto sanitario en los inodoros. Deséchelos en los basureros de " +
+          "cada baño.",
       },
     ],
     closing:

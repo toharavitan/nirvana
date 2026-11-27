@@ -182,24 +182,39 @@ body::after {
   background-size: 160px 160px;
 }
 
+
 /*
-  Oversized outline numerals in the margins — drawing-sheet notation, not
-  decoration. Stroked rather than filled so they sit behind the content as
-  linework and never compete with photography.
+  The home page's review rows: a track holding the cards twice slides by half
+  its width, so the loop never shows a seam. Hover pauses it; reduced motion
+  stops it and lets the row scroll by hand.
 */
-.ghost-numeral {
-  font-family: var(--font-cormorant);
-  font-weight: 300;
-  font-size: clamp(7rem, 16vw, 15rem);
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 15%, transparent);
-  user-select: none;
-  pointer-events: none;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
-.ghost-numeral--light {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--color-bone) 22%, transparent);
+.marquee-track {
+  width: max-content;
+  animation: marquee 80s linear infinite;
+}
+
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+  animation-duration: 95s;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
 }
 
 /* The concierge guide's page-turning book fills its measured slot. */

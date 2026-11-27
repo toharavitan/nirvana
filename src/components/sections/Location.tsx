@@ -56,7 +56,7 @@ export function Location() {
 
       <Container width="wide" className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-[650px] text-center">
-          <Eyebrow index="05" className="justify-center text-bone/60">
+          <Eyebrow className="justify-center text-bone/60">
             {location.eyebrow}
           </Eyebrow>
 

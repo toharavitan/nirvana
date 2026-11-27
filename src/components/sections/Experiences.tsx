@@ -14,7 +14,6 @@ import {
 } from "@leadstrikes/motion-engine";
 
 import { Container } from "@/components/ui/Container";
-import { Botanical } from "@/components/ui/Botanical";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
 import { fill } from "@/i18n/config";
 import { useContent } from "@/i18n/LocaleProvider";
@@ -27,8 +26,26 @@ const GuideBook = dynamic(
 );
 
 import costaRicaMap from "@/assets/decor/costa-rica-map.png";
-import botanicalMonstera from "@/assets/decor/botanical-monstera.jpg";
-import botanicalVine from "@/assets/decor/botanical-vine.jpg";
+import signpost from "@/assets/decor/cr-signpost.jpg";
+import rainforestFalls from "@/assets/decor/etienne-delorieux-e5sp18O40yA-unsplash.jpg";
+import adventurePhoto from "@/assets/concierge/adventure.webp";
+import naturePhoto from "@/assets/concierge/nature.webp";
+import oceanPhoto from "@/assets/concierge/ocean.webp";
+import wellnessPhoto from "@/assets/concierge/wellness.webp";
+
+/**
+ * One photo per category, so each reads as something to want rather than a
+ * list. Most are cropped from the concierge guide's own pages (see
+ * scripts/extract-concierge-photos.mjs).
+ */
+const CATEGORY_PHOTOS = {
+  ocean: oceanPhoto,
+  adventure: adventurePhoto,
+  nature: naturePhoto,
+  volcano: rainforestFalls,
+  wellness: wellnessPhoto,
+  explore: signpost,
+} as const;
 
 /**
  * The experiences page: the Nirvana Concierge introduces itself, then the
@@ -58,6 +75,7 @@ export function Experiences() {
   useGSAPAnimation(() => {
     const cleanup = textReveal(".concierge-headline", { split: "lines", scroll: true });
     reveal(".concierge-body", { stagger: STAGGER.base, scroll: true });
+    reveal(".transfers-block", { scroll: true });
 
     textReveal(".experiences-headline", { split: "lines", scroll: true });
     reveal(".experiences-intro", { scroll: true });
@@ -80,44 +98,38 @@ export function Experiences() {
     <div ref={scope} className="bg-bone text-ink">
       {/* Concierge introduction ------------------------------------------ */}
       <section className="relative overflow-hidden pt-40 sm:pt-52">
-        <Botanical
-          src={botanicalVine}
-          className="left-[-3%] top-28 hidden w-64 lg:block xl:w-80"
-          opacity={0.7}
-        />
-        <Botanical
-          src={botanicalMonstera}
-          className="bottom-4 right-[-3%] hidden w-56 lg:block xl:w-72"
-          opacity={0.65}
-        />
         <Container width="wide" className="relative z-10">
           <div className="relative mx-auto max-w-3xl text-center">
-            <span
-              aria-hidden
-              className="ghost-numeral absolute -top-16 left-1/2 -translate-x-1/2 sm:-top-24"
-            >
-              05
-            </span>
             <div className="relative">
               <Eyebrow className="justify-center">
                 {experiences.concierge.eyebrow}
               </Eyebrow>
               <Headline
-                accent={4}
+                accent={3}
                 className="concierge-headline mx-auto mt-6 text-ink"
               >
                 {experiences.concierge.headline}
               </Headline>
               <div className="mx-auto mt-8 max-w-2xl space-y-6">
-                {experiences.concierge.body.map((paragraph) => (
-                  <Lead
-                    key={paragraph.slice(0, 24)}
-                    className="concierge-body"
-                    data-reveal
-                  >
-                    {paragraph}
-                  </Lead>
-                ))}
+                {experiences.concierge.body.map((paragraph) =>
+                  paragraph.startsWith("**") ? (
+                    <p
+                      key={paragraph}
+                      className="concierge-body py-2 font-rector text-2xl text-ink sm:text-3xl"
+                      data-reveal
+                    >
+                      {paragraph.slice(2, -2)}
+                    </p>
+                  ) : (
+                    <Lead
+                      key={paragraph.slice(0, 24)}
+                      className="concierge-body"
+                      data-reveal
+                    >
+                      {paragraph}
+                    </Lead>
+                  ),
+                )}
               </div>
               <p
                 className="concierge-body mt-10 font-display text-2xl font-light italic text-teak sm:text-3xl"
@@ -130,12 +142,42 @@ export function Experiences() {
         </Container>
       </section>
 
+      {/* Private transportation, with the drive times beside it ---------- */}
+      <section className="mt-24 bg-sand py-20 sm:mt-32 sm:py-24">
+        <Container width="wide">
+          <div className="transfers-block grid items-center gap-12 lg:grid-cols-12 lg:gap-16" data-reveal>
+            <div className="lg:col-span-6">
+              <Eyebrow>{experiences.transfers.eyebrow}</Eyebrow>
+              <h2 className="mt-5 font-rector text-4xl font-normal leading-[1.12] text-ink sm:text-5xl">
+                {experiences.transfers.headline}
+              </h2>
+              <Lead className="mt-6 max-w-xl">{experiences.transfers.body}</Lead>
+            </div>
+            <dl className="flex flex-col lg:col-span-5 lg:col-start-8">
+              {experiences.transfers.airports.map((airport) => (
+                <div
+                  key={airport.name}
+                  className="flex items-baseline justify-between gap-6 border-t hairline py-6 last:border-b"
+                >
+                  <dt className="font-display text-2xl font-light text-ink">
+                    {airport.name}
+                  </dt>
+                  <dd className="whitespace-nowrap font-sans text-[0.75rem] uppercase tracking-[0.2em] text-teak">
+                    {airport.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Container>
+      </section>
+
       {/* Experiences menu ------------------------------------------------ */}
       <section className="relative overflow-hidden py-24 sm:py-32">
         <Container width="wide" className="relative z-10">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <header className="max-w-2xl lg:col-span-5">
-              <Eyebrow index="06">{experiences.eyebrow}</Eyebrow>
+              <Eyebrow>{experiences.eyebrow}</Eyebrow>
               <Headline accent={2} className="experiences-headline mt-6 text-ink">
                 {experiences.headline}
               </Headline>
@@ -170,11 +212,22 @@ export function Experiences() {
                 className="experiences-category grid gap-6 border-t hairline py-10 lg:grid-cols-12 lg:gap-16"
                 data-reveal
               >
-                <h2 className="font-display text-3xl font-light text-ink sm:text-4xl lg:col-span-4">
-                  {group.category}
-                </h2>
+                <div className="lg:col-span-4">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-limestone">
+                    <Image
+                      src={CATEGORY_PHOTOS[group.image]}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 30vw"
+                      className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                    />
+                  </div>
+                  <h2 className="mt-5 font-display text-3xl font-light text-ink sm:text-4xl">
+                    {group.category}
+                  </h2>
+                </div>
 
-                <ul className="flex flex-wrap gap-3 lg:col-span-8">
+                <ul className="flex flex-wrap content-start gap-3 lg:col-span-8 lg:pt-2">
                   {group.items.map((item) => (
                     <li key={item.name}>
                       {/* Opens the concierge guide straight to this experience. */}

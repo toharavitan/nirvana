@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { VillaShowcase, type ShowcaseVilla } from "@/components/sections/VillaShowcase";
-import { Container } from "@/components/ui/Container";
-import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
-import { Decor } from "@/components/ui/Decor";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
@@ -12,7 +9,6 @@ import { image, villaGallery, type ImageKey } from "@/content/media";
 import { fill, type Locale } from "@/i18n/config";
 import { pageAlternates } from "@/i18n/metadata";
 
-import decorBlossom from "@/assets/art-background-blossom-svgrepo-com.svg";
 
 export function villasMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
@@ -38,7 +34,8 @@ const SHARED_PHOTOS: ImageKey[] = [
 
 /**
  * All the villas on one page — each a row with its own swipeable photos,
- * amenities and a "Stay here" link, instead of a page per villa.
+ * amenities and a "Stay here" link, instead of a page per villa. No
+ * introduction: the client wants the page to open straight on Villa 1.
  */
 export function VillasPage({ locale }: { locale: Locale }) {
   const { villas, villasPage } = getContent(locale);
@@ -59,6 +56,7 @@ export function VillasPage({ locale }: { locale: Locale }) {
       slug: villa.slug,
       name: villa.name,
       number: villa.number,
+      collection: villa.collection,
       guests: villa.guests,
       photos,
     };
@@ -68,25 +66,8 @@ export function VillasPage({ locale }: { locale: Locale }) {
     <>
       <SiteNav />
 
-      <main>
-        <section className="relative overflow-hidden bg-bone pb-20 pt-36 sm:pb-28 sm:pt-52">
-          <Decor
-            src={decorBlossom}
-            className="-right-24 -top-16 size-[540px] rotate-3 sm:size-[640px]"
-            color="var(--color-teak)"
-            opacity={0.06}
-          />
-          <Container width="wide" className="relative z-10">
-            <div className="max-w-3xl">
-              <Eyebrow index="—">{villasPage.eyebrow}</Eyebrow>
-              <Headline accent={1} className="mt-6 text-ink">
-                {villasPage.headline}
-              </Headline>
-              <Lead className="mt-8 max-w-2xl">{villasPage.lead}</Lead>
-            </div>
-          </Container>
-        </section>
-
+      <main className="pt-32 sm:pt-40">
+        <h1 className="sr-only">{villasPage.headline}</h1>
         <VillaShowcase villas={showcase} />
       </main>
 

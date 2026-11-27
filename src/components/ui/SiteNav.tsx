@@ -25,13 +25,14 @@ import {
 } from "@/i18n/config";
 import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
-import nirvanaWordmark from "@/assets/nirvana-wordmark.png";
+import nirvanaWordmark from "@/assets/nirvana-wordmark-bold.png";
 
 /**
  * A header in two registers.
  *
- * Over the arrival it is barely there: a monogram, four thin links, no
- * ground — chrome that whispers over the footage. Once the video story is
+ * Links on the left, the logo centred with "Tamarindo" set under it, and the
+ * booking button on the right. Over the arrival it has no ground — chrome
+ * over the footage. Once the video story is
  * behind the visitor it takes the solid bone bar. The switch is a data
  * attribute toggled from an IntersectionObserver — deliberately not a
  * ScrollTrigger, because this header mounts before the hero creates its pin
@@ -96,6 +97,20 @@ export function SiteNav({ overHero = false }: {
   const home = localePath(locale, "/");
   const progressRef = useRef<HTMLSpanElement>(null);
   const scrollTo = useScrollTo();
+
+  const logo = (
+    <span className="flex flex-col items-center leading-none">
+      <Image
+        src={nirvanaWordmark}
+        alt={site.fullName}
+        priority
+        className="h-5 w-auto select-none transition-[filter] duration-500 group-data-[solid=true]:brightness-0 sm:h-8 lg:h-9"
+      />
+      <span className="mt-1.5 font-sans text-[0.5rem] font-semibold uppercase tracking-[0.62em] [margin-right:-0.62em] sm:text-[0.58rem]">
+        {ui.nav.logoLine}
+      </span>
+    </span>
+  );
 
   // Which dropdown (if any) is open, keyed by its label.
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -187,46 +202,13 @@ export function SiteNav({ overHero = false }: {
         className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-teak"
       />
 
-      <div className="relative mx-auto flex max-w-[100rem] items-center justify-between px-6 py-5 sm:px-10 lg:grid lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8">
-        {/* Logo, left. White over the hero; darkened to ink once the bar is
-            solid (the wordmark art is white on transparent). */}
-        {isHome ? (
-          <button
-            type="button"
-            onClick={() => scrollTo(0)}
-            aria-label={fill(ui.nav.backToTop, { name: site.name })}
-            className="flex cursor-pointer items-center justify-self-start leading-none"
-          >
-            <Image
-              src={nirvanaWordmark}
-              alt={site.fullName}
-              priority
-              className="h-5 w-auto select-none transition-[filter] duration-500 group-data-[solid=true]:brightness-0 sm:h-6"
-            />
-          </button>
-        ) : (
-          <Link
-            href={home}
-            aria-label={fill(ui.nav.home, { name: site.name })}
-            className="flex items-center justify-self-start leading-none"
-          >
-            <Image
-              src={nirvanaWordmark}
-              alt={site.fullName}
-              priority
-              className="h-5 w-auto select-none transition-[filter] duration-500 group-data-[solid=true]:brightness-0 sm:h-6"
-            />
-          </Link>
-        )}
-
-        {/* Links, centred. The bar is a three-column grid whose side columns
-            share the leftover space equally, so the links sit dead centre —
-            and when a narrow window can't afford that, the sides keep their
-            full width and the links shift over rather than overlap them. */}
-        <nav className="col-start-2 hidden items-center gap-8 lg:flex xl:gap-10">
+      <div className="relative mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 px-5 sm:gap-x-4 py-4 sm:px-10 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8">
+        {/* Links, left. The bar is a three-column grid whose side columns
+            share the leftover space equally, so the logo sits dead centre. */}
+        <nav className="col-start-1 row-start-1 hidden items-center gap-7 justify-self-start lg:flex xl:gap-9">
           {nav.map((item) => {
             const linkClass =
-              "relative cursor-pointer font-sans text-[0.68rem] uppercase tracking-[0.25em] opacity-70 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-teak after:transition-all after:duration-300 hover:opacity-100 hover:after:w-full";
+              "relative cursor-pointer font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em] opacity-90 transition-opacity after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-teak after:transition-all after:duration-300 hover:opacity-100 hover:after:w-full";
             const isHash = item.href.startsWith("#");
 
             // Item with a submenu (the villas): the trigger links to the villas
@@ -296,9 +278,9 @@ export function SiteNav({ overHero = false }: {
               );
             }
 
-            // Hash target on the home page: smooth-scroll in place. Every other
-            // case is a real navigation.
-            if (isHash && isHome) {
+            // Hash target (the footer's contact column, on every page):
+            // smooth-scroll in place. Every other case is a real navigation.
+            if (isHash) {
               return (
                 <button
                   key={item.href}
@@ -323,32 +305,55 @@ export function SiteNav({ overHero = false }: {
           })}
         </nav>
 
-        {/* Right cluster: book button (all sizes) and, on mobile, the menu
-            toggle. Borders/text inherit the bar's current colour. */}
-        <div className="col-start-3 flex items-center gap-3 justify-self-end sm:gap-4">
+        {/* Menu toggle, left on phones and tablets. */}
+          <button
+            type="button"
+            aria-label={ui.nav.openMenu}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(true)}
+            className="col-start-1 row-start-1 -ml-1 flex size-9 items-center justify-center justify-self-start lg:hidden"
+          >
+            <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+            </svg>
+          </button>
+
+        {/* Logo, centred: the NIRVANA lettering with "Tamarindo" under it.
+            White over the hero; darkened to ink once the bar is solid (the
+            wordmark art is white on transparent). */}
+        {isHome ? (
+          <button
+            type="button"
+            onClick={() => scrollTo(0)}
+            aria-label={fill(ui.nav.backToTop, { name: site.name })}
+            className="col-start-2 row-start-1 flex cursor-pointer justify-self-center"
+          >
+            {logo}
+          </button>
+        ) : (
+          <Link
+            href={home}
+            aria-label={fill(ui.nav.home, { name: site.name })}
+            className="col-start-2 row-start-1 flex justify-self-center"
+          >
+            {logo}
+          </Link>
+        )}
+
+        {/* Right cluster: language and the book button. Borders/text inherit
+            the bar's current colour. */}
+        <div className="col-start-3 row-start-1 flex items-center gap-3 justify-self-end sm:gap-4">
           <LanguageSwitch className="hidden font-sans text-[0.65rem] uppercase tracking-[0.22em] lg:flex" />
 
           <a
             href={site.contact.airbnb}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap border border-current px-4 py-2.5 font-sans text-[0.6rem] uppercase tracking-[0.22em] transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone sm:px-5 sm:text-[0.68rem]"
+            className="whitespace-nowrap border border-current px-3 py-2 font-sans text-[0.58rem] uppercase tracking-[0.18em] sm:py-2.5 sm:tracking-[0.22em] transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone sm:px-5 sm:text-[0.68rem]"
           >
             <span className="sm:hidden">{ui.nav.bookShort}</span>
             <span className="hidden sm:inline">{ui.nav.bookYourStay}</span>
           </a>
-
-          <button
-            type="button"
-            aria-label={ui.nav.openMenu}
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen(true)}
-            className="-mr-1 flex size-9 items-center justify-center lg:hidden"
-          >
-            <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
-              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-            </svg>
-          </button>
         </div>
       </div>
     </header>
@@ -365,7 +370,7 @@ export function SiteNav({ overHero = false }: {
             <Image
               src={nirvanaWordmark}
               alt={site.fullName}
-              className="h-5 w-auto select-none brightness-0"
+              className="h-6 w-auto select-none brightness-0"
             />
             <button
               type="button"

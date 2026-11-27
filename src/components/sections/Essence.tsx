@@ -14,14 +14,10 @@ import {
 } from "@leadstrikes/motion-engine";
 
 import { Container } from "@/components/ui/Container";
-import { Decor } from "@/components/ui/Decor";
-import { Botanical } from "@/components/ui/Botanical";
 import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
 import { image } from "@/content/media";
 import { useContent } from "@/i18n/LocaleProvider";
 
-import decorDrawing from "@/assets/decor-decoration-drawing-svgrepo-com.svg";
-import rightLeaf from "@/assets/decor/colored_leaf.jpeg";
 
 /**
  * The first moment of stillness after the scroll-driven arrival.
@@ -32,7 +28,7 @@ import rightLeaf from "@/assets/decor/colored_leaf.jpeg";
  */
 export function Essence() {
   const scope = useRef<HTMLDivElement>(null);
-  const { essence, ui } = useContent();
+  const { essence } = useContent();
   const walkway = image("palm-walkway");
   const porthole = image("entrance-sign");
 
@@ -44,6 +40,7 @@ export function Essence() {
 
     reveal(".essence-eyebrow", { scroll: true });
     reveal(".essence-body", { stagger: STAGGER.base, scroll: true });
+    reveal(".essence-signoff", { scroll: true });
     reveal(".essence-stat", { stagger: STAGGER.tight, scroll: true });
 
     // The photograph and its porthole inset are intentionally static — no
@@ -87,35 +84,16 @@ export function Essence() {
       className="relative overflow-hidden bg-bone py-28 sm:py-40"
       id="story"
     >
-      <Decor
-        src={decorDrawing}
-        className="-bottom-24 -left-24 size-[500px] sm:size-[600px]"
-        color="var(--color-teak)"
-        opacity={0.05}
-      />
-      {/* A leaf sprig anchored to the bottom-right of the section (blended so
-          its white background drops away), on every device. */}
-      <Botanical
-        src={rightLeaf}
-        className="-bottom-8 -right-4 w-28 sm:-right-6 sm:w-36 lg:w-44 xl:-right-8 xl:w-52"
-        opacity={0.85}
-      />
       <Container width="wide" className="relative z-10">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="relative lg:col-span-5 lg:sticky lg:top-32 lg:self-start">
-            <span
-              aria-hidden
-              className="ghost-numeral essence-numeral absolute -top-14 -left-6 sm:-top-20"
-            >
-              01
-            </span>
 
             <div className="relative">
-              <Eyebrow index="01" className="essence-eyebrow" data-reveal>
+              <Eyebrow className="essence-eyebrow" data-reveal>
                 {essence.eyebrow}
               </Eyebrow>
 
-              <Headline accent={3} className="essence-headline mt-6 text-ink">
+              <Headline accent={2} className="essence-headline mt-6 text-ink">
                 {essence.headline}
               </Headline>
 
@@ -127,13 +105,17 @@ export function Essence() {
                 ))}
               </div>
 
-              <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 border-t hairline pt-10">
+              <p className="essence-signoff mt-8 font-rector text-xl italic text-teak sm:text-2xl" data-reveal>
+                {essence.signoff}
+              </p>
+
+              <dl className="mt-14 grid grid-cols-3 gap-x-6 border-t hairline pt-10">
                 {essence.stats.map((stat) => {
                   const parts = stat.value.match(/^([\d.]+)\s*(.*)$/);
 
                   return (
                   <div key={stat.label} className="essence-stat" data-reveal>
-                    <dt className="font-rector text-4xl font-normal text-teak sm:text-5xl">
+                    <dt className="font-rector text-3xl font-normal text-teak sm:text-5xl">
                       {parts ? (
                         <>
                           <span data-count={parts[1]}>{parts[1]}</span>
@@ -173,23 +155,20 @@ export function Essence() {
                 through the photograph rather than pasted on it.
               */}
               <div
-                className="essence-porthole absolute -bottom-10 -left-6 hidden size-40 overflow-hidden rounded-full ring-8 ring-bone lg:block xl:size-48 xl:-left-12"
+                className="essence-porthole absolute -bottom-12 -left-6 hidden size-56 overflow-hidden rounded-full ring-8 ring-bone lg:block xl:size-64 xl:-left-14"
               >
                 <Image
                   src={porthole.src}
                   alt={porthole.alt}
                   fill
-                  sizes="12rem"
+                  sizes="16rem"
                   className="object-cover"
                 />
               </div>
             </div>
 
-            <figcaption className="mt-4 flex items-baseline justify-between gap-6 font-sans text-[0.65rem] uppercase tracking-[0.22em] text-stone lg:mt-14">
-              <span>{essence.caption}</span>
-              <span aria-hidden className="hidden sm:block">
-                {ui.essence.figure}
-              </span>
+            <figcaption className="mt-4 text-right font-sans text-[0.65rem] uppercase tracking-[0.22em] text-stone lg:mt-6">
+              {essence.caption}
             </figcaption>
           </figure>
         </div>

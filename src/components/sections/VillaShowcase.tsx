@@ -23,7 +23,9 @@ import { useContent } from "@/i18n/LocaleProvider";
 export type ShowcaseVilla = {
   slug: string;
   name: string;
+  /** Plain number ("1"), or "" for a villa known by name (Almendro). */
   number: string;
+  collection: "nirvana" | "almendro";
   guests: number;
   photos: SiteImage[];
 };
@@ -56,7 +58,7 @@ export function VillaShowcase({ villas }: { villas: ShowcaseVilla[] }) {
 }
 
 function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }) {
-  const { details, site, villasPage: t } = useContent();
+  const { site, villasPage: t } = useContent();
   const [amenitiesOpen, setAmenitiesOpen] = useState(false);
   const amenitiesId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -131,9 +133,13 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
         className={`lg:col-span-5 ${flipped ? "lg:order-2 lg:col-start-8" : ""}`}
       >
         <p className="flex items-center gap-3 font-sans text-[0.68rem] uppercase tracking-[0.24em] text-stone">
-          <span className="text-teak">#{villa.number}</span>
-          <span aria-hidden className="h-px w-12 bg-current opacity-40" />
-          {t.rowEyebrow}
+          {villa.number ? (
+            <>
+              <span className="text-teak">#{villa.number}</span>
+              <span aria-hidden className="h-px w-12 bg-current opacity-40" />
+            </>
+          ) : null}
+          {t.rowEyebrow[villa.collection]}
         </p>
         <h2 className="mt-5 font-display text-5xl font-light leading-none text-ink sm:text-6xl">
           {villa.name}
@@ -170,13 +176,13 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
           inert={!amenitiesOpen}
           className="h-0 overflow-hidden"
         >
-          <ul className="grid max-w-md grid-cols-1 gap-x-8 gap-y-3 pt-6 sm:grid-cols-2">
-            {details.items.map((item) => (
+          <ul className="grid max-w-lg grid-cols-1 gap-x-8 gap-y-3 pt-6 sm:grid-cols-2">
+            {t.amenities.map((item) => (
               <li
-                key={item.title}
+                key={item}
                 className="invisible border-t hairline pt-3 font-sans text-sm font-light text-ink/75"
               >
-                {item.title}
+                {fill(item, { guests: villa.guests })}
               </li>
             ))}
           </ul>
@@ -284,7 +290,7 @@ function PhotoCarrier({ name, photos }: { name: string; photos: SiteImage[] }) {
         aria-live="polite"
         className="absolute bottom-4 left-4 rounded-full bg-ink/45 px-3 py-1.5 font-sans text-[0.65rem] tracking-[0.18em] text-bone backdrop-blur-sm"
       >
-        {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+        {index + 1} / {count}
       </p>
 
       {count > 1 ? (

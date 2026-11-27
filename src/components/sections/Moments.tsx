@@ -41,7 +41,7 @@ export function Moments() {
     <section ref={scope} className="bg-bone py-24 sm:py-32">
       <Container width="wide">
         <div className="max-w-2xl">
-          <Eyebrow index="—">{moments.eyebrow}</Eyebrow>
+          <Eyebrow>{moments.eyebrow}</Eyebrow>
           <Headline accent={2} className="moments-headline mt-6 text-ink">
             {moments.headline}
           </Headline>

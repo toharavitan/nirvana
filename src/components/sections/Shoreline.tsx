@@ -35,7 +35,7 @@ export function Shoreline() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Text — left */}
           <div className="max-w-xl">
-            <Eyebrow index="—">{shoreline.eyebrow}</Eyebrow>
+            <Eyebrow>{shoreline.eyebrow}</Eyebrow>
             <h2 className="shore-headline mt-6 font-rector text-4xl font-normal leading-[1.12] text-ink text-balance sm:text-5xl">
               {shoreline.headline}
             </h2>

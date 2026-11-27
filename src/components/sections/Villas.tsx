@@ -55,7 +55,6 @@ function sharedChapterImages(): { photo: SiteImage; detail: SiteImage }[] {
 function Chapter({ index, title, body, photo, detail }: ChapterProps) {
   const scope = useRef<HTMLDivElement>(null);
   const flipped = index % 2 === 1;
-  const numeral = String(index + 1).padStart(2, "0");
 
   useGSAPAnimation(() => {
     // The chapter photo shows outright — no reveal/exposure animation — so the
@@ -63,11 +62,9 @@ function Chapter({ index, title, body, photo, detail }: ChapterProps) {
     // parallax below; only the fade-in "exposure" is disabled here.
     parallax(".chapter-image", { speed: 0.1 });
 
-    // The detail plate drifts faster than the photograph beneath it; the
-    // numeral slower. Three rates, three planes.
+    // The detail plate drifts faster than the photograph beneath it.
     reveal(".chapter-detail", { direction: "up", scroll: true });
     parallax(".chapter-detail", { speed: 0.2 });
-    parallax(".chapter-numeral", { speed: 0.14 });
 
     const cleanup = textReveal(".chapter-title", { split: "lines", scroll: true });
     reveal(".chapter-copy", { stagger: STAGGER.base, scroll: true });
@@ -116,19 +113,8 @@ function Chapter({ index, title, body, photo, detail }: ChapterProps) {
       <div
         className={`relative lg:col-span-5 ${flipped ? "lg:order-1" : "lg:order-2"}`}
       >
-        <span
-          aria-hidden
-          className="ghost-numeral chapter-numeral absolute -top-16 -left-4 sm:-top-20"
-        >
-          {numeral}
-        </span>
-
         <div className="relative">
-          <span className="font-sans text-[0.7rem] uppercase tracking-[0.28em] text-teak">
-            {numeral}
-          </span>
-
-          <h3 className="chapter-title mt-4 font-rector text-[length:var(--text-title)] font-normal leading-tight text-ink">
+          <h3 className="chapter-title font-rector text-[length:var(--text-title)] font-normal leading-tight text-ink">
             {title}
           </h3>
 
@@ -163,7 +149,7 @@ export function Villas({
     <section ref={scope} className="bg-sand py-28 sm:py-40" id="villas">
       <Container width="wide">
         <header className="max-w-3xl">
-          <Eyebrow index="02" className="villas-eyebrow" data-reveal>
+          <Eyebrow className="villas-eyebrow" data-reveal>
             {villa.eyebrow}
           </Eyebrow>
           <Headline accent={2} className="villas-headline mt-6 text-ink">

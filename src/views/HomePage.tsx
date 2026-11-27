@@ -1,5 +1,6 @@
 import { Essence } from "@/components/sections/Essence";
-import { HeroSlideshow } from "@/components/sections/HeroSlideshow";
+import { GuestReviews } from "@/components/sections/GuestReviews";
+import { HeroVideo } from "@/components/sections/HeroVideo";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
@@ -9,10 +10,12 @@ import type { Locale } from "@/i18n/config";
 /**
  * One page, read top to bottom as a single arrival.
  *
- *   HeroSlideshow  full-screen photos, each slowly pushing in (Ken Burns)
- *               and cross-fading to the next. It replaced the scroll-scrubbed
- *               drone video, which is still in components/sections/Hero.tsx.
- *   Essence     the introduction — welcome, and what the place is
+ *   HeroVideo   a full-screen drone clip past a villa's pool, muted and
+ *               looping. It replaced the photo slideshow (still in
+ *               components/sections/HeroSlideshow.tsx), which had replaced the
+ *               scroll-scrubbed journey (components/sections/Hero.tsx).
+ *   Essence     the client's welcome, and the three headline facts
+ *   GuestReviews  eight real guest reviews and the Airbnb rating
  *   (Moments, the strip of generic Costa Rica photos, is off for now —
  *   components/sections/Moments.tsx — until the client's own photos replace
  *   them.)
@@ -30,15 +33,16 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* See-through over the slideshow, solid once the introduction arrives. */}
+      {/* See-through over the video, solid once the introduction arrives. */}
       <SiteNav overHero />
 
       <main>
         {/* The page's main heading, for search and screen readers — the
-            slideshow's own line is a tagline, not the name. */}
+            video's line is a tagline, not the name. */}
         <h1 className="sr-only">{site.fullName}</h1>
-        <HeroSlideshow />
+        <HeroVideo />
         <Essence />
+        <GuestReviews />
       </main>
 
       <SiteFooter locale={locale} />
