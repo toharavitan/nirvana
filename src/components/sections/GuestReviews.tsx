@@ -25,7 +25,19 @@ function QuoteMark({ className }: { className: string }) {
 }
 
 const CONTROL =
-  "flex size-11 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bone";
+  "group flex h-11 cursor-pointer items-center justify-center text-ink";
+
+/** A long, fine arrow whose line draws out further under the pointer. */
+function LongArrow({ back = false }: { back?: boolean }) {
+  return (
+    <span aria-hidden className={`flex w-16 items-center sm:w-24 ${back ? "rotate-180" : ""}`}>
+      <span className="h-px flex-1 origin-right scale-x-[0.65] bg-current transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+      <svg viewBox="0 0 8 14" className="-ml-[7px] h-3.5 w-2 shrink-0">
+        <path d="M1 1l6 6-6 6" stroke="currentColor" fill="none" />
+      </svg>
+    </span>
+  );
+}
 
 /**
  * Guest reviews as a row of cards drifting past a large panel, each growing
@@ -200,13 +212,11 @@ export function GuestReviews() {
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-6 px-6">
-        <div className="flex gap-3">
+        <div className="flex items-center gap-5 sm:gap-8">
           <button type="button" onClick={() => stepBy(-1)} aria-label={t.previous} className={CONTROL}>
-            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-              <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            </svg>
+            <LongArrow back />
           </button>
-          <button type="button" onClick={() => setChoice(!playing)} aria-label={playing ? t.pause : t.play} className={CONTROL}>
+          <button type="button" onClick={() => setChoice(!playing)} aria-label={playing ? t.pause : t.play} className={`${CONTROL} w-11 transition-opacity hover:opacity-60`}>
             <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
               {playing ? (
                 <path d="M9 6v12M15 6v12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
@@ -216,9 +226,7 @@ export function GuestReviews() {
             </svg>
           </button>
           <button type="button" onClick={() => stepBy(1)} aria-label={t.next} className={CONTROL}>
-            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-              <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-            </svg>
+            <LongArrow />
           </button>
         </div>
         <ReviewsDialog className="cursor-pointer border border-ink px-6 py-3 font-sans text-[0.68rem] uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-ink hover:text-bone">
