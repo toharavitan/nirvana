@@ -16,6 +16,14 @@ export interface Book {
   downloadUrl: string;
 }
 
+/** Something that can be booked from one page of a book. */
+export interface Booking {
+  /** Counted from 1. */
+  page: number;
+  label: string;
+  href: string;
+}
+
 // react-pageflip clones each child and attaches a ref, so a page must forward
 // its ref to a real element.
 const Leaf = forwardRef<HTMLDivElement, { src: string; alt: string; eager: boolean }>(
@@ -45,11 +53,12 @@ interface Box {
 // Size the book's parent so it always fits between the header and the controls
 // — bound by BOTH the available width and height. On narrow screens it's a
 // single full-width page (most readable); wider screens get a two-page spread.
-function calcBox(): Box {
+function calcBox(bookable: boolean): Box {
   const vw = window.innerWidth || 1024;
   const vh = window.innerHeight || 768;
   const mobile = vw < 640;
-  const chrome = mobile ? 116 : 172; // header + controls
+  // Header + controls, and the booking buttons (up to two rows on a phone).
+  const chrome = (mobile ? 116 : 172) + (bookable ? (mobile ? 108 : 60) : 0);
   const availH = Math.max(280, vh - chrome);
   const availW = vw - (mobile ? 16 : 64);
   const cols = mobile ? 1 : 2;
@@ -74,11 +83,14 @@ export function GuideBook({
   book,
   onClose,
   initialPage = 0,
+  bookings = [],
 }: {
   book: Book;
   onClose: () => void;
   /** 0-based page index to open on. */
   initialPage?: number;
+  /** Booking links, each shown while its page is open. */
+  bookings?: readonly Booking[];
 }) {
   const t = useContent().ui.guideBook;
   const src = (n: number) =>
@@ -93,6 +105,7 @@ export function GuideBook({
     };
   } | null>(null);
 
+  const bookable = bookings.length > 0;
   const [box, setBox] = useState<Box | null>(null);
   const [page, setPage] = useState(initialPage);
 
@@ -122,11 +135,11 @@ export function GuideBook({
   // Measure now, and on resize / orientation change (debounced). The parent
   // resizing makes StPageFlip reflow on its own — no remount.
   useEffect(() => {
-    setBox(calcBox());
+    setBox(calcBox(bookable));
     let t: ReturnType<typeof setTimeout>;
     const onResize = () => {
       clearTimeout(t);
-      t = setTimeout(() => setBox(calcBox()), 200);
+      t = setTimeout(() => setBox(calcBox(bookable)), 200);
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", onResize);
@@ -135,7 +148,7 @@ export function GuideBook({
       window.removeEventListener("resize", onResize);
       window.removeEventListener("orientationchange", onResize);
     };
-  }, []);
+  }, [bookable]);
 
   // Keys + scroll lock.
   useEffect(() => {
@@ -167,10 +180,14 @@ export function GuideBook({
   }, []);
 
   const N = book.pageCount;
-  const left1 = page + 1;
   // On phones each leaf is a single page; wider screens show two-page spreads,
   // so only there does the counter read as a range.
   const single = box?.mobile ?? false;
+  // The first page showing. After the cover, spreads run 2–3, 4–5, … and the
+  // book may have been opened on the right-hand page of one.
+  const left1 = single || page === 0 ? page + 1 : page + (page % 2);
+  const right1 = single || page === 0 ? left1 : Math.min(left1 + 1, N);
+  const onView = bookings.filter((b) => b.page >= left1 && b.page <= right1);
   const label =
     single || page === 0 || left1 >= N
       ? `${Math.min(left1, N)} / ${N}`
@@ -260,13 +277,30 @@ export function GuideBook({
                   key={n}
                   src={src(n)}
                   alt={fill(t.pageAlt, { title: book.title, n })}
-                  eager={n <= 4}
+                  eager={Math.abs(n - 1 - initialPage) <= 3}
                 />
               ))}
             </HTMLFlipBook>
           </div>
         ) : null}
       </div>
+
+      {/* Booking — whatever is on the open pages ---------------------- */}
+      {bookable ? (
+        <div className="flex min-h-[6.75rem] shrink-0 flex-col items-center justify-end gap-2 px-4 pt-3 sm:min-h-[3.75rem] sm:flex-row sm:justify-center sm:gap-3">
+          {onView.map((b) => (
+            <a
+              key={b.label}
+              href={b.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 items-center border border-bone bg-bone px-5 py-2 text-center font-sans text-[0.8rem] leading-tight text-ink transition-colors duration-300 hover:bg-transparent hover:text-bone"
+            >
+              {b.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
 
       {/* Controls ----------------------------------------------------- */}
       <div className="flex shrink-0 items-center justify-center gap-5 px-4 py-3 text-bone sm:gap-6 sm:py-5">

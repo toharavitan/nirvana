@@ -325,6 +325,11 @@ export const es: Translation<typeof content> = {
       whatsappMessage:
         "¡Hola! Nos encantaría la ayuda del Nirvana Concierge para planear " +
         "experiencias durante nuestra estadía.",
+      viewAndBook: "Ver y reservar",
+      openInBook: "{title}: ver y reservar en el libro de concierge",
+      book: "Reservar {title}",
+      bookMessage:
+        "¡Hola! Nos gustaría reservar: {title}.\nFecha:\nNúmero de personas:",
     },
     inquiry: {
       name: "Nombre",

@@ -247,118 +247,138 @@ export const experiences = {
   intro:
     "From ocean adventures to tropical wildlife, waterfalls, volcanoes and unforgettable sunsets, Costa Rica is yours to explore. Our Nirvana concierge team can help you discover and arrange carefully selected experiences in Tamarindo and beyond, making every part of your stay effortless.",
   // The activities in the client's concierge book, in its order. No prices, at
-  // the client's request. `image` picks the photo in Experiences.tsx.
+  // the client's request. `image` picks the photo in Experiences.tsx, `page`
+  // is where the activity is in the concierge book (`guide` below).
   activities: [
     {
       image: "transportation",
+      page: 2,
       title: "Private Transportation",
       body: "We arrange private transportation to and from the villas, from Liberia, San José and Tamarindo airports. Send us your flight details and we'll take care of the rest.",
       includes: "",
     },
     {
       image: "golf-cart",
+      page: 2,
       title: "Golf Cart Rental",
       body: "A convenient way to explore the town.",
       includes: "",
     },
     {
       image: "northern-beaches",
+      page: 3,
       title: "Northern Beaches Trip",
       body: "Visit Brasilito, Flamingo, Penca, Conchal and Potrero beaches, with the freedom to explore each one at your own pace.",
       includes: "Half-day tour · Pick-up & drop-off · Water, beer, sodas & snacks",
     },
     {
       image: "surfing",
+      page: 4,
       title: "Surfing Lessons",
       body: "A must-do in town. Private, semi-private and group classes for beginners and experienced surfers, scheduled around the tide.",
       includes: "2-hour class · Certified instructor · Surfboard, rash guard & water",
     },
     {
       image: "massage",
+      page: 5,
       title: "Massage at the Villa",
       body: "Relaxing, deep tissue, reflexology, hot stones or bamboo, with a certified professional massage therapist, without leaving the villa.",
       includes: "",
     },
     {
       image: "estuary",
+      page: 6,
       title: "Tamarindo Estuary Boat Tour",
       body: "Experience nature up close: monkeys, crocodiles, vibrant birds and much more.",
       includes: "2-hour tour · Pick-up & drop-off · Local bilingual guide · Water & fruit",
     },
     {
       image: "horseback",
+      page: 7,
       title: "Horseback Riding",
       body: "Ride along Tamarindo beach, or choose the longer tour through beach and forest.",
       includes: "1 or 2-hour tour · Tour guide",
     },
     {
       image: "atv",
+      page: 8,
       title: "ATV & UTV Tour",
       body: "Head out to Puerto Viejo and Playa Real, with a stop for swimming or snorkeling. It can also be combined with the zip line.",
       includes: "2 to 2.5-hour tour · Pick-up & drop-off · Tour guide, water & fruit",
     },
     {
       image: "zip-line",
+      page: 8,
       title: "Zip Line",
       body: "A thrilling outdoor adventure: glide along cables through the forest and enjoy stunning views.",
       includes: "1.5 to 2-hour tour · Pick-up & drop-off · Bilingual guide · 7 zip lines",
     },
     {
       image: "boat",
+      page: 10,
       title: "Morning or Sunset Boat Tour",
       body: "The beauty of Tamarindo's coastal waters and nearby beaches, on a private yacht, a private catamaran or a shared catamaran.",
       includes: "5-hour tour · Snorkeling · Open bar · Lunch or snacks",
     },
     {
       image: "snorkeling",
+      page: 11,
       title: "Snorkeling at Las Catalinas",
       body: "One of the finest spots in Guanacaste for snorkeling, with reef fish, spotted eagle rays, sea turtles and coral.",
       includes: "5-hour tour · Pick-up & drop-off · Bilingual instructor · Equipment",
     },
     {
       image: "scuba",
+      page: 12,
       title: "Scuba Diving at Las Catalinas",
       body: "World-renowned dive sites and diverse sea life, from dolphins and sea turtles to manta rays and reef sharks. For beginners and certified divers.",
       includes: "5-hour tour · Bilingual instructor · Equipment · Water, fruit & snacks",
     },
     {
       image: "rincon",
+      page: 13,
       title: "Rincón de la Vieja Volcano & National Park",
       body: "Hike to the Oropendola Waterfall for a refreshing swim, then relax in the hot springs and mud bath at Río Negro. Choose the adventure or the relaxing version.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "la-leona",
+      page: 14,
       title: "La Leona Waterfall & Tubing",
       body: "A hike along the celeste waters of Río Blanco, through caves and canyons, to the cave that houses La Leona Waterfall, followed by river tubing.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "buena-vista",
+      page: 15,
       title: "Buena Vista Adventure Combo",
       body: "Zip line, jungle waterslide, hanging bridges, horseback riding, a waterfall, hot springs and mud bath, all at Rincón de la Vieja.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "guachipelin",
+      page: 16,
       title: "Guachipelín Mega Combo",
       body: "Zip line over the Río Blanco canyon, horseback riding, river tubing, hot springs in Río Negro and a volcanic mud bath.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "rio-celeste",
+      page: 17,
       title: "Río Celeste & Llanos del Cortez Waterfall",
       body: "A rainforest hike to the striking turquoise waters of Río Celeste, then a swim at the Llanos del Cortez Waterfall.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "sloth",
+      page: 18,
       title: "Río Celeste & Sloth Sanctuary",
       body: "Hike to Río Celeste, then visit the Jungle Life Sloth Sanctuary to see sloths, frogs, birds and flowers up close.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
     {
       image: "llanos",
+      page: 19,
       title: "Llanos del Cortez Waterfall & Sloth Sanctuary",
       body: "Breathtaking views and a refreshing swim at the waterfall, followed by a visit to the Jungle Life Sloth Sanctuary.",
       includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
@@ -677,6 +697,11 @@ export const ui = {
   experiences: {
     whatsappMessage:
       "Hello! We'd love the Nirvana Concierge's help planning experiences for our stay.",
+    viewAndBook: "View and book",
+    openInBook: "{title}: view and book in the concierge book",
+    book: "Book {title}",
+    bookMessage:
+      "Hello! We'd like to book: {title}.\nDate:\nNumber of people:",
   },
   inquiry: {
     name: "Name",
