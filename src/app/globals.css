@@ -61,10 +61,12 @@
   --color-whatsapp: #111111;
   --color-whatsapp-deep: #111111;
 
-  /* Two typefaces: Rector for titles, Poppins for text. */
+  /* Two typefaces: Rector for titles, Poppins for text. Dancing Script is for
+     "Pura Vida" in the home page's welcome only. */
   --font-display: "rector-regular", ui-serif, serif;
   --font-sans: var(--font-poppins);
   --font-rector: "rector-regular", ui-serif, serif;
+  --font-script: var(--font-dancing-script), cursive;
 
   /* Editorial scale. Fluid so the type never needs breakpoint babysitting. */
   --text-display: clamp(3rem, 11vw, 10rem);

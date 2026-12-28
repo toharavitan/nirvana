@@ -50,7 +50,16 @@ export function Essence() {
             </div>
 
             <p className="essence-signoff mt-5 font-rector text-lg text-ink lg:mt-[3.5svh] lg:text-2xl" data-reveal>
-              {essence.signoff}
+              {essence.signoff.split(/(Pura Vida)/).map((part) =>
+                part === "Pura Vida" ? (
+                  // The script runs small for its size, so it is set larger.
+                  <span key={part} className="whitespace-nowrap font-script text-[1.45em] leading-none">
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
             </p>
           </div>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Dancing_Script, Poppins } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
@@ -27,6 +27,14 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   display: "swap",
+});
+
+// Only for "Pura Vida" in the home page's welcome, so it is not preloaded.
+const dancingScript = Dancing_Script({
+  variable: "--font-dancing-script",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 const ogImage = "/images/pool-dusk.webp";
@@ -189,7 +197,7 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
   return (
     <html
       lang={localeTags[locale].lang}
-      className={`${poppins.variable} antialiased`}
+      className={`${poppins.variable} ${dancingScript.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
