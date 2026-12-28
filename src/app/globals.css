@@ -27,7 +27,7 @@
 .rector-title {
   font-family: "rector-regular", serif;
   font-weight: 400;
-  font-size: 52px;
+  font-size: 40px;
   line-height: 1.1;
   color: #ffffff;
   text-align: center;
@@ -42,47 +42,35 @@
 }
 
 /*
-  Palette drawn from the property itself rather than invented: the limestone
-  paving and stucco walls, the near-black slatted fencing, the teak ceilings,
-  and the pool as the single saturated accent. Nothing here is brighter than
-  the photography, which is the point — the site frames the images, it does not
-  compete with them.
+  Three colours, at the client's request: white, black and cream. The older
+  token names stay so components keep working, but every one resolves to one
+  of the three (the greys are black, lightened for secondary text).
 */
 @theme inline {
-  /* TEST: pure white background instead of the cream bone (#f6f3ee). */
   --color-bone: #ffffff;
-  --color-sand: #e7dfd4;
-  --color-limestone: #d5cabb;
-  --color-stone: #a2968a;
-  --color-clay: #7d7267;
+  --color-sand: #f3eee5;
+  --color-limestone: #f3eee5;
+  --color-ink: #111111;
+  --color-ink-soft: #111111;
+  --color-slate-deep: #111111;
+  --color-clay: rgb(17 17 17 / 0.76);
+  --color-stone: rgb(17 17 17 / 0.62);
+  --color-teak: #111111;
+  --color-teak-light: #f3eee5;
+  --color-lagoon: #111111;
+  --color-whatsapp: #111111;
+  --color-whatsapp-deep: #111111;
 
-  --color-ink: #14191a;
-  --color-ink-soft: #232a2b;
-  --color-slate-deep: #2f3839;
-
-  --color-teak: #a86a2c;
-  --color-teak-light: #c98f4f;
-
-  --color-lagoon: #2f93a8;
-
-  /*
-    WhatsApp's own green, deliberately outside the house palette. The button
-    borrows the platform's recognition, and recognition is the colour — a
-    tasteful ink version of it is just an unfamiliar circle.
-  */
-  --color-whatsapp: #25d366;
-  --color-whatsapp-deep: #1da851;
-
-  --font-display: var(--font-cormorant);
+  /* Two typefaces: Rector for titles, Poppins for text. */
+  --font-display: "rector-regular", ui-serif, serif;
   --font-sans: var(--font-poppins);
-  /* Section headers use Rector (loaded via @font-face above). */
   --font-rector: "rector-regular", ui-serif, serif;
 
   /* Editorial scale. Fluid so the type never needs breakpoint babysitting. */
   --text-display: clamp(3rem, 11vw, 10rem);
-  --text-headline: clamp(2.5rem, 6vw, 5.25rem);
-  --text-title: clamp(1.75rem, 3vw, 2.75rem);
-  --text-lead: clamp(1.125rem, 1.5vw, 1.4rem);
+  --text-headline: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title: clamp(1.5rem, 2.2vw, 2rem);
+  --text-lead: clamp(0.92rem, 1.1vw, 1rem);
 }
 
 :root {
@@ -183,38 +171,14 @@ body::after {
 }
 
 
-/*
-  The home page's review rows: a track holding the cards twice slides by half
-  its width, so the loop never shows a seam. Hover pauses it; reduced motion
-  stops it and lets the row scroll by hand.
-*/
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.marquee-track {
-  width: max-content;
-  animation: marquee 80s linear infinite;
-}
-
-.marquee-track[data-reverse] {
-  animation-direction: reverse;
-  animation-duration: 95s;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
-  .marquee-track {
-    animation: none;
-  }
+/* Paper tape with torn ends, for the taped print on the Tamarindo page. */
+.tape {
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.14) 0 2px, transparent 2px 5px),
+    rgb(228 218 200 / 0.88);
+  clip-path: polygon(
+    0 0, 3% 12%, 0 25%, 3% 37%, 0 50%, 3% 62%, 0 75%, 3% 87%, 0 100%,
+    100% 100%, 97% 87%, 100% 75%, 97% 62%, 100% 50%, 97% 37%, 100% 25%, 97% 12%, 100% 0
+  );
 }
 
 /* The concierge guide's page-turning book fills its measured slot. */

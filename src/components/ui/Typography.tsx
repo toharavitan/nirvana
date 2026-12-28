@@ -29,44 +29,26 @@ export function Eyebrow({
 /**
  * Section headline. Serif, light weight, tight leading — the weight comes from
  * the size and the space around it rather than from the stroke.
- *
- * `accent` italicizes the final N words. The italic is the voice shift of an
- * editorial deck — same size, same color, different register.
  */
 export function Headline({
   children,
   as: Tag = "h2",
-  accent,
   className = "",
+  ...rest
 }: {
   children: ReactNode;
   as?: ElementType;
-  accent?: number;
   className?: string;
-}) {
-  let content: ReactNode = children;
-
-  if (accent && typeof children === "string") {
-    const words = children.trim().split(" ");
-    if (accent < words.length) {
-      const head = words.slice(0, -accent).join(" ");
-      const tail = words.slice(-accent).join(" ");
-      content = (
-        <>
-          {head} <em className="italic">{tail}</em>
-        </>
-      );
-    }
-  }
-
+} & ComponentPropsWithoutRef<"h2">) {
   return (
     <Tag
       className={
         "font-rector text-[length:var(--text-headline)] font-normal " +
         `leading-[1.08] tracking-[-0.01em] text-balance ${className}`
       }
+      {...rest}
     >
-      {content}
+      {children}
     </Tag>
   );
 }

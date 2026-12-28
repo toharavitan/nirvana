@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
+import { Headline } from "@/components/ui/Typography";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
-import { fill, localePath, localeTags, type Locale } from "@/i18n/config";
+import { localePath, localeTags, type Locale } from "@/i18n/config";
 import { pageAlternates } from "@/i18n/metadata";
 
 
@@ -70,28 +70,24 @@ export function FaqPage({ locale }: { locale: Locale }) {
       <SiteNav />
 
       <main>
-        <section className="relative overflow-hidden bg-bone pb-16 pt-36 text-center sm:pb-20 sm:pt-52">
+        <section className="relative overflow-hidden bg-bone pb-10 pt-32 text-center sm:pt-40">
           <Container width="default" className="relative z-10">
-            <Eyebrow className="justify-center">
-              {faq.eyebrow}
-            </Eyebrow>
-            <Headline as="h1" className="mt-6 text-ink">
+            <Headline as="h1" className="text-ink">
               {faq.headline}
             </Headline>
-            <Lead className="mx-auto mt-8 max-w-2xl">{faq.lead}</Lead>
           </Container>
         </section>
 
-        <section className="relative overflow-hidden bg-bone pb-28 sm:pb-40">
+        <section className="relative overflow-hidden bg-bone pb-16 sm:pb-20">
           <Container width="default" className="relative z-10">
-            <ol className="flex flex-col gap-12 sm:gap-14">
+            <ol className="flex flex-col gap-6">
               {faq.items.map((item) => (
                 <li
                   key={item.q}
-                  className="grid gap-x-10 gap-y-3 border-t hairline pt-8 sm:grid-cols-12"
+                  className="grid gap-x-10 gap-y-3 border-t hairline pt-6 sm:grid-cols-12"
                 >
                   <div className="flex gap-4 sm:col-span-5">
-                    <h2 className="font-display text-2xl font-light text-ink sm:text-[1.75rem]">
+                    <h2 className="font-sans text-[0.95rem] font-semibold text-ink">
                       {item.q}
                     </h2>
                   </div>
@@ -101,10 +97,6 @@ export function FaqPage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
-
-            <p className="mt-16 border-t hairline pt-10 font-display text-xl font-light italic leading-relaxed text-teak sm:text-2xl">
-              {fill(faq.closing, { email: site.contact.email })}
-            </p>
           </Container>
         </section>
       </main>

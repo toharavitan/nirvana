@@ -1,7 +1,13 @@
 "use client";
 
+import {
+  AirVent, Bath, Bed, BedDouble, BedSingle, Blinds, Car, Clock, CookingPot, Dices, Droplets,
+  Fan, Flame, GlassWater, Layers, MapPin, ScrollText, ShowerHead, SoapDispenserDroplet, Sofa, Tv, Users,
+  Utensils, WashingMachine, WavesLadder, Wifi, type LucideIcon,
+} from "lucide-react";
 import NextImage from "next/image";
-import { useCallback, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useId, useRef, useState, type ReactNode } from "react";
 
 import {
   DURATION,
@@ -17,8 +23,8 @@ import {
 
 import { Container } from "@/components/ui/Container";
 import type { SiteImage } from "@/content/media";
-import { fill } from "@/i18n/config";
-import { useContent } from "@/i18n/LocaleProvider";
+import { fill, localePath } from "@/i18n/config";
+import { useContent, useLocale } from "@/i18n/LocaleProvider";
 
 export type ShowcaseVilla = {
   slug: string;
@@ -31,8 +37,8 @@ export type ShowcaseVilla = {
 };
 
 /**
- * Every villa on one page, as alternating rows: copy on one side, a photo
- * carrier on the other, swapping sides each row so the page reads as a
+ * Every villa on one page, as alternating rows: copy on one side, a wide
+ * photo carrier on the other, swapping sides each row so the page reads as a
  * zig-zag rather than a stack. Each row carries its slug as an id, so the
  * nav's per-villa links (and the old /villas/<slug> URLs, which redirect
  * here) land on the right villa.
@@ -57,136 +63,178 @@ export function VillaShowcase({ villas }: { villas: ShowcaseVilla[] }) {
   );
 }
 
+/*
+ * Icons, matched by position to the lists in `villasPage` (content/site.ts;
+ * the Spanish lists keep the same order). Reorder a list there and its icons
+ * here together.
+ */
+const FACT_ICONS = [Users, BedDouble, Bath, WavesLadder];
+const KNOW_ICONS = [Clock, Car, MapPin, ScrollText];
+const AMENITY_ICONS = [
+  Users, // guests
+  BedDouble, // master room
+  Bed, // mini master
+  BedSingle, // middle room
+  SoapDispenserDroplet, // bath products
+  Layers, // linens and towels
+  Droplets, // bath and pool towels
+  AirVent, // AC
+  Fan, // ceiling fans
+  Wifi,
+  Blinds, // blackout curtains
+  CookingPot, // kitchen
+  Utensils, // dining table
+  GlassWater, // filtered water
+  Sofa, // living room
+  Tv,
+  Dices, // board games
+  WavesLadder, // private pool
+  ShowerHead, // outdoor shower
+  Flame, // BBQ
+  WashingMachine,
+];
+
+/** Thin line icon; decorative, since the words beside it say the same. */
+function Icon({ icon: Glyph, className = "" }: { icon?: LucideIcon; className?: string }) {
+  return Glyph ? (
+    <Glyph aria-hidden strokeWidth={1.25} className={`size-[1.15rem] shrink-0 text-ink ${className}`} />
+  ) : null;
+}
+
+type PanelName = "know" | "amenities";
+
+const TOGGLE =
+  "inline-flex cursor-pointer items-center gap-2 border-b border-ink/30 pb-1 font-sans text-[0.68rem] uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink";
+
 function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }) {
   const { site, villasPage: t } = useContent();
-  const [amenitiesOpen, setAmenitiesOpen] = useState(false);
-  const amenitiesId = useId();
-  const panelRef = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
+  const [open, setOpen] = useState<Record<PanelName, boolean>>({ know: false, amenities: false });
+  const id = useId();
+  const panels = useRef<Record<PanelName, HTMLDivElement | null>>({ know: null, amenities: null });
 
-  // The amenities slide open rather than snapping: the panel grows to its
-  // natural height while the items rise in one after another, and closes
-  // quicker than it opens. The page below moves with it, so once it settles
-  // the scroll triggers and Lenis re-measure the new page height.
-  const toggleAmenities = () => {
-    const panel = panelRef.current;
+  const toggle = (name: PanelName) => {
+    const panel = panels.current[name];
     if (!panel) return;
-    const open = !amenitiesOpen;
-    setAmenitiesOpen(open);
-
-    const items = panel.querySelectorAll("li");
-    const settle = () => {
-      refreshScrollTriggers();
-      getLenis()?.resize();
-    };
-    gsap.killTweensOf([panel, items]);
-
-    if (prefersReducedMotion()) {
-      gsap.set(panel, { height: open ? "auto" : 0 });
-      gsap.set(items, { autoAlpha: open ? 1 : 0, y: 0 });
-      settle();
-      return;
-    }
-
-    if (open) {
-      gsap.to(panel, {
-        height: "auto",
-        duration: DURATION.base,
-        ease: EASING.premium,
-        onComplete: settle,
-      });
-      gsap.fromTo(
-        items,
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: DURATION.base,
-          ease: EASING.premium,
-          stagger: STAGGER.tight,
-          delay: 0.08,
-        },
-      );
-    } else {
-      gsap.to(items, {
-        autoAlpha: 0,
-        y: 6,
-        duration: DURATION.fast * 0.6,
-        ease: EASING.soft,
-        stagger: { each: STAGGER.tight / 2, from: "end" },
-      });
-      gsap.to(panel, {
-        height: 0,
-        duration: DURATION.fast * 1.5,
-        ease: EASING.smooth,
-        delay: 0.1,
-        onComplete: settle,
-      });
-    }
+    // One panel at a time, so the column stays short and tidy.
+    const other: PanelName = name === "know" ? "amenities" : "know";
+    const otherPanel = panels.current[other];
+    if (open[other] && otherPanel) slide(otherPanel, false);
+    slide(panel, !open[name]);
+    setOpen({ know: false, amenities: false, [name]: !open[name] });
   };
+
+  const button = (name: PanelName, label: string) => (
+    <button
+      type="button"
+      onClick={() => toggle(name)}
+      aria-expanded={open[name]}
+      aria-controls={`${id}-${name}`}
+      className={TOGGLE}
+    >
+      {label}
+      <span
+        aria-hidden
+        className={`inline-block transition-transform duration-500 ease-out ${open[name] ? "rotate-45" : ""}`}
+      >
+        +
+      </span>
+    </button>
+  );
+
+  // Starts collapsed from the server (height 0) so nothing jumps on load;
+  // inert while closed so it's skipped by keyboard and screen readers.
+  const panel = (name: PanelName, children: ReactNode) => (
+    <div
+      ref={(el) => {
+        panels.current[name] = el;
+      }}
+      id={`${id}-${name}`}
+      aria-hidden={!open[name]}
+      inert={!open[name]}
+      className="h-0 overflow-hidden"
+    >
+      {children}
+    </div>
+  );
 
   return (
     <li
       id={villa.slug}
-      className="villa-row grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-x-10"
+      className="villa-row grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-x-16"
     >
-      <div
-        className={`lg:col-span-5 ${flipped ? "lg:order-2 lg:col-start-8" : ""}`}
-      >
+      <div className={`lg:col-span-5 ${flipped ? "lg:order-2" : ""}`}>
         <p className="flex items-center gap-3 font-sans text-[0.68rem] uppercase tracking-[0.24em] text-stone">
           {villa.number ? (
             <>
-              <span className="text-teak">#{villa.number}</span>
+              <span className="text-ink">#{villa.number}</span>
               <span aria-hidden className="h-px w-12 bg-current opacity-40" />
             </>
           ) : null}
           {t.rowEyebrow[villa.collection]}
         </p>
-        <h2 className="mt-5 font-display text-5xl font-light leading-none text-ink sm:text-6xl">
+        <h2 className="mt-5 font-rector text-5xl leading-none text-ink sm:text-6xl">
           {villa.name}
         </h2>
-        <p className="mt-7 max-w-md font-sans text-base font-light leading-relaxed text-ink/70 text-pretty">
-          {t.blurb}
-        </p>
-        <p className="mt-5 font-sans text-[0.68rem] uppercase tracking-[0.2em] text-clay">
-          {fill(t.facts, { guests: villa.guests })}
-        </p>
-
-        <button
-          type="button"
-          onClick={toggleAmenities}
-          aria-expanded={amenitiesOpen}
-          aria-controls={amenitiesId}
-          className="mt-8 inline-flex cursor-pointer items-center gap-2 border-b border-ink/30 pb-1 font-sans text-[0.68rem] uppercase tracking-[0.24em] text-ink transition-colors hover:border-teak hover:text-teak"
-        >
-          {t.viewAmenities}
-          <span
-            aria-hidden
-            className={`inline-block transition-transform duration-500 ease-out ${amenitiesOpen ? "rotate-45" : ""}`}
-          >
-            +
-          </span>
-        </button>
-
-        {/* Starts collapsed from the server (height 0) so nothing jumps on load;
-            inert while closed so it's skipped by keyboard and screen readers. */}
-        <div
-          ref={panelRef}
-          id={amenitiesId}
-          aria-hidden={!amenitiesOpen}
-          inert={!amenitiesOpen}
-          className="h-0 overflow-hidden"
-        >
-          <ul className="grid max-w-lg grid-cols-1 gap-x-8 gap-y-3 pt-6 sm:grid-cols-2">
-            {t.amenities.map((item) => (
-              <li
-                key={item}
-                className="invisible border-t hairline pt-3 font-sans text-sm font-light text-ink/75"
-              >
-                {fill(item, { guests: villa.guests })}
+        <ul className="mt-6 grid w-fit grid-cols-2 gap-x-10 gap-y-3 font-sans text-sm font-light text-clay">
+          {fill(t.facts, { guests: villa.guests })
+            .split(" · ")
+            .map((fact, i) => (
+              <li key={fact} className="flex items-center gap-2.5">
+                <Icon icon={FACT_ICONS[i]} />
+                {fact}
               </li>
             ))}
-          </ul>
+        </ul>
+
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+          {button("know", t.thingsToKnow)}
+          {button("amenities", t.viewAmenities)}
         </div>
+
+        {panel(
+          "know",
+          <div className="max-w-lg pt-6">
+            <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {t.know.map((group, i) => (
+                <div key={group.title} data-item className="invisible border-t hairline pt-3">
+                  <dt className="flex items-center gap-2.5 font-rector text-lg text-ink">
+                    <Icon icon={KNOW_ICONS[i]} />
+                    {group.title}
+                  </dt>
+                  {group.lines.map((line) => (
+                    <dd key={line} className="mt-1.5 font-sans text-sm font-light text-clay">
+                      {line}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+            <Link
+              href={localePath(locale, "/terms")}
+              data-item
+              className="invisible mt-6 inline-block font-sans text-sm text-ink underline underline-offset-4"
+            >
+              {t.allRules}
+            </Link>
+          </div>,
+        )}
+
+        {panel(
+          "amenities",
+          <ul className="grid max-w-lg gap-x-8 gap-y-3 pt-6 sm:grid-cols-2">
+            {t.amenities.map((item, i) => (
+              <li
+                key={item}
+                data-item
+                className="invisible flex items-start gap-3 border-t hairline pt-3 font-sans text-sm font-light text-clay"
+              >
+                <Icon icon={AMENITY_ICONS[i]} className="mt-px" />
+                <span>{fill(item, { guests: villa.guests })}</span>
+              </li>
+            ))}
+          </ul>,
+        )}
 
         <div className="mt-10">
           {/* Booking goes through Airbnb while the reservation page is off. */}
@@ -202,11 +250,62 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
         </div>
       </div>
 
-      <div className={`lg:col-span-6 ${flipped ? "lg:order-1 lg:col-start-1 lg:row-start-1" : "lg:col-start-7"}`}>
+      <div className={`lg:col-span-7 ${flipped ? "lg:order-1" : ""}`}>
         <PhotoCarrier name={villa.name} photos={villa.photos} />
       </div>
     </li>
   );
+}
+
+/**
+ * Slides a panel open or shut: it grows to its natural height while its items
+ * rise in one after another, and closes quicker than it opens. The page below
+ * moves with it, so once it settles the scroll triggers and Lenis re-measure.
+ */
+function slide(panel: HTMLElement, open: boolean) {
+  const items = panel.querySelectorAll("[data-item]");
+  const settle = () => {
+    refreshScrollTriggers();
+    getLenis()?.resize();
+  };
+  gsap.killTweensOf([panel, ...items]);
+
+  if (prefersReducedMotion()) {
+    gsap.set(panel, { height: open ? "auto" : 0 });
+    gsap.set(items, { autoAlpha: open ? 1 : 0, y: 0 });
+    settle();
+    return;
+  }
+
+  if (open) {
+    gsap.to(panel, {
+      height: "auto",
+      duration: DURATION.base,
+      ease: EASING.premium,
+      onComplete: settle,
+    });
+    gsap.fromTo(
+      items,
+      { autoAlpha: 0, y: 12 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: DURATION.base,
+        ease: EASING.premium,
+        stagger: STAGGER.tight / 2,
+        delay: 0.08,
+      },
+    );
+  } else {
+    gsap.to(items, { autoAlpha: 0, duration: DURATION.fast * 0.6, ease: EASING.soft });
+    gsap.to(panel, {
+      height: 0,
+      duration: DURATION.fast * 1.5,
+      ease: EASING.smooth,
+      delay: 0.1,
+      onComplete: settle,
+    });
+  }
 }
 
 /**
@@ -248,7 +347,7 @@ function PhotoCarrier({ name, photos }: { name: string; photos: SiteImage[] }) {
         if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
         touchStart.current = null;
       }}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-limestone shadow-[0_18px_50px_-20px_rgba(20,25,26,0.35)] outline-none focus-visible:ring-2 focus-visible:ring-teak"
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-limestone shadow-[0_18px_50px_-20px_rgba(17,17,17,0.35)] sm:aspect-[3/2] lg:max-h-[calc(100svh-11.5rem)] outline-none focus-visible:ring-2 focus-visible:ring-teak"
     >
       {photos.map((photo, i) => {
         if (!mounted.has(i)) return null;
@@ -278,7 +377,7 @@ function PhotoCarrier({ name, photos }: { name: string; photos: SiteImage[] }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 58vw"
               priority={i === 0 && name.endsWith("01")}
               className={portrait ? "object-contain" : "object-cover"}
             />

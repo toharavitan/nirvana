@@ -15,7 +15,7 @@ import type { Locale } from "@/i18n/config";
  *               components/sections/HeroSlideshow.tsx), which had replaced the
  *               scroll-scrubbed journey (components/sections/Hero.tsx).
  *   Essence     the client's welcome, and the three headline facts
- *   GuestReviews  eight real guest reviews and the Airbnb rating
+ *   GuestReviews  real guest reviews drifting past, and the Airbnb rating
  *   (Moments, the strip of generic Costa Rica photos, is off for now —
  *   components/sections/Moments.tsx — until the client's own photos replace
  *   them.)

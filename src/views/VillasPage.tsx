@@ -66,7 +66,7 @@ export function VillasPage({ locale }: { locale: Locale }) {
     <>
       <SiteNav />
 
-      <main className="pt-32 sm:pt-40">
+      <main className="pt-28 sm:pt-32">
         <h1 className="sr-only">{villasPage.headline}</h1>
         <VillaShowcase villas={showcase} />
       </main>

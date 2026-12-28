@@ -1,213 +1,233 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
-import { reveal, useGSAPAnimation } from "@leadstrikes/motion-engine";
+import { gsap, prefersReducedMotion, useReducedMotion } from "@leadstrikes/motion-engine";
 
 import { Container } from "@/components/ui/Container";
 import { ReviewsDialog } from "@/components/ui/ReviewsDialog";
+import { Headline } from "@/components/ui/Typography";
 import { fill } from "@/i18n/config";
 import { useContent } from "@/i18n/LocaleProvider";
 
-type Review = {
-  name: string;
-  location: string;
-  date: string;
-  text: string;
-};
+/** How fast the row drifts, in pixels a second. */
+const SPEED = 32;
+/** A card at the edges, relative to the one in the middle. */
+const SMALL = 0.84;
 
-/** Avatar grounds, cycled per guest — brand tones, never photos we don't have. */
-const AVATAR_TONES = [
-  "bg-teak text-bone",
-  "bg-lagoon text-bone",
-  "bg-slate-deep text-bone",
-  "bg-limestone text-ink",
-  "bg-clay text-bone",
-];
-
-/** A laurel branch, drawn; `flip` mirrors it for the right-hand side. */
-function Laurel({ flip = false }: { flip?: boolean }) {
+/** One big double quote mark, drawn so both of its sizes match. */
+function QuoteMark({ className }: { className: string }) {
   return (
-    <svg
-      viewBox="0 0 40 72"
-      aria-hidden
-      className={`h-16 w-auto text-ink sm:h-20 ${flip ? "-scale-x-100" : ""}`}
-    >
-      <path d="M30 70 C14 58 8 40 12 6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-      {[
-        [11, 10, -20],
-        [9, 22, -35],
-        [9, 34, -45],
-        [12, 46, -55],
-        [18, 57, -65],
-      ].map(([x, y, r]) => (
-        <ellipse
-          key={`${x}-${y}`}
-          cx={x}
-          cy={y}
-          rx="4.2"
-          ry="8"
-          fill="currentColor"
-          transform={`rotate(${r} ${x} ${y}) translate(-5 0)`}
-        />
-      ))}
-      {[
-        [16, 16, 30],
-        [16, 28, 40],
-        [18, 40, 50],
-        [23, 51, 60],
-      ].map(([x, y, r]) => (
-        <ellipse
-          key={`r-${x}-${y}`}
-          cx={x}
-          cy={y}
-          rx="3.6"
-          ry="7"
-          fill="currentColor"
-          transform={`rotate(${r} ${x} ${y}) translate(5 0)`}
-        />
-      ))}
+    <svg viewBox="0 0 48 36" fill="currentColor" aria-hidden className={className}>
+      <path d="M20 0C8 3 0 12 0 24c0 7 4.500 12 10.500 12S20 31.500 20 26s-3.500-9.500-9-9.500c-1 0-2 .2-2.500.4C9.500 11 14 6 20 4zM47 0C35 3 27 12 27 24c0 7 4.500 12 10.500 12S47 31.500 47 26s-3.500-9.500-9-9.500c-1 0-2 .2-2.500.4C36.500 11 41 6 47 4z" />
     </svg>
   );
 }
 
-/**
- * One review, styled as a received message: the words in a bubble whose tail
- * points down to the guest, then the guest's avatar, name and where they're
- * from — the way a note reads in the Airbnb inbox.
- */
-function MessageCard({ review, tone }: { review: Review; tone: string }) {
-  return (
-    <figure className="flex w-[19rem] shrink-0 flex-col sm:w-[23rem]">
-      <blockquote className="relative flex-1 rounded-[1.75rem] rounded-bl-md bg-bone p-6 shadow-[0_1px_2px_rgba(20,25,26,0.06),0_12px_32px_-12px_rgba(20,25,26,0.18)] transition-transform duration-500 ease-out hover:-translate-y-1">
-        <div className="flex items-center justify-between gap-4">
-          <span aria-hidden className="text-[0.8rem] tracking-[0.12em] text-ink">
-            ★★★★★
-          </span>
-          <span className="font-sans text-[0.7rem] text-stone">{review.date}</span>
-        </div>
-        <p
-          lang="en"
-          className="mt-3 line-clamp-6 font-sans text-[0.95rem] leading-relaxed text-ink/80"
-        >
-          {review.text}
-        </p>
-        {/* The bubble's tail. */}
-        <span
-          aria-hidden
-          className="absolute -bottom-2 left-0 size-4 bg-bone [clip-path:polygon(0_0,100%_0,0_100%)]"
-        />
-      </blockquote>
-      <figcaption className="mt-4 flex items-center gap-3 pl-1">
-        <span
-          aria-hidden
-          className={`flex size-10 items-center justify-center rounded-full font-sans text-sm font-semibold ${tone}`}
-        >
-          {review.name.charAt(0)}
-        </span>
-        <span className="flex flex-col">
-          <span className="font-sans text-sm font-semibold text-ink">{review.name}</span>
-          <span className="font-sans text-xs text-stone">{review.location}</span>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
+const CONTROL =
+  "flex size-11 cursor-pointer items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-bone";
 
 /**
- * A row of message cards drifting sideways forever. The list is rendered
- * twice and the track slides by exactly half its width, so the loop has no
- * seam; the copy is hidden from assistive tech. Hovering pauses it, and under
- * reduced motion it stands still and scrolls by hand instead.
- */
-function MessageRow({
-  reviews,
-  reverse = false,
-  offset = 0,
-}: {
-  reviews: Review[];
-  reverse?: boolean;
-  offset?: number;
-}) {
-  const cards = (hidden: boolean) =>
-    reviews.map((review, i) => (
-      <li key={`${review.name}-${hidden}`} aria-hidden={hidden || undefined}>
-        <MessageCard
-          review={review}
-          tone={AVATAR_TONES[(i + offset) % AVATAR_TONES.length]}
-        />
-      </li>
-    ));
-
-  return (
-    <div className="marquee [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-      <ul
-        className="marquee-track flex gap-6 pb-4 pr-6"
-        data-reverse={reverse || undefined}
-      >
-        {cards(false)}
-        {cards(true)}
-      </ul>
-    </div>
-  );
-}
-
-/**
- * Guest experiences on the home page, in the Airbnb idiom: the Guest
- * favourite rating between laurels, then the guests' own words as message
- * cards in two rows drifting in opposite directions. Eight real reviews,
- * chosen in `reviews.featured`, stay in the guests' own English in every
- * language; the full set opens in the reviews pop-up.
+ * Guest reviews as a row of cards drifting past a large panel, each growing
+ * as it reaches the middle. The row pauses under the pointer and with the
+ * button, can be dragged or stepped, and stands still for visitors who ask
+ * for less motion. Chosen in `reviews.featured`; reviews stay in the guests'
+ * own English in every language.
  */
 export function GuestReviews() {
-  const scope = useRef<HTMLElement>(null);
+  const rowRef = useRef<HTMLUListElement>(null);
+  // Null until the visitor uses a control; until then, the system decides.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const reducedMotion = useReducedMotion();
+  const playing = choice ?? !reducedMotion;
   const { reviews, ui } = useContent();
+  const t = ui.reviews;
+
+  // Read by the ticker every frame, so kept out of React state.
+  const motion = useRef({ offset: 0, playing: true, hover: false, drag: null as number | null, tween: null as gsap.core.Tween | null });
 
   const featured = reviews.featured
     .map((name) => reviews.items.find((r) => r.name === name))
     .filter((r): r is (typeof reviews.items)[number] => Boolean(r));
-  const half = Math.ceil(featured.length / 2);
+  // Twice over, so the loop still fills a very wide screen.
+  const cards = [...featured, ...featured];
 
-  useGSAPAnimation(() => {
-    reveal(".reviews-head", { scroll: true });
-    reveal(".reviews-rows", { scroll: true });
-  }, { scope });
+  useEffect(() => {
+    motion.current.playing = playing;
+  }, [playing]);
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const m = motion.current;
+    const items = Array.from(row.children) as HTMLElement[];
+
+    let step = 0;
+    const measure = () => {
+      step = items[0].offsetWidth + 20;
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(items[0]);
+
+    const frame = (_time: number, delta: number) => {
+      if (m.playing && !m.hover && m.drag === null && !m.tween?.isActive()) {
+        m.offset += (SPEED * Math.min(delta, 50)) / 1000 / step;
+      }
+      const n = items.length;
+      items.forEach((item, i) => {
+        // Distance from the middle, in cards, wrapped into [-n/2, n/2).
+        const d = gsap.utils.wrap(-n / 2, n / 2, i - m.offset);
+        const near = Math.max(0, 1 - Math.abs(d) / 1.5);
+        const eased = near * near * (3 - 2 * near);
+        item.style.transform = `translate3d(calc(${d * step}px - 50%), 0, 0) scale(${SMALL + (1 - SMALL) * eased})`;
+        item.style.zIndex = String(Math.round(eased * 10));
+      });
+    };
+
+    // Only runs while the row is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      gsap.ticker.remove(frame);
+      if (entry.isIntersecting) gsap.ticker.add(frame);
+    });
+    observer.observe(row);
+
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+      gsap.ticker.remove(frame);
+      m.tween?.kill();
+    };
+  }, []);
+
+  const stepBy = (direction: 1 | -1) => {
+    const m = motion.current;
+    m.tween?.kill();
+    // Stepping is reading at one's own pace, so the drift stops.
+    setChoice(false);
+    m.tween = gsap.to(m, {
+      offset: Math.round(m.offset) + direction,
+      duration: prefersReducedMotion() ? 0 : 0.7,
+      ease: "power3.out",
+    });
+  };
+
+  const onPointerDown = (e: PointerEvent<HTMLUListElement>) => {
+    if (e.button !== 0) return;
+    motion.current.tween?.kill();
+    motion.current.drag = e.clientX;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: PointerEvent<HTMLUListElement>) => {
+    const m = motion.current;
+    if (m.drag === null) return;
+    const card = e.currentTarget.firstElementChild as HTMLElement;
+    m.offset -= (e.clientX - m.drag) / (card.offsetWidth + 20);
+    m.drag = e.clientX;
+  };
+  const endDrag = () => {
+    motion.current.drag = null;
+  };
 
   return (
-    <section ref={scope} className="overflow-hidden bg-sand py-24 sm:py-32" id="reviews">
-      <Container width="wide">
-        <header className="reviews-head flex flex-col items-center text-center" data-reveal>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <Laurel />
-            <span className="font-rector text-7xl leading-none text-ink sm:text-8xl">
-              {reviews.rating}
-            </span>
-            <Laurel flip />
+    <section className="overflow-hidden bg-sand py-16 sm:py-20" id="reviews">
+      <div className="relative">
+        {/* The panel the cards pass in front of. */}
+        <Container className="absolute inset-x-0 top-0 h-[calc(100%-3rem)]">
+          <div className="relative h-full rounded-2xl bg-bone shadow-[0_18px_50px_-20px_rgba(17,17,17,0.25)]">
+            <QuoteMark className="absolute left-6 top-6 w-14 text-sand sm:left-12 sm:top-10 sm:w-28" />
           </div>
-          <h2 className="mt-4 font-sans text-xl font-semibold text-ink sm:text-2xl">
-            {reviews.badge}
-          </h2>
-          <p className="mt-2 max-w-sm font-sans text-sm text-clay">
-            {reviews.distinction} · {fill(ui.reviews.countLabel, { count: reviews.count })}
+        </Container>
+
+        <header className="relative px-6 pt-20 text-center sm:pt-14">
+          <Headline className="text-ink">{reviews.headline}</Headline>
+          <span aria-hidden className="mx-auto mt-4 flex w-24 gap-1.5">
+            <span className="h-px flex-1 bg-ink" />
+            <span className="h-px w-2 bg-ink" />
+          </span>
+          <p className="mt-4 font-sans text-sm text-clay">
+            {reviews.rating} <span aria-hidden>★</span> {reviews.badge} ·{" "}
+            {fill(t.countLabel, { count: reviews.count })}
           </p>
         </header>
-      </Container>
 
-      <div className="reviews-rows mt-14 flex flex-col gap-6 sm:mt-16" data-reveal>
-        <MessageRow reviews={featured.slice(0, half)} />
-        <MessageRow reviews={featured.slice(half)} reverse offset={2} />
+        <ul
+          ref={rowRef}
+          onPointerEnter={(e) => {
+            if (e.pointerType === "mouse") motion.current.hover = true;
+          }}
+          onPointerLeave={() => {
+            motion.current.hover = false;
+          }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          className="relative mt-8 h-[30rem] sm:h-[28rem] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        >
+          {cards.map((review, i) => {
+            const d = i < featured.length ? i : i - cards.length;
+            const start: CSSProperties = {
+              transform: `translate3d(calc(${d} * (100% + 20px) - 50%), 0, 0) scale(${d ? SMALL : 1})`,
+            };
+            return (
+              <li
+                key={i}
+                aria-hidden={i >= featured.length || undefined}
+                style={start}
+                className="absolute left-1/2 top-0 flex h-[29rem] w-[19rem] flex-col items-center rounded-2xl bg-bone px-7 py-7 shadow-[0_18px_44px_-18px_rgba(17,17,17,0.32)] will-change-transform sm:h-[27rem] sm:w-[21rem]"
+              >
+                <span
+                  aria-hidden
+                  className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink font-rector text-2xl leading-none text-bone"
+                >
+                  {review.name[0]}
+                </span>
+                <p className="mt-3 font-rector text-xl leading-tight text-ink">{review.name}</p>
+                <p className="mt-1 text-center font-sans text-xs text-stone">
+                  {review.location} · {review.date}
+                </p>
+                <blockquote lang="en" className="relative mt-5 w-full flex-1">
+                  <QuoteMark className="absolute -left-2 -top-2 w-10 text-sand" />
+                  <p className="relative font-sans text-[0.86rem] font-light leading-[1.65] text-ink/80 text-pretty">
+                    {review.text}
+                  </p>
+                </blockquote>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
-      <Container width="wide">
-        <div className="mt-10 flex flex-col items-center gap-4">
-          <ReviewsDialog className="cursor-pointer rounded-xl border border-ink px-7 py-3.5 font-sans text-sm font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-bone">
-            {fill(ui.reviews.showAll, { count: reviews.count })}
-          </ReviewsDialog>
-          {ui.reviews.originalLanguage ? (
-            <p className="font-sans text-xs text-stone">{ui.reviews.originalLanguage}</p>
-          ) : null}
+      <div className="mt-8 flex flex-col items-center gap-6 px-6">
+        <div className="flex gap-3">
+          <button type="button" onClick={() => stepBy(-1)} aria-label={t.previous} className={CONTROL}>
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+              <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          </button>
+          <button type="button" onClick={() => setChoice(!playing)} aria-label={playing ? t.pause : t.play} className={CONTROL}>
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+              {playing ? (
+                <path d="M9 6v12M15 6v12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+              ) : (
+                <path d="M8 5.500v13l10.500-6.500z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" fill="none" />
+              )}
+            </svg>
+          </button>
+          <button type="button" onClick={() => stepBy(1)} aria-label={t.next} className={CONTROL}>
+            <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+              <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          </button>
         </div>
-      </Container>
+        <ReviewsDialog className="cursor-pointer border border-ink px-6 py-3 font-sans text-[0.68rem] uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-ink hover:text-bone">
+          {t.showAll}
+        </ReviewsDialog>
+        {t.originalLanguage ? (
+          <p className="font-sans text-xs text-stone">{t.originalLanguage}</p>
+        ) : null}
+      </div>
     </section>
   );
 }

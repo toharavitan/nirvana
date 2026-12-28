@@ -31,7 +31,7 @@ export function TermsPage({ locale }: { locale: Locale }) {
       <SiteNav />
 
       <main>
-        <section className="relative overflow-hidden bg-bone pb-16 pt-36 text-center sm:pb-20 sm:pt-52">
+        <section className="relative overflow-hidden bg-bone pb-10 pt-32 text-center sm:pt-40">
           <Container width="default" className="relative z-10">
             <Eyebrow className="justify-center">
               {terms.eyebrow}
@@ -43,16 +43,16 @@ export function TermsPage({ locale }: { locale: Locale }) {
           </Container>
         </section>
 
-        <section className="relative overflow-hidden bg-bone pb-28 sm:pb-40">
+        <section className="relative overflow-hidden bg-bone pb-16 sm:pb-20">
           <Container width="default" className="relative z-10">
-            <ol className="flex flex-col gap-12 sm:gap-14">
+            <ol className="flex flex-col gap-7">
               {terms.sections.map((section) => (
                 <li
                   key={section.heading}
-                  className="grid gap-x-10 gap-y-3 border-t hairline pt-8 sm:grid-cols-12"
+                  className="grid gap-x-10 gap-y-3 border-t hairline pt-6 sm:grid-cols-12"
                 >
                   <div className="flex items-baseline gap-4 sm:col-span-5">
-                    <h2 className="font-display text-2xl font-light text-ink sm:text-[1.75rem]">
+                    <h2 className="font-rector text-xl text-ink">
                       {section.heading}
                     </h2>
                   </div>
@@ -63,7 +63,7 @@ export function TermsPage({ locale }: { locale: Locale }) {
               ))}
             </ol>
 
-            <p className="mt-16 border-t hairline pt-10 font-display text-xl font-light italic leading-relaxed text-teak sm:text-2xl">
+            <p className="mt-16 border-t hairline pt-10 font-rector text-lg leading-relaxed text-ink">
               {terms.closing}
             </p>
           </Container>

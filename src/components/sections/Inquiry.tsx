@@ -127,7 +127,7 @@ export function Inquiry() {
               {inquiry.eyebrow}
             </Eyebrow>
 
-            <Headline accent={2} className="inquiry-headline mt-6 text-bone">
+            <Headline className="inquiry-headline mt-6 text-bone">
               {inquiry.headline}
             </Headline>
 
@@ -277,7 +277,7 @@ export function Inquiry() {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="cursor-pointer border border-bone/30 px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.25em] text-bone transition-all duration-300 hover:border-teak hover:bg-teak hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer border border-bone/30 px-10 py-4 font-sans text-[0.7rem] uppercase tracking-[0.25em] text-bone transition-all duration-300 hover:border-sand hover:bg-sand hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {status === "sending" ? t.sending : t.send}
                   </button>

@@ -62,8 +62,5 @@ export function getNav(locale: Locale): readonly NavItem[] {
     { label: ui.nav.tamarindo, href: to("/tamarindo") },
     { label: ui.nav.concierge, href: to("/experiences") },
     { label: ui.nav.faq, href: to("/faq") },
-    // The footer's contact column — every page has the footer, so this
-    // scrolls in place wherever the visitor is.
-    { label: ui.nav.contact, href: "#contact" },
   ];
 }

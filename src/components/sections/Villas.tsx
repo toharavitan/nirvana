@@ -152,7 +152,7 @@ export function Villas({
           <Eyebrow className="villas-eyebrow" data-reveal>
             {villa.eyebrow}
           </Eyebrow>
-          <Headline accent={2} className="villas-headline mt-6 text-ink">
+          <Headline className="villas-headline mt-6 text-ink">
             {villa.headline}
           </Headline>
 

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Poppins } from "next/font/google";
+import { Poppins } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
@@ -19,28 +19,20 @@ import "@/app/globals.css";
 // with no token set, nothing loads. See .env.example.
 const cfBeaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 // Poppins stands in for Sendero's body face (Sofia Pro) — a warm geometric
 // sans that carries the same airy, light-weight register. Weights kept lean to
 // match the delicate feel the design already leans on (font-light everywhere).
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
 const ogImage = "/images/pool-dusk.webp";
 
 export const viewport: Viewport = {
-  themeColor: "#14191a",
+  themeColor: "#111111",
 };
 
 export function rootMetadata(locale: Locale): Metadata {
@@ -197,7 +189,7 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
   return (
     <html
       lang={localeTags[locale].lang}
-      className={`${cormorant.variable} ${poppins.variable} antialiased`}
+      className={`${poppins.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

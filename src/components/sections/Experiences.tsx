@@ -1,311 +1,270 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 
-import {
-  STAGGER,
-  parallax,
-  reveal,
-  textReveal,
-  useGSAPAnimation,
-} from "@leadstrikes/motion-engine";
+import { useScrollTo } from "@leadstrikes/motion-engine";
 
 import { Container } from "@/components/ui/Container";
-import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
-import { fill } from "@/i18n/config";
+import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
+import { Headline, Lead } from "@/components/ui/Typography";
 import { useContent } from "@/i18n/LocaleProvider";
 
-// The flip engine touches the DOM at load, so the book is client-only and
-// mounted only once opened.
-const GuideBook = dynamic(
-  () => import("@/components/ui/GuideBook").then((m) => m.GuideBook),
-  { ssr: false },
-);
-
-import costaRicaMap from "@/assets/decor/costa-rica-map.png";
-import signpost from "@/assets/decor/cr-signpost.jpg";
-import rainforestFalls from "@/assets/decor/etienne-delorieux-e5sp18O40yA-unsplash.jpg";
-import adventurePhoto from "@/assets/concierge/adventure.webp";
-import naturePhoto from "@/assets/concierge/nature.webp";
-import oceanPhoto from "@/assets/concierge/ocean.webp";
-import wellnessPhoto from "@/assets/concierge/wellness.webp";
+import guachipelin from "@/assets/concierge/guachipelin.webp";
+import laLeona from "@/assets/concierge/la-leona.webp";
+import rincon from "@/assets/concierge/rincon.webp";
+import zipLine from "@/assets/concierge/zip-line.webp";
+import atv from "@/assets/concierge/stock/atv.webp";
+import boat from "@/assets/concierge/stock/boat.webp";
+import buenaVista from "@/assets/concierge/stock/buena-vista.webp";
+import estuary from "@/assets/concierge/stock/estuary.webp";
+import golfCart from "@/assets/concierge/stock/golf-cart.webp";
+import hero from "@/assets/concierge/stock/hero.webp";
+import horseback from "@/assets/concierge/stock/horseback.webp";
+import llanos from "@/assets/concierge/stock/llanos.webp";
+import massage from "@/assets/concierge/stock/massage.webp";
+import northernBeaches from "@/assets/concierge/stock/northern-beaches.webp";
+import rioCeleste from "@/assets/concierge/stock/rio-celeste.webp";
+import scuba from "@/assets/concierge/stock/scuba.webp";
+import sloth from "@/assets/concierge/stock/sloth.webp";
+import snorkeling from "@/assets/concierge/stock/snorkeling.webp";
+import surfing from "@/assets/concierge/stock/surfing.webp";
+import transportation from "@/assets/concierge/stock/transportation.webp";
 
 /**
- * One photo per category, so each reads as something to want rather than a
- * list. Most are cropped from the concierge guide's own pages (see
- * scripts/extract-concierge-photos.mjs).
+ * The first four come from the client's concierge book and show the tour
+ * itself (scripts/extract-book-photos.mjs). The rest are licensed stock
+ * (scripts/fetch-concierge-photos.mjs), so they carry no alt text claiming to
+ * show the client's own tours.
  */
-const CATEGORY_PHOTOS = {
-  ocean: oceanPhoto,
-  adventure: adventurePhoto,
-  nature: naturePhoto,
-  volcano: rainforestFalls,
-  wellness: wellnessPhoto,
-  explore: signpost,
-} as const;
+const PHOTOS: Record<string, { src: StaticImageData; position?: string }> = {
+  rincon: { src: rincon },
+  "la-leona": { src: laLeona },
+  guachipelin: { src: guachipelin },
+  "zip-line": { src: zipLine, position: "50% 25%" },
+  transportation: { src: transportation, position: "50% 70%" },
+  "golf-cart": { src: golfCart, position: "50% 78%" },
+  "northern-beaches": { src: northernBeaches },
+  surfing: { src: surfing },
+  massage: { src: massage, position: "50% 45%" },
+  estuary: { src: estuary, position: "85% 50%" },
+  horseback: { src: horseback, position: "50% 75%" },
+  atv: { src: atv },
+  boat: { src: boat, position: "50% 60%" },
+  snorkeling: { src: snorkeling },
+  scuba: { src: scuba, position: "80% 50%" },
+  "buena-vista": { src: buenaVista },
+  "rio-celeste": { src: rioCeleste, position: "50% 60%" },
+  sloth: { src: sloth },
+  llanos: { src: llanos },
+};
+
+const BUTTON =
+  "cursor-pointer border px-7 py-3.5 font-sans text-[0.7rem] uppercase tracking-[0.2em] transition-colors duration-300";
+const OUTLINE_BUTTON = `${BUTTON} border-ink hover:bg-ink hover:text-bone`;
+
+type Activity = { image: string; title: string; body: string; includes: string };
+
+function Photo({ image, sizes, className }: { image: string; sizes: string; className: string }) {
+  const { src, position } = PHOTOS[image];
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes={sizes}
+        style={{ objectPosition: position }}
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+      />
+    </div>
+  );
+}
+
+function Details({ activity, large = false }: { activity: Activity; large?: boolean }) {
+  return (
+    <>
+      <h3
+        className={`font-rector leading-tight text-balance ${large ? "text-3xl lg:text-4xl" : "text-[1.4rem]"}`}
+      >
+        {activity.title}
+      </h3>
+      <p
+        className={`mt-2.5 max-w-xl font-sans font-light leading-relaxed text-pretty opacity-80 ${large ? "text-base" : "text-[0.9rem]"}`}
+      >
+        {activity.body}
+      </p>
+      {activity.includes ? (
+        <p className="mt-2.5 max-w-xl font-sans text-[0.78rem] leading-relaxed text-pretty opacity-70">
+          {activity.includes}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+function Card({ activity, sizes }: { activity: Activity; sizes: string }) {
+  return (
+    <li className="group">
+      <Photo image={activity.image} sizes={sizes} className="mb-4 aspect-[4/3]" />
+      <Details activity={activity} />
+    </li>
+  );
+}
 
 /**
- * The experiences page: the Nirvana Concierge introduces itself, then the
- * offering is set out as a menu of categories — each a label against the
- * activities it holds — closing on the ask, with a link out to the full
- * concierge guide and a direct line to the concierge.
- *
- * Top padding clears the fixed header, which sits solid on this route (there is
- * no dark hero here for it to whisper over).
+ * The concierge page: a full-screen arrival, then what to do in four chapters,
+ * each led by one large picture with the rest as cards, and the invitation to
+ * write. No prices, at the client's request.
  */
 export function Experiences() {
-  const scope = useRef<HTMLDivElement>(null);
-  const { experiences, guide, site, ui } = useContent();
+  const { experiences: t, guide, site, ui } = useContent();
+  const scrollTo = useScrollTo();
 
-  // The guide book: null when closed, otherwise the 0-based page to open on.
-  const [bookPage, setBookPage] = useState<number | null>(null);
-  // `page` in the data is 1-based; the book is 0-based.
-  const openGuide = (page: number) => setBookPage(page - 1);
-
-  // The concierge is the working planning channel, so "contact" opens WhatsApp
-  // pre-filled — the same number the floating action uses.
-  const waNumber = site.contact.whatsapp.replace(/\D/g, "");
-  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  const waHref = `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
     ui.experiences.whatsappMessage,
   )}`;
 
-  useGSAPAnimation(() => {
-    const cleanup = textReveal(".concierge-headline", { split: "lines", scroll: true });
-    reveal(".concierge-body", { stagger: STAGGER.base, scroll: true });
-    reveal(".transfers-block", { scroll: true });
-
-    textReveal(".experiences-headline", { split: "lines", scroll: true });
-    reveal(".experiences-intro", { scroll: true });
-    reveal(".experiences-category", { stagger: STAGGER.base, scroll: true });
-
-    // The Costa Rica map floats hard against the scroll: a strong negative
-    // speed reverses the parallax and drives a big travel, so as the visitor
-    // passes it the map sweeps the whole header height — from the "effortless"
-    // line up past the "Discover Costa Rica" headline — moving opposite to the
-    // scroll direction.
-    parallax(".experiences-map", { speed: -1.5 });
-
-    textReveal(".experiences-closing-headline", { split: "lines", scroll: true });
-    reveal(".experiences-closing-body", { scroll: true });
-
-    return cleanup;
-  }, { scope });
+  const byImage = new Map<string, Activity>(t.activities.map((a) => [a.image, a]));
+  const pick = (image: string) => byImage.get(image)!;
+  const [water, land, dayTrips, villa] = t.chapters;
 
   return (
-    <div ref={scope} className="bg-bone text-ink">
-      {/* Concierge introduction ------------------------------------------ */}
-      <section className="relative overflow-hidden pt-40 sm:pt-52">
-        <Container width="wide" className="relative z-10">
-          <div className="relative mx-auto max-w-3xl text-center">
-            <div className="relative">
-              <Eyebrow className="justify-center">
-                {experiences.concierge.eyebrow}
-              </Eyebrow>
-              <Headline
-                accent={3}
-                className="concierge-headline mx-auto mt-6 text-ink"
-              >
-                {experiences.concierge.headline}
-              </Headline>
-              <div className="mx-auto mt-8 max-w-2xl space-y-6">
-                {experiences.concierge.body.map((paragraph) =>
-                  paragraph.startsWith("**") ? (
-                    <p
-                      key={paragraph}
-                      className="concierge-body py-2 font-rector text-2xl text-ink sm:text-3xl"
-                      data-reveal
-                    >
-                      {paragraph.slice(2, -2)}
-                    </p>
-                  ) : (
-                    <Lead
-                      key={paragraph.slice(0, 24)}
-                      className="concierge-body"
-                      data-reveal
-                    >
-                      {paragraph}
-                    </Lead>
-                  ),
-                )}
-              </div>
-              <p
-                className="concierge-body mt-10 font-display text-2xl font-light italic text-teak sm:text-3xl"
-                data-reveal
-              >
-                {experiences.concierge.tagline}
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Private transportation, with the drive times beside it ---------- */}
-      <section className="mt-24 bg-sand py-20 sm:mt-32 sm:py-24">
-        <Container width="wide">
-          <div className="transfers-block grid items-center gap-12 lg:grid-cols-12 lg:gap-16" data-reveal>
-            <div className="lg:col-span-6">
-              <Eyebrow>{experiences.transfers.eyebrow}</Eyebrow>
-              <h2 className="mt-5 font-rector text-4xl font-normal leading-[1.12] text-ink sm:text-5xl">
-                {experiences.transfers.headline}
-              </h2>
-              <Lead className="mt-6 max-w-xl">{experiences.transfers.body}</Lead>
-            </div>
-            <dl className="flex flex-col lg:col-span-5 lg:col-start-8">
-              {experiences.transfers.airports.map((airport) => (
-                <div
-                  key={airport.name}
-                  className="flex items-baseline justify-between gap-6 border-t hairline py-6 last:border-b"
+    <div className="bg-bone text-ink">
+      <section className="relative flex min-h-[100svh] items-end bg-ink text-bone">
+        <Image src={hero} alt="" fill priority sizes="100vw" className="object-cover object-[50%_70%]" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/35" />
+        <Container
+          width="wide"
+          className="relative pb-10 pt-32 animate-in fade-in slide-in-from-bottom-4 duration-1000 motion-reduce:animate-none"
+        >
+          <h1 className="max-w-3xl font-rector text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.02] text-balance">
+            {t.headline}
+          </h1>
+          <p className="mt-5 max-w-2xl font-sans text-[length:var(--text-lead)] font-light leading-[1.7] text-pretty text-bone/90">
+            {t.intro}
+          </p>
+          <GuideFlipbook
+            book={guide}
+            className={`mt-7 ${BUTTON} border-bone bg-bone text-ink hover:bg-transparent hover:text-bone`}
+          >
+            {t.openBook}
+          </GuideFlipbook>
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-1 border-t border-bone/30 pr-16 pt-4 sm:pr-0">
+            {t.chapters.map((chapter) => (
+              <li key={chapter.id}>
+                <a
+                  href={`#${chapter.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo(`#${chapter.id}`);
+                  }}
+                  className="inline-block py-2.5 font-sans text-sm underline-offset-8 hover:underline"
                 >
-                  <dt className="font-display text-2xl font-light text-ink">
-                    {airport.name}
-                  </dt>
-                  <dd className="whitespace-nowrap font-sans text-[0.75rem] uppercase tracking-[0.2em] text-teak">
-                    {airport.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </Container>
-      </section>
-
-      {/* Experiences menu ------------------------------------------------ */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
-        <Container width="wide" className="relative z-10">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <header className="max-w-2xl lg:col-span-5">
-              <Eyebrow>{experiences.eyebrow}</Eyebrow>
-              <Headline accent={2} className="experiences-headline mt-6 text-ink">
-                {experiences.headline}
-              </Headline>
-              <Lead className="experiences-intro mt-8" data-reveal>
-                {experiences.intro}
-              </Lead>
-            </header>
-
-            {/* The 1889 map of Costa Rica, set beside the invitation to
-                explore it — larger, and drifting up on scroll (see parallax
-                above). */}
-            <figure className="experiences-map will-change-transform lg:col-span-7 lg:-my-8 lg:justify-self-end">
-              <Image
-                src={costaRicaMap}
-                alt={ui.experiences.mapAlt}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                // A real paper shadow, not a box-shadow. box-shadow follows the
-                // element's rectangle, so it boxed the torn, transparent edges.
-                // Stacked `drop-shadow` filters trace the PNG's actual
-                // silhouette: a tight contact shadow where the paper meets the
-                // page, then a wide ambient one — together they read as a real
-                // map lying on the surface, ragged edges included.
-                className="h-auto w-full [filter:drop-shadow(0_1px_1px_rgba(20,25,26,0.28))_drop-shadow(0_4px_6px_rgba(20,25,26,0.20))_drop-shadow(0_24px_46px_rgba(20,25,26,0.22))]"
-              />
-            </figure>
-          </div>
-
-          <div className="mt-16 flex flex-col sm:mt-24">
-            {experiences.menu.map((group) => (
-              <div
-                key={group.category}
-                className="experiences-category grid gap-6 border-t hairline py-10 lg:grid-cols-12 lg:gap-16"
-                data-reveal
-              >
-                <div className="lg:col-span-4">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-limestone">
-                    <Image
-                      src={CATEGORY_PHOTOS[group.image]}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 30vw"
-                      className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
-                    />
-                  </div>
-                  <h2 className="mt-5 font-display text-3xl font-light text-ink sm:text-4xl">
-                    {group.category}
-                  </h2>
-                </div>
-
-                <ul className="flex flex-wrap content-start gap-3 lg:col-span-8 lg:pt-2">
-                  {group.items.map((item) => (
-                    <li key={item.name}>
-                      {/* Opens the concierge guide straight to this experience. */}
-                      <button
-                        type="button"
-                        onClick={() => openGuide(item.page)}
-                        aria-label={fill(ui.experiences.openInGuide, { name: item.name })}
-                        className="cursor-pointer rounded-full border border-ink/15 px-5 py-2.5 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-clay transition-colors duration-300 hover:border-teak hover:bg-teak hover:text-bone"
-                      >
-                        {item.name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  {chapter.title}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </Container>
       </section>
 
-      {/* Closing ask + concierge guide ----------------------------------- */}
-      <section className="bg-ink py-28 text-bone sm:py-36">
-        <Container width="wide">
-          <div className="max-w-2xl">
-            <Headline
-              accent={3}
-              className="experiences-closing-headline text-bone"
-            >
-              {experiences.closing.headline}
-            </Headline>
-            <p
-              className="experiences-closing-body mt-6 font-sans text-lg font-light leading-relaxed text-bone/60"
-              data-reveal
-            >
-              {experiences.closing.body}
-            </p>
-
-            <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              {/* Opens the guide as an on-site page-flip magazine, at the cover. */}
-              <button
-                type="button"
-                onClick={() => openGuide(1)}
-                className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-bone px-8 py-4 font-sans text-[0.7rem] uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:bg-teak hover:text-bone"
-              >
-                {experiences.closing.guideLabel}
-                <svg viewBox="0 0 24 24" className="size-4" aria-hidden>
-                  <path
-                    d="M12 6c-1.8-1.2-4-1.5-6-1v11c2-.5 4.2-.2 6 1 1.8-1.2 4-1.5 6-1V5c-2-.5-4.2-.2-6 1Zm0 0v12"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                </svg>
-              </button>
-
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 font-sans text-[0.7rem] uppercase tracking-[0.24em] text-teak-light transition-colors hover:text-bone"
-              >
-                {experiences.closing.contactLabel}
-                <span aria-hidden className="h-px w-10 bg-current opacity-60" />
-              </a>
+      {/* `story` is the id SiteNav watches to turn its bar solid. */}
+      <div id="story">
+        <section id={water.id} className="scroll-mt-20 py-14 sm:py-20">
+          <Container width="wide">
+            <Headline>{water.title}</Headline>
+            <div className="group mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+              <Photo
+                image={water.lead}
+                sizes="(max-width: 1024px) 100vw, 62rem"
+                className="aspect-[4/3] sm:aspect-[16/9] lg:col-span-8"
+              />
+              <div className="lg:col-span-4">
+                <Details activity={pick(water.lead)} large />
+              </div>
             </div>
+            <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
+              {water.items.map((image) => (
+                <Card key={image} activity={pick(image)} sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 23rem" />
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        <section id={land.id} className="scroll-mt-20 bg-sand py-14 sm:py-20">
+          <Container width="wide">
+            <Headline>{land.title}</Headline>
+            <div className="group mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+              <Photo
+                image={land.lead}
+                sizes="(max-width: 1024px) 100vw, 62rem"
+                className="aspect-[4/3] sm:aspect-[16/9] lg:order-2 lg:col-span-8"
+              />
+              <div className="lg:col-span-4">
+                <Details activity={pick(land.lead)} large />
+              </div>
+            </div>
+            <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {land.items.map((image) => (
+                <Card key={image} activity={pick(image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31rem" />
+              ))}
+            </ul>
+          </Container>
+        </section>
+
+        {/* The lead picture is tall here, and stays beside the cards. */}
+        <section id={dayTrips.id} className="scroll-mt-20 bg-ink py-14 text-bone sm:py-20">
+          <Container width="wide">
+            <Headline>{dayTrips.title}</Headline>
+            <div className="mt-7 grid gap-12 lg:grid-cols-12 lg:gap-10">
+              <div className="group self-start lg:sticky lg:top-28 lg:col-span-5">
+                <Photo
+                  image={dayTrips.lead}
+                  sizes="(max-width: 1024px) 100vw, 38rem"
+                  className="mb-5 aspect-[4/5] lg:aspect-auto lg:h-[calc(100svh-22rem)] lg:min-h-80"
+                />
+                <Details activity={pick(dayTrips.lead)} large />
+              </div>
+              <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-7">
+                {dayTrips.items.map((image) => (
+                  <Card key={image} activity={pick(image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 27rem" />
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </section>
+
+        <section id={villa.id} className="scroll-mt-20 py-14 sm:py-20">
+          <Container width="wide">
+            <Headline>{villa.title}</Headline>
+            <ul className="mt-7 grid gap-x-6 gap-y-10 md:grid-cols-3">
+              {villa.items.map((image) => (
+                <Card key={image} activity={pick(image)} sizes="(max-width: 768px) 100vw, 31rem" />
+              ))}
+            </ul>
+          </Container>
+        </section>
+      </div>
+
+      <section className="bg-sand py-14 text-center sm:py-20">
+        <Container>
+          <Headline>{t.contact.headline}</Headline>
+          <Lead className="mx-auto mt-4 max-w-xl">{t.contact.body}</Lead>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${BUTTON} border-ink bg-ink text-bone hover:bg-transparent hover:text-ink`}
+            >
+              {t.contact.whatsapp}
+            </a>
+            <a href={`mailto:${site.contact.email}`} className={OUTLINE_BUTTON}>
+              {t.contact.email}
+            </a>
           </div>
         </Container>
       </section>
-
-      {bookPage !== null ? (
-        <GuideBook
-          book={guide}
-          initialPage={bookPage}
-          onClose={() => setBookPage(null)}
-        />
-      ) : null}
     </div>
   );
 }

@@ -59,7 +59,7 @@ export function AvailabilityButton() {
         </span>
 
         <span
-          className="avail-icon flex size-14 items-center justify-center rounded-full border border-bone/20 bg-ink text-bone shadow-[0_8px_30px_rgba(20,25,26,0.35)] transition-all duration-300 group-hover:scale-105 group-hover:bg-teak group-hover:text-ink"
+          className="avail-icon flex size-14 items-center justify-center rounded-full border border-bone/20 bg-ink text-bone shadow-[0_8px_30px_rgba(20,25,26,0.35)] transition-all duration-300 group-hover:scale-105 group-hover:bg-sand group-hover:text-ink"
           data-reveal
         >
           <svg

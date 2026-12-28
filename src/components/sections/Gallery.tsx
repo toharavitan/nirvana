@@ -99,7 +99,7 @@ export function Gallery({ photos }: { photos?: SiteImage[] } = {}) {
         <Container width="wide">
           <div className="max-w-2xl">
             <Eyebrow>The property</Eyebrow>
-            <Headline accent={2} className="gallery-headline mt-6 text-ink">
+            <Headline className="gallery-headline mt-6 text-ink">
               A closer look.
             </Headline>
           </div>

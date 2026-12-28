@@ -13,6 +13,9 @@ import { INTRO_VIDEO } from "@/content/media";
  * the centred logo in the bar above.
  *
  * The source is chosen on the client so phones pull the lighter rendition.
+ * A CSS grade makes the footage brighter and warmer (the client's request)
+ * without re-encoding it; it covers the poster too.
+ *
  * Until it plays — and always under reduced motion — the first frame shows
  * as the poster, so the hero is never empty.
  */
@@ -40,14 +43,14 @@ export function HeroVideo() {
         playsInline
         preload="auto"
         aria-label={INTRO_VIDEO.description}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover [filter:brightness(1.18)_sepia(0.14)_saturate(1.18)]"
       />
 
       {/* A veil under the bar only, so the white logo and links read over
           bright sky; the rest of the frame is left untouched. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-48 bg-[linear-gradient(to_bottom,rgba(20,25,26,0.55),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-48 bg-[linear-gradient(to_bottom,rgba(17,17,17,0.45),transparent)]"
       />
     </section>
   );

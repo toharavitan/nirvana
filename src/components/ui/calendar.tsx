@@ -120,9 +120,9 @@ function CalendarDayButton({ className, day, modifiers, ...props }: DayButtonPro
         "flex aspect-square w-full min-w-11 cursor-pointer items-center justify-center rounded-md sm:min-w-9",
         "font-sans text-sm font-light text-bone transition-colors",
         "hover:bg-bone/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teak-light",
-        "data-[selected-single=true]:bg-teak data-[selected-single=true]:font-medium data-[selected-single=true]:text-ink",
-        "data-[range-start=true]:rounded-r-none data-[range-start=true]:bg-teak data-[range-start=true]:font-medium data-[range-start=true]:text-ink",
-        "data-[range-end=true]:rounded-l-none data-[range-end=true]:bg-teak data-[range-end=true]:font-medium data-[range-end=true]:text-ink",
+        "data-[selected-single=true]:bg-sand data-[selected-single=true]:font-medium data-[selected-single=true]:text-ink",
+        "data-[range-start=true]:rounded-r-none data-[range-start=true]:bg-sand data-[range-start=true]:font-medium data-[range-start=true]:text-ink",
+        "data-[range-end=true]:rounded-l-none data-[range-end=true]:bg-sand data-[range-end=true]:font-medium data-[range-end=true]:text-ink",
         "data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-transparent",
         className,
       )}

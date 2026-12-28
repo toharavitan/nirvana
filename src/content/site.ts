@@ -96,8 +96,7 @@ export const threshold = {
 
 // The client's own welcome text, from their website brief.
 export const essence = {
-  eyebrow: "Welcome",
-  headline: "Welcome to Nirvana Villas.",
+  headline: "Welcome to Nirvana Villas",
   body: [
     "We are a family-owned collection of luxury villas in the heart of " +
       "Tamarindo, created to offer the perfect balance of comfort and " +
@@ -110,11 +109,6 @@ export const essence = {
       "stay with us will be both enjoyable and comfortable.",
   ],
   signoff: "Welcome to Nirvana. Welcome to Pura Vida.",
-  stats: [
-    { value: "6", label: "private villas" },
-    { value: "8 min", label: "walk to the beach" },
-    { value: "4.99", label: "rating" },
-  ],
   caption: "The palm walkway, midday",
 } as const;
 
@@ -249,136 +243,162 @@ export const inquiry = {
 } as const;
 
 export const experiences = {
-  // The client's concierge text, from their website brief. A paragraph
-  // wrapped in `**…**` is set as an emphasised line.
-  concierge: {
-    eyebrow: "Nirvana Concierge Service",
-    headline: "The best way to experience Tamarindo is not always found in a guidebook.",
-    body: [
-      "It comes from knowing where to go, who to call, and which experiences " +
-        "are truly worth your time.",
-      "**That is where our concierge comes in.**",
-      "Living here has given us the opportunity to discover the people, places " +
-        "and experiences that make this part of Costa Rica so special. Through " +
-        "our concierge service, we share that local knowledge with you, helping " +
-        "you experience Tamarindo and beyond in a way that feels effortless, " +
-        "personal and authentic.",
-      "For some, that means adventure — sailing the Pacific at sunset, " +
-        "exploring Guanacaste by ATV or UTV, discovering waterfalls and " +
-        "wildlife, or catching a first wave. For others, it might be a massage " +
-        "at the villa, dinner prepared by a private chef, a quiet beach away " +
-        "from the crowds, or simply knowing the perfect place to spend the " +
-        "afternoon.",
-      "From airport transportation to reservations and local recommendations, " +
-        "we take care of the details so you can spend less time planning and " +
-        "more time enjoying where you are.",
-      "There is no single way to experience Costa Rica. Some days are made for " +
-        "adventure; others are better with nowhere to be.",
-    ],
-    tagline: "Tell us how you imagine your perfect vacation, and we'll help bring it to life.",
-  },
-
-  // Private transportation, with the drive times beside it (moved here from
-  // the Tamarindo page at the client's request).
-  transfers: {
-    eyebrow: "Private transportation",
-    headline: "A driver waiting when you land.",
-    body:
-      "We arrange private transportation to and from the villas, from Liberia, " +
-      "San José and Tamarindo airports. Send us your flight details and we'll " +
-      "take care of the rest.",
-    airports: [
-      { name: "Liberia Airport (LIR)", value: "1.5 hr drive" },
-      { name: "San José Airport (SJO)", value: "5 hr drive" },
-    ],
-  },
-
-  eyebrow: "Experiences",
-  headline: "Discover Costa Rica, your way.",
+  headline: "What to do while visiting Tamarindo",
   intro:
-    "From ocean adventures and tropical wildlife to waterfalls, volcanoes and " +
-    "unforgettable sunsets, Costa Rica is yours to explore. Our Nirvana " +
-    "Concierge can help you discover and arrange carefully selected " +
-    "experiences throughout Tamarindo and beyond — making every part of your " +
-    "stay effortless.",
-
-  // `page` is the 1-based page in the concierge guide each experience opens to.
-  // TODO(client): adjust if the guide's page order changes.
-  menu: [
+    "From ocean adventures to tropical wildlife, waterfalls, volcanoes and unforgettable sunsets, Costa Rica is yours to explore. Our Nirvana concierge team can help you discover and arrange carefully selected experiences in Tamarindo and beyond, making every part of your stay effortless.",
+  // The activities in the client's concierge book, in its order. No prices, at
+  // the client's request. `image` picks the photo in Experiences.tsx.
+  activities: [
     {
-      category: "Ocean",
-      image: "ocean",
-      items: [
-        { name: "Surfing", page: 4 },
-        { name: "Catamaran", page: 10 },
-        { name: "Private Yacht", page: 10 },
-        { name: "Snorkeling", page: 11 },
-        { name: "Scuba Diving", page: 12 },
-      ],
+      image: "transportation",
+      title: "Private Transportation",
+      body: "We arrange private transportation to and from the villas, from Liberia, San José and Tamarindo airports. Send us your flight details and we'll take care of the rest.",
+      includes: "",
     },
     {
-      category: "Adventure",
-      image: "adventure",
-      items: [
-        { name: "ATV", page: 8 },
-        { name: "UTV", page: 8 },
-        { name: "Zip Line", page: 9 },
-        { name: "River Tubing", page: 14 },
-        { name: "Horseback Riding", page: 7 },
-      ],
+      image: "golf-cart",
+      title: "Golf Cart Rental",
+      body: "A convenient way to explore the town.",
+      includes: "",
     },
     {
-      category: "Nature",
-      image: "nature",
-      items: [
-        { name: "Rio Celeste", page: 17 },
-        { name: "Waterfalls", page: 17 },
-        { name: "Sloths", page: 18 },
-        { name: "Wildlife", page: 19 },
-        { name: "Tamarindo Estuary", page: 6 },
-      ],
+      image: "northern-beaches",
+      title: "Northern Beaches Trip",
+      body: "Visit Brasilito, Flamingo, Penca, Conchal and Potrero beaches, with the freedom to explore each one at your own pace.",
+      includes: "Half-day tour · Pick-up & drop-off · Water, beer, sodas & snacks",
     },
     {
-      category: "Volcano & Rainforest",
-      image: "volcano",
-      items: [
-        { name: "Rincón de la Vieja", page: 13 },
-        { name: "Hot Springs", page: 13 },
-        { name: "Mud Baths", page: 13 },
-        { name: "Hanging Bridges", page: 15 },
-      ],
+      image: "surfing",
+      title: "Surfing Lessons",
+      body: "A must-do in town. Private, semi-private and group classes for beginners and experienced surfers, scheduled around the tide.",
+      includes: "2-hour class · Certified instructor · Surfboard, rash guard & water",
     },
     {
-      category: "Wellness",
-      image: "wellness",
-      items: [
-        { name: "In-Villa Massage", page: 5 },
-        { name: "Relaxation", page: 5 },
-        { name: "Wellness", page: 5 },
-      ],
+      image: "massage",
+      title: "Massage at the Villa",
+      body: "Relaxing, deep tissue, reflexology, hot stones or bamboo, with a certified professional massage therapist, without leaving the villa.",
+      includes: "",
     },
     {
-      category: "Explore",
-      image: "explore",
-      items: [
-        { name: "Nearby Beaches", page: 3 },
-        { name: "Private Transportation", page: 2 },
-        { name: "Golf Cart Rental", page: 2 },
-      ],
+      image: "estuary",
+      title: "Tamarindo Estuary Boat Tour",
+      body: "Experience nature up close: monkeys, crocodiles, vibrant birds and much more.",
+      includes: "2-hour tour · Pick-up & drop-off · Local bilingual guide · Water & fruit",
+    },
+    {
+      image: "horseback",
+      title: "Horseback Riding",
+      body: "Ride along Tamarindo beach, or choose the longer tour through beach and forest.",
+      includes: "1 or 2-hour tour · Tour guide",
+    },
+    {
+      image: "atv",
+      title: "ATV & UTV Tour",
+      body: "Head out to Puerto Viejo and Playa Real, with a stop for swimming or snorkeling. It can also be combined with the zip line.",
+      includes: "2 to 2.5-hour tour · Pick-up & drop-off · Tour guide, water & fruit",
+    },
+    {
+      image: "zip-line",
+      title: "Zip Line",
+      body: "A thrilling outdoor adventure: glide along cables through the forest and enjoy stunning views.",
+      includes: "1.5 to 2-hour tour · Pick-up & drop-off · Bilingual guide · 7 zip lines",
+    },
+    {
+      image: "boat",
+      title: "Morning or Sunset Boat Tour",
+      body: "The beauty of Tamarindo's coastal waters and nearby beaches, on a private yacht, a private catamaran or a shared catamaran.",
+      includes: "5-hour tour · Snorkeling · Open bar · Lunch or snacks",
+    },
+    {
+      image: "snorkeling",
+      title: "Snorkeling at Las Catalinas",
+      body: "One of the finest spots in Guanacaste for snorkeling, with reef fish, spotted eagle rays, sea turtles and coral.",
+      includes: "5-hour tour · Pick-up & drop-off · Bilingual instructor · Equipment",
+    },
+    {
+      image: "scuba",
+      title: "Scuba Diving at Las Catalinas",
+      body: "World-renowned dive sites and diverse sea life, from dolphins and sea turtles to manta rays and reef sharks. For beginners and certified divers.",
+      includes: "5-hour tour · Bilingual instructor · Equipment · Water, fruit & snacks",
+    },
+    {
+      image: "rincon",
+      title: "Rincón de la Vieja Volcano & National Park",
+      body: "Hike to the Oropendola Waterfall for a refreshing swim, then relax in the hot springs and mud bath at Río Negro. Choose the adventure or the relaxing version.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "la-leona",
+      title: "La Leona Waterfall & Tubing",
+      body: "A hike along the celeste waters of Río Blanco, through caves and canyons, to the cave that houses La Leona Waterfall, followed by river tubing.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "buena-vista",
+      title: "Buena Vista Adventure Combo",
+      body: "Zip line, jungle waterslide, hanging bridges, horseback riding, a waterfall, hot springs and mud bath, all at Rincón de la Vieja.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "guachipelin",
+      title: "Guachipelín Mega Combo",
+      body: "Zip line over the Río Blanco canyon, horseback riding, river tubing, hot springs in Río Negro and a volcanic mud bath.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "rio-celeste",
+      title: "Río Celeste & Llanos del Cortez Waterfall",
+      body: "A rainforest hike to the striking turquoise waters of Río Celeste, then a swim at the Llanos del Cortez Waterfall.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "sloth",
+      title: "Río Celeste & Sloth Sanctuary",
+      body: "Hike to Río Celeste, then visit the Jungle Life Sloth Sanctuary to see sloths, frogs, birds and flowers up close.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
+    },
+    {
+      image: "llanos",
+      title: "Llanos del Cortez Waterfall & Sloth Sanctuary",
+      body: "Breathtaking views and a refreshing swim at the waterfall, followed by a visit to the Jungle Life Sloth Sanctuary.",
+      includes: "Full-day tour · Pick-up & drop-off · Costa Rican lunch · Bilingual guide",
     },
   ],
-
-  closing: {
-    headline: "Let us create your experience.",
-    body:
-      "Contact our concierge to discover more experiences and plan your stay.",
-    // The full concierge guide of everything we arrange.
-    // TODO(client): this is a temporary Google Drive link — replace it with the
-    // final guide once the organised folder of activities is ready.
-    guideLabel: "Explore all experiences",
-    guideUrl:
-      "https://drive.google.com/file/d/1FRC7_vWeAnR_i_WGnuQRmMNzwUToxPnx/view",
-    contactLabel: "Contact the concierge",
+  // How the page groups the activities above: `lead` gets the large picture,
+  // `items` the cards beside or below it. Both name an activity's `image`.
+  chapters: [
+    {
+      id: "water",
+      title: "On the water",
+      lead: "boat",
+      items: ["surfing", "snorkeling", "scuba", "estuary"],
+    },
+    {
+      id: "land",
+      title: "Beach and forest",
+      lead: "horseback",
+      items: ["northern-beaches", "atv", "zip-line"],
+    },
+    {
+      id: "day-trips",
+      title: "Full-day trips",
+      lead: "rio-celeste",
+      items: ["rincon", "la-leona", "buena-vista", "guachipelin", "sloth", "llanos"],
+    },
+    {
+      id: "villa",
+      title: "At the villa and around town",
+      lead: "",
+      items: ["massage", "transportation", "golf-cart"],
+    },
+  ],
+  // Opens the concierge guide (`guide` below) as a page-turning book.
+  openBook: "Open the concierge book",
+  contact: {
+    headline: "Contact our concierge team",
+    body: "Tell us what you have in mind, or ask us for more information. We'll help you plan it.",
+    email: "Email us",
+    whatsapp: "Write on WhatsApp",
   },
 } as const;
 
@@ -394,14 +414,12 @@ export const experiences = {
 export const reviews = {
   eyebrow: "Guest experiences",
   headline: "What guests say.",
-  // The eight shown on the home page, by name, in this order.
-  featured: ["Carina", "Jennifer", "Chris", "Irene", "Kiera", "Ryan", "Susanne", "Vernon"],
+  // The six shown on the home page, by name, in this order.
+  featured: ["Carina", "Irene", "Kiera", "Ryan", "Susanne", "Vernon"],
   ratingLabel: "{rating} rating · {count} stays on Airbnb",
   rating: "4.99",
   count: 206,
   badge: "Guest favourite",
-  // Airbnb's own line: top 10% of homes, by ratings, reviews and reliability.
-  distinction: "Top 10% of homes on Airbnb",
   url: site.contact.airbnb,
   allUrl: "https://www.airbnb.com/rooms/53234685/reviews",
   items: [
@@ -610,17 +628,22 @@ export const shoreline = {
   imageAlt: "Aerial view of Playa Tamarindo — the bay, golden sand and the Pacific",
 } as const;
 
+// The two marks in the footer, each with its location under it.
+// TODO(client): the Almendro logo file, and Almendro's street address if it
+// differs. Until then its name is set in the title face.
+export const footerBrands = {
+  nirvana: ["Corona St, Tamarindo", "Guanacaste, Costa Rica"],
+  almendro: ["Tamarindo", "Guanacaste, Costa Rica"],
+} as const;
+
 export const map = {
-  eyebrow: "Find us",
-  headline: "On the map.",
-  viewLabel: "Map view",
-  mapTab: "Map",
-  streetTab: "Street View",
-  mapTitle: "Map of Nirvana Villas, Tamarindo",
-  streetTitle: "Street view near Nirvana Villas, Tamarindo",
+  headline: "On the map",
+  // The town itself, not the property (the client's request).
+  query: "Tamarindo, Guanacaste, Costa Rica",
+  mapTitle: "Map of Tamarindo, Guanacaste",
   consent:
     "The interactive map is served by Google Maps, which may set its own " +
-    "cookies. Load it to see the location on the map.",
+    "cookies. Load it to see Tamarindo on the map.",
   load: "Load the map",
   openFallback: "Or open in Google Maps",
   open: "Open in Google Maps",
@@ -637,7 +660,6 @@ export const ui = {
     concierge: "Concierge",
     faq: "FAQ",
     tamarindo: "Tamarindo",
-    contact: "Contact",
     // Set under the logo in the bar.
     logoLine: "Tamarindo",
     // The reservation page is switched off for now (see app/*/reservation).
@@ -655,8 +677,6 @@ export const ui = {
   experiences: {
     whatsappMessage:
       "Hello! We'd love the Nirvana Concierge's help planning experiences for our stay.",
-    openInGuide: "{name} — open in the guide",
-    mapAlt: "Map of the Republic of Costa Rica, drawn in 1889",
   },
   inquiry: {
     name: "Name",
@@ -688,6 +708,10 @@ export const ui = {
     close: "Close reviews",
     readAll: "Read all {count} reviews on Airbnb",
     showAll: "Show more reviews",
+    previous: "Previous review",
+    next: "Next review",
+    pause: "Pause the reviews",
+    play: "Play the reviews",
     originalLanguage: "",
   },
   guideBook: {
@@ -708,8 +732,6 @@ export const ui = {
     accessibility: "Accessibility",
     houseManual: "House Manual",
     contact: "Contact",
-    bookOnAirbnb: "Book on Airbnb",
-    property: "The property",
     rights: "All rights reserved.",
     operatedBy: "Proudly operated by",
   },
@@ -740,8 +762,8 @@ export const meta = {
   tamarindo: {
     title: "Tamarindo",
     description:
-      "Tamarindo, Guanacaste — the fishing village that became a surf town, " +
-      "the Pura Vida way of life, a little about Guanacaste, and our local guide.",
+      "Tamarindo and the pura vida lifestyle — the surf town by the sea, and the " +
+      "beaches around it, from Playa Langosta to Las Catalinas.",
   },
   reservation: {
     title: "Reservation",
@@ -777,107 +799,112 @@ export const meta = {
 // ---------------------------------------------------------------------------
 // The Tamarindo page
 //
-// The client's two articles (Tamarindo & Pura Vida, then Guanacaste), then
-// "Our Local Guide" — dining and beaches, still to be written by the client.
-// The seasons and getting-here sections were removed at the client's request;
-// the airport distances now sit with the transfer offer on the concierge page.
-// `**…**` marks words set in bold, as in the client's text.
+// The client's text (Dec 2026): the article, then the beaches as a grid of
+// pictures whose descriptions open in place, then the map. `**…**` marks the
+// lines the client set in bold.
+// TODO(client): a photo of each beach. Until they arrive the grid borrows
+// pictures from the client's two books (see BeachGrid.tsx).
 // ---------------------------------------------------------------------------
 export const tamarindoPage = {
-  eyebrow: "Tamarindo",
-  article: {
-    title: "Tamarindo & the Pura Vida lifestyle",
-    paragraphs: [
-      "Long before Tamarindo became one of Costa Rica's best-known beach " +
-        "towns, it was a small fishing village on the Pacific coast of " +
-        "Guanacaste. Life here was simple and closely connected to the ocean, " +
-        "and reaching this part of the country was once an adventure of its own.",
-      "Then came the surfers.",
-      "Drawn by warm water, beautiful beaches and consistent waves, surfers " +
-        "began arriving, and over time travelers from around the world " +
-        "followed. The small fishing village slowly grew into the lively " +
-        "coastal town you see today, where Costa Rican culture, nature, surf " +
-        "and an international community all come together.",
-      "Surfing is still a big part of Tamarindo's identity. The bay offers " +
-        "gentle waves that make it a great place to learn, especially for " +
-        "beginners, children and families. More experienced surfers can " +
-        "explore some of Guanacaste's well-known surf beaches, including Playa " +
-        "Grande, Langosta, Avellanas and Playa Negra.",
-      "But Tamarindo is about much more than surfing.",
-      "Nature is always close. Howler monkeys can be heard in the trees, " +
-        "tropical birds are part of the morning soundtrack, and just across " +
-        "the estuary lies Las Baulas National Marine Park, an important " +
-        "nesting site for leatherback sea turtles.",
-      "Tamarindo has also become home to people from around the world. " +
-        "Different languages and cultures share this small town by the sea, " +
-        "giving it the relaxed, colorful and welcoming character it has today.",
-      "And perhaps the best way to understand life here is through two simple " +
-        "words: **Pura Vida**.",
-      "You will hear them everywhere in Costa Rica. Pura Vida can mean hello, " +
-        "thank you, or simply that everything is good. But it is more than an " +
-        "expression. It is a way of looking at life: appreciating what you " +
-        "have, making time for people, staying close to nature and enjoying " +
-        "the simple things.",
-      "In Tamarindo, that can mean an early morning surf, coffee at the beach, " +
-        "walking barefoot in the sand, sharing a meal outside, or stopping " +
-        "whatever you are doing to watch the sun disappear into the Pacific.",
-      "So while you are here, take your time. Explore the beaches, enjoy the " +
-        "ocean, meet the people, watch the sunset, and discover your own " +
-        "meaning of **Pura Vida**.",
+  title: "Tamarindo",
+  titleRest: "& the pura vida lifestyle",
+  paragraphs: [
+    "It began as a fishing village. Then the surfers found it, and the rest is history.",
+    "Today, Tamarindo is a small town by the sea with a big personality. The jungle is never far, green is everywhere, howler monkeys in the trees, birdsong at sunrise and the ocean at the end of every road.",
+    "Tamarindo Bay is one of the best places to learn how to surf, with soft, friendly waves that make it a great choice for beginners and families. For experienced surfers, a whole coastline of waves is waiting nearby, from Playa Langosta to Playa Grande to Playa Avellanas. Whatever your level, there's a wave in Tamarindo with your name on it.",
+    "But what really makes this place special is its people. They come from every corner of the world, each with their own language and story, and somehow they all find common ground. It's a town where every table is a mix of accents and every conversation starts with a smile. Strangers become neighbors, and neighbors become friends, often over a shared cocktail at sunset.",
+    "And perhaps the best way to understand life here is through two words: Pura Vida.",
+    "You'll hear them everywhere in Costa Rica. They can mean hello, thank you, or simply that all is good. But it's more than an expression. It's a way of looking at life: appreciating what you have, making time for people, staying close to nature and enjoying the little things.",
+    "So while you're here, take your time. Explore the beaches, swim in the ocean, and discover your own meaning of Pura Vida.",
+  ],
+  panoramaAlt: "Tamarindo bay from the air, with the town, the estuary and Playa Grande beyond",
+  beaches: {
+    title: "Beaches Around",
+    open: "Read about {name}",
+    close: "Close",
+    items: [
+      {
+        slug: "langosta",
+        name: "Playa Langosta",
+        paragraphs: [
+          "Just south of Tamarindo, Playa Langosta is a quieter, more natural stretch of coast. Golden sand, rocky shoreline and Pacific sunsets make it feel peaceful and untouched, yet it's only minutes from town.",
+          "It's also known for its surf. The left and right breaks attract intermediate and experienced surfers, while the rocks, reef and stronger currents make it less suited to beginners and call for extra care when swimming.",
+          "Not a surfer? Bring a book and find a spot in the shade of the trees along the sand. It's an easy escape from the buzz of Tamarindo.",
+          "**Come for the surf, stay for the sunset. Langosta is one of Tamarindo's most beautiful escapes.**",
+        ],
+      },
+      {
+        slug: "grande",
+        name: "Playa Grande",
+        paragraphs: [
+          "Wide, wild and beautifully natural, Playa Grande is part of Las Baulas National Marine Park and one of the region's best-known surf beaches.",
+          "Its long stretch of sand and protected surroundings make it ideal for beach walks, quiet time and nature. The consistent waves attract experienced surfers, while strong currents can make swimming challenging.",
+          "Playa Grande is also a protected nesting site for leatherback sea turtles, and turtle watching is possible only on guided tours during nesting season.",
+          "From Tamarindo, a small taxi boat can take you across the estuary in just a few minutes, depending on the tide. You can also get here by car.",
+          "**Raw, open and shaped by the Pacific, Playa Grande is one of the coast's true classics.**",
+        ],
+      },
+      {
+        slug: "avellanas",
+        name: "Playa Avellanas",
+        paragraphs: [
+          "About 30 minutes south of Tamarindo, Playa Avellanas is a wide stretch of light sand, shady trees and unspoiled coastline, with mangroves just behind the beach. The barefoot, relaxed atmosphere makes it perfect for a long walk, a lazy hour in the shade, or a whole day by the ocean.",
+          "It's also one of the area's favorite surf spots. Several breaks along the beach offer something for every level, from gentle waves for beginners to fast, powerful surf for experienced riders, including the famous Little Hawaii.",
+          "There's no town here, just nature, good waves and sunsets worth staying for.",
+          "**Natural, laid-back and made for long beach days, Avellanas captures the easygoing spirit of Costa Rica's Pacific coast.**",
+        ],
+      },
+      {
+        slug: "catalinas",
+        name: "Las Catalinas",
+        paragraphs: [
+          "About 45 minutes north of Tamarindo, Las Catalinas is a beautifully designed coastal town set between the Pacific and the tropical dry forest of Guanacaste. Mediterranean-inspired architecture, charming plazas and ocean views give it a character unlike anywhere else on the coast, and with no cars allowed in the center, you explore it all on foot.",
+          "The town sits on Playa Danta, a calm, sheltered bay that's perfect for swimming, kayaking and paddle-boarding. In the hills behind, you will find hiking and mountain biking trails through the forest with beautiful views of the coastline. From the beach, you can also see the Santa Catalina Islands, well known for diving.",
+          "Spend the day wandering the streets, browsing the shops, exploring the trails or relaxing on the beach.",
+          "**With nature, architecture and an easy coastal lifestyle all in one place, Las Catalinas makes a wonderful day trip from Tamarindo.**",
+          "On the way, Playa Flamingo is worth a stop. Its marina is a lovely spot for coffee or a light bite, with views of the boats and the Pacific.",
+          "A little different from anywhere else on the coast, and well worth the drive.",
+        ],
+      },
+      {
+        slug: "conchal",
+        name: "Playa Conchal",
+        paragraphs: [
+          "Famous for its turquoise water and a shoreline made of millions of tiny shell fragments, Playa Conchal is one of Guanacaste's most recognizable beaches. Its name comes from the Spanish word concha, meaning shell, and the crushed shells give parts of the beach their distinctive look and texture.",
+          "The water is clear and calm, ideal for swimming and snorkeling. Surrounded by tropical greenery, it has everything you want from a classic Guanacaste beach day: warm water, sunshine and a shoreline like no other.",
+          "Turquoise water, a shore made of shells. Conchal is Guanacaste at its most beautiful.",
+        ],
+      },
+      {
+        slug: "piratas",
+        name: "Bahía de los Piratas",
+        paragraphs: [
+          "Also known as Playa Real, but called Bahía de los Piratas by locals, this secluded beach is about 35 minutes from Tamarindo. Surrounded by nature and usually quieter than the area's better-known beaches, it's a lovely place for swimming, snorkeling and relaxing by the sea.",
+          "Its most distinctive feature is the small island just offshore. At low tide, you can cross the rocky shore to the island and explore its little cave, a mini adventure that gives Piratas much of its character. Check the tide before you go and head back before the water rises. Water shoes are a must.",
+          "**Secluded, natural and a little adventurous, Bahía de los Piratas is one of the area's hidden gems.**",
+        ],
+      },
+      {
+        slug: "minas",
+        name: "Playa Minas",
+        paragraphs: [
+          "Also known as Playa Zapotillal, Playa Minas is a secluded, undeveloped beach about 30 minutes from Tamarindo, far from the busier beach towns. With light sand, clear blue water and shade beneath the trees, it's the perfect place to slow down and discover a quieter side of Guanacaste.",
+          "A small trail near the beach leads up to Punta Sabana, with panoramic views along the coast to Playa Conchal and Playa Flamingo. It's a short detour and a lovely way to see this part of Guanacaste from above.",
+          "The road here is unpaved and rough, so a high-clearance vehicle is recommended, especially in the green season. There are no facilities at the beach, and currents can be strong, so bring everything you need for the day and swim with care.",
+          "Far from the crowds and beautifully untouched, Playa Minas is for those who want to get a little farther away from it all.",
+        ],
+      },
+      {
+        slug: "negra",
+        name: "Playa Negra",
+        paragraphs: [
+          "About 30 minutes south of Tamarindo, Playa Negra is one of Costa Rica's best-known surf beaches. Despite its name, the sand is not black. Light sand, a rocky coastline and powerful Pacific waves give it a raw, natural character all its own.",
+          "The real draw is the surf. Made famous by the cult film The Endless Summer II, its right-hand reef break produces fast, powerful waves and impressive barrels, attracting intermediate and experienced surfers from around the world.",
+          "Even if you don't surf, Negra is worth a visit for its laid-back atmosphere and the chance to watch the surfers from the beach. Because of the reef and rocks, swim with care.",
+          "Raw, relaxed and built around one great wave, Playa Negra is a true piece of Guanacaste surf history.",
+        ],
+      },
     ],
-    images: {
-      aerialAlt: "Tamarindo from the air — the villas among the trees, the town and the bay beyond",
-      surfboardsAlt: "Surfboards propped against a palm on the sand",
-      surferAlt: "A surfer walking the beach with a board under the palms",
-    },
-  },
-  guanacaste: {
-    title: "A little about Guanacaste",
-    paragraphs: [
-      "Beyond the beaches, Guanacaste has a character all its own. This " +
-        "northwestern corner of Costa Rica is shaped by tropical dry forest, " +
-        "wide-open countryside, cattle ranches and a strong sabanero tradition.",
-      "The sabanero, Guanacaste's traditional cowboy, is an important symbol " +
-        "of the region. A way of life built around horses, cattle and the land " +
-        "continues to influence local traditions, music and celebrations.",
-      "Guanacaste is also home to a rich Chorotega Indigenous heritage. In " +
-        "villages such as Guaitil and San Vicente, artisans still create " +
-        "traditional pottery using local clay, natural pigments and " +
-        "techniques passed down through generations.",
-      "Today, Guanacaste brings all of these worlds together: surf towns and " +
-        "small villages, beaches and mountains, local traditions and people " +
-        "who have made this corner of Costa Rica their home.",
-      "Tamarindo may be where you are staying, but Guanacaste is the landscape " +
-        "and culture that surrounds it.",
-    ],
-    // TODO(client): a photo of a Guanacaste tradition (a sabanero, or
-    // Guaitil pottery) to replace the historic map.
-    mapAlt: "Map of the Republic of Costa Rica, drawn in 1889, with Guanacaste in the northwest",
-  },
-  // TODO(client): the dining recommendations and the beaches around Tamarindo.
-  localGuide: {
-    eyebrow: "Recommendations",
-    headline: "Our Local Guide",
-    lead:
-      "The places we send our own friends — where to eat in Tamarindo, and the " +
-      "beaches worth the trip.",
-    dining: {
-      title: "Dining",
-      note: "Our favourite restaurants, coming soon.",
-    },
-    beaches: {
-      title: "Beaches around",
-      note: "The beaches we love near Tamarindo, coming soon.",
-    },
-  },
-  thingsToDo: {
-    eyebrow: "Things to do",
-    headline: "Ocean, forest and volcano, close by.",
-    body:
-      "Surf lessons, sunset catamarans, snorkelling and diving, ziplines, the " +
-      "Tamarindo Estuary, the hot springs and waterfalls around Rincón de la " +
-      "Vieja — our concierge can arrange all of it.",
-    cta: "See what the concierge arranges",
   },
 } as const;
 
@@ -889,12 +916,40 @@ export const villasPage = {
   // introduction); this heading is kept for search and screen readers only.
   headline: "Our villas",
   rowEyebrow: { nirvana: "Nirvana Villas", almendro: "Almendro Villas" },
-  // TODO(client): per-villa copy — every villa shares this text for now.
-  blurb:
-    "A completely private villa in the heart of Tamarindo — its own walled pool " +
-    "and BBQ, three bedrooms and three full bathrooms, and an outdoor bathroom " +
-    "beside the water. Playa Tamarindo is an eight-minute walk.",
   facts: "{guests} guests · 3 bedrooms · 3 bathrooms · Private pool",
+  // From the client's house manual, FAQ and terms.
+  thingsToKnow: "Things to know",
+  know: [
+    { title: "Check-in / check-out", lines: ["Check-in from 3:00 PM", "Check-out at 10:00 AM"] },
+    {
+      title: "Parking",
+      lines: [
+        "Each villa has one designated parking space.",
+        "Additional vehicles can park on the street, next to the complex entrance.",
+        "Keep the car locked and remove all valuables.",
+      ],
+    },
+    {
+      title: "Location",
+      lines: [
+        "Corona St, Tamarindo, Guanacaste.",
+        "Google Maps or Waze: Nirvana Boutique Villas.",
+        "8-minute walk to the beach; 3 minutes to the supermarket, bank and pharmacy.",
+      ],
+    },
+    {
+      title: "House rules",
+      lines: [
+        "No smoking, candles or incense inside the villa",
+        "No pets",
+        "Quiet hours from 10:00 PM to 7:00 AM",
+        "No parties or events",
+        "Registered guests only",
+        "Children must be supervised at the pool; no glass in the pool area",
+      ],
+    },
+  ],
+  allRules: "All terms and conditions",
   viewAmenities: "View amenities",
   // The client's amenities list. The first line takes the villa's own
   // guest count.
@@ -936,13 +991,8 @@ export const villasPage = {
 // above; nothing here invents a price or a policy.
 // ---------------------------------------------------------------------------
 export const faq = {
-  eyebrow: "Good to know",
   headline: "Frequently Asked Questions",
-  lead:
-    "Everything guests usually ask before a stay — where we are, how the villas " +
-    "work, and what to expect once you arrive.",
-  closing: "Still have a question? Write to us at {email} — we answer personally.",
-  // The client's own questions and answers, from their website brief.
+  // The client's own questions and answers, in the client's order (Dec 2026).
   // Line breaks inside an answer are kept on the page.
   items: [
     { q: "What time is check-in?", a: "3:00 PM." },
@@ -963,25 +1013,6 @@ export const faq = {
         "schedule. Late check-out at 12:00 PM or later is subject to an " +
         "additional fee. We will do our best to accommodate your request " +
         "whenever possible.",
-    },
-    {
-      q: "What's the size of the villa?",
-      a:
-        "Each villa offers approximately 240 m² (2,583 sq ft) of total private " +
-        "space, including the villa and private pool area. The covered living " +
-        "area spans approximately 160 m² (1,722 sq ft).",
-    },
-    {
-      q: "Are pets allowed?",
-      a:
-        "Our villas are pet-free, and we do not allow pets on the property. " +
-        "Thank you for your understanding.",
-    },
-    {
-      q: "What if I have a service dog?",
-      a:
-        "Guests traveling with a service dog are kindly asked to inform us in " +
-        "advance and provide any documentation required by applicable law.",
     },
     {
       q: "What are your cancellation policies?",
@@ -1005,6 +1036,46 @@ export const faq = {
         "You can find us on Google Maps or Waze as: Nirvana Boutique Villas.",
     },
     {
+      q: "Are pets allowed?",
+      a:
+        "Our villas are pet-free, and we do not allow pets on the property. " +
+        "Thank you for your understanding.",
+    },
+    {
+      q: "What if I have a service dog?",
+      a:
+        "Guests traveling with a service dog are kindly asked to inform us in " +
+        "advance and provide any documentation required by applicable law.",
+    },
+    {
+      q: "Is there parking available?",
+      a:
+        "Each villa has one designated parking space. If you have an " +
+        "additional vehicle, street parking is available next to the complex " +
+        "entrance.",
+    },
+    {
+      q: "Is smoking permitted in the villas?",
+      a:
+        "Smoking is strictly prohibited inside the villas. Guests may smoke in " +
+        "the outdoor patio areas, including the poolside terrace and back " +
+        "patio. We kindly ask that all doors and windows remain closed while " +
+        "smoking outside to prevent smoke and odors from entering the villa.",
+    },
+    {
+      q: "Is Wi-Fi available in the villa?",
+      a: "Yes, all our villas are equipped with complimentary high-speed Wi-Fi, available throughout the villa.",
+    },
+    {
+      q: "Is it easy to get around Tamarindo without a car?",
+      a:
+        "Yes! Tamarindo is a small, walkable town, and our villas are " +
+        "conveniently located within walking distance of the beach, " +
+        "restaurants, shops, and local services. Exploring Tamarindo on foot " +
+        "is easy and enjoyable, so a car is not necessary during your stay.",
+    },
+    { q: "How far are we from the beach?", a: "An 8-minute walk from our villas." },
+    {
       q: "Which airport should I fly into?",
       a:
         "Liberia Airport is a 1.5-hour drive to Nirvana Villas.\n" +
@@ -1018,41 +1089,9 @@ export const faq = {
         "assistance with your transportation needs.",
     },
     {
-      q: "Is there parking available?",
-      a:
-        "Each villa has one designated parking space. If you have an " +
-        "additional vehicle, street parking is available next to the complex " +
-        "entrance.",
+      q: "Are domestic flights available?",
+      a: "Yes! Domestic flights are available from San José to Tamarindo Airport, which is just a short drive from our villas. Our concierge team will be happy to assist.",
     },
-    {
-      q: "Are your villas wheelchair accessible?",
-      a:
-        "Yes, our villas are wheelchair accessible, with step-free access and " +
-        "wide doorways and pathways for easy movement throughout the property.",
-    },
-    {
-      q: "Is smoking permitted in the villas?",
-      a:
-        "Smoking is strictly prohibited inside the villas. Guests may smoke in " +
-        "the outdoor patio areas, including the poolside terrace and back " +
-        "patio. We kindly ask that all doors and windows remain closed while " +
-        "smoking outside to prevent smoke and odors from entering the villa.",
-    },
-    {
-      q: "Is the water safe to drink?",
-      a:
-        "Each villa is equipped with a refrigerator that provides filtered " +
-        "water and ice. We recommend using these for drinking during your stay.",
-    },
-    {
-      q: "Is it easy to get around Tamarindo without a car?",
-      a:
-        "Yes! Tamarindo is a small, walkable town, and our villas are " +
-        "conveniently located within walking distance of the beach, " +
-        "restaurants, shops, and local services. Exploring Tamarindo on foot " +
-        "is easy and enjoyable, so a car is not necessary during your stay.",
-    },
-    { q: "How far are we from the beach?", a: "An 8-minute walk from our villas." },
     {
       q: "Is there a supermarket nearby?",
       a:
@@ -1079,8 +1118,27 @@ export const faq = {
         "Doctor Piloto\n+506 2653 1974\n9 AM – 5 PM",
     },
     {
-      q: "Does Nirvana have hair dryers for guests?",
-      a: "Yes, each villa provides 2 hair dryers.",
+      q: "What's the size of the villa?",
+      a:
+        "Each villa offers approximately 240 m² (2,583 sq ft) of total private " +
+        "space, including the villa and private pool area. The covered living " +
+        "area spans approximately 160 m² (1,722 sq ft).",
+    },
+    {
+      q: "Are your villas wheelchair accessible?",
+      a:
+        "Yes, our villas are wheelchair accessible, with step-free access and " +
+        "wide doorways and pathways for easy movement throughout the property.",
+    },
+    {
+      q: "Is the water safe to drink?",
+      a:
+        "Each villa is equipped with a refrigerator that provides filtered " +
+        "water and ice. We recommend using these for drinking during your stay.",
+    },
+    {
+      q: "Is laundry service available?",
+      a: "Each villa is equipped with a private washer and dryer, and complimentary laundry detergent is provided for your convenience.",
     },
   ],
 } as const;
@@ -1356,6 +1414,7 @@ export const content = {
   villas,
   moments,
   shoreline,
+  footerBrands,
   map,
   ui,
   meta,

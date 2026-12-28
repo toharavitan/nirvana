@@ -25,7 +25,7 @@ export function experiencesMetadata(locale: Locale): Metadata {
 export function ExperiencesPage({ locale }: { locale: Locale }) {
   return (
     <>
-      <SiteNav />
+      <SiteNav overHero />
 
       <main>
         <Experiences />

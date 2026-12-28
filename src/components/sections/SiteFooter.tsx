@@ -2,50 +2,56 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
-import { getContent, getNav } from "@/content";
+import { getContent } from "@/content";
 import { localePath, type Locale } from "@/i18n/config";
 
 import nirvanaLogo from "@/assets/nirvana-logo-bold.png";
 import leadstrikesIcon from "@/assets/leadstrikes-icon.svg";
 
-/**
- * The colophon. The wordmark runs at plate scale — the last thing the visitor
- * reads is the name, set the way it opened the page, closing the loop.
- */
+function Address({ lines }: { lines: readonly string[] }) {
+  return (
+    <p className="mt-4 font-sans text-sm font-light leading-relaxed text-bone/80">
+      {lines.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** The two houses and where they are, the essential links, and how to reach us. */
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const { manual, site, ui } = getContent(locale);
+  const { footerBrands, manual, site, ui, villas } = getContent(locale);
   const t = ui.footer;
-  const nav = getNav(locale);
+  const almendro = villas.find((v) => v.collection === "almendro")?.name;
   const to = (path: string) => localePath(locale, path);
 
   return (
-    <footer className="border-t border-bone/10 bg-ink pb-16 pt-20 text-bone">
+    <footer className="border-t border-bone/10 bg-ink pb-10 pt-14 text-bone">
       <Container width="wide">
-        <p
-          aria-hidden
-          className="select-none text-center font-display text-[clamp(3rem,11vw,9.5rem)] font-light uppercase leading-none tracking-[0.22em] text-bone/[0.07]"
-        >
-          {site.name}
-        </p>
-
-        <div className="mt-16 grid gap-12 border-t border-bone/10 pt-14 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Image
-              src={nirvanaLogo}
-              alt={site.fullName}
-              className="h-28 w-auto sm:h-32"
-              priority={false}
-            />
-            <p className="mt-4 font-sans text-sm font-light leading-relaxed text-bone/50">
-              {site.tagline}
-            </p>
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr]">
+          <div className="flex gap-10 sm:col-span-2 sm:gap-16 lg:col-span-1 lg:pr-16">
+            <div>
+              <div className="flex h-24 items-end">
+                <Image src={nirvanaLogo} alt={site.fullName} className="h-24 w-auto" />
+              </div>
+              <Address lines={footerBrands.nirvana} />
+            </div>
+            <div>
+              {/* TODO(client): swap for the Almendro logo once the file arrives. */}
+              <p className="flex h-24 items-end font-rector text-3xl uppercase leading-none tracking-[0.04em]">
+                {almendro}
+              </p>
+              <Address lines={footerBrands.almendro} />
+            </div>
           </div>
 
           <div>
-            <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
+            <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/60">
               {t.info}
             </p>
-            <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
+            <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/80">
               {[
                 { label: t.faq, href: to("/faq") },
                 { label: t.terms, href: to("/terms") },
@@ -74,10 +80,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
 
           <div id="contact" className="scroll-mt-32">
-            <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
+            <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/60">
               {t.contact}
             </p>
-            <div className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
+            <div className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/80">
               <a
                 href={`mailto:${site.contact.email}`}
                 className="w-fit transition-colors hover:text-bone"
@@ -90,51 +96,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               >
                 {site.contact.phone}
               </a>
-              <a
-                href={site.contact.airbnb}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-bone"
-              >
-                {t.bookOnAirbnb}
-              </a>
             </div>
           </div>
 
-          <div>
-            <p className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-bone/40">
-              {t.property}
-            </p>
-            <ul className="mt-4 flex flex-col gap-2 font-sans text-sm font-light text-bone/60">
-              {nav
-                // FAQ is already listed under Info, and Contact is the column
-                // beside this one.
-                .filter((item) => item.href !== to("/faq") && !item.href.startsWith("#"))
-                .map((item) => {
-                // A menu item (Villas) points at its first entry, the villas
-                // page; hash targets live on the home page, so prefix them
-                // with the home path to resolve from any route.
-                const href = item.menu
-                  ? item.menu[0].href
-                  : item.href.startsWith("#")
-                    ? `${to("/")}${item.href}`
-                    : item.href;
-                return (
-                  <li key={item.label}>
-                    <a
-                      href={href}
-                      className="w-fit transition-colors hover:text-bone"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-bone/10 pt-8 font-sans text-xs font-light text-bone/30 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-bone/10 pt-8 font-sans text-xs font-light text-bone/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {site.fullName}. {t.rights}
           </p>

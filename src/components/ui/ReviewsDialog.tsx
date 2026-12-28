@@ -19,6 +19,31 @@ function Stars({ className = "" }: { className?: string }) {
   );
 }
 
+type Review = { name: string; location: string; date: string; text: string };
+
+/** One review, as shown in the pop-up. */
+function ReviewItem({
+  review,
+  className = "",
+  ...rest
+}: { review: Review } & ComponentPropsWithoutRef<"li">) {
+  return (
+    <li className={`border-t hairline pt-5 ${className}`} {...rest}>
+      <Stars className="text-sm text-ink" />
+      <p
+        lang="en"
+        className="mt-3 font-sans text-sm font-light leading-relaxed text-clay text-pretty"
+      >
+        {review.text}
+      </p>
+      <p className="mt-4 font-rector text-lg text-ink">{review.name}</p>
+      <p className="font-sans text-xs text-stone">
+        {review.location} · {review.date}
+      </p>
+    </li>
+  );
+}
+
 /**
  * The reviews pop-up.
  *
@@ -106,9 +131,6 @@ export function ReviewsDialog({
                     {reviews.badge} · {fill(t.countLabel, { count: reviews.count })}
                   </span>
                 </div>
-                <p className="mt-2 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-stone">
-                  {reviews.distinction}
-                </p>
               </div>
 
               <button
@@ -144,21 +166,7 @@ export function ReviewsDialog({
               ) : null}
               <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                 {reviews.items.map((review) => (
-                  <li
-                    key={`${review.name}-${review.date}`}
-                    className="border-t hairline pt-5"
-                  >
-                    <Stars className="text-sm text-teak" />
-                    <p lang="en" className="mt-3 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
-                      {review.text}
-                    </p>
-                    <p className="mt-4 font-display text-lg font-light text-ink">
-                      {review.name}
-                    </p>
-                    <p className="font-sans text-[0.65rem] uppercase tracking-[0.18em] text-stone">
-                      {review.location} · {review.date}
-                    </p>
-                  </li>
+                  <ReviewItem key={`${review.name}-${review.date}`} review={review} />
                 ))}
               </ul>
             </div>

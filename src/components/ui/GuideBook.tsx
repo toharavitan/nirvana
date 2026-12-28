@@ -275,7 +275,7 @@ export function GuideBook({
           onClick={() => flip(-1)}
           disabled={atStart}
           aria-label={t.previous}
-          className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-teak hover:bg-teak hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
+          className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-sand hover:bg-sand hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
         >
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
             <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -291,7 +291,7 @@ export function GuideBook({
           onClick={() => flip(1)}
           disabled={atEnd}
           aria-label={t.next}
-          className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-teak hover:bg-teak hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
+          className="flex size-11 items-center justify-center rounded-full border border-bone/25 transition-colors hover:border-sand hover:bg-sand hover:text-ink disabled:opacity-30 disabled:hover:border-bone/25 disabled:hover:bg-transparent disabled:hover:text-bone"
         >
           <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
             <path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />

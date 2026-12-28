@@ -37,7 +37,7 @@ export function AccessibilityPage({ locale }: { locale: Locale }) {
       <SiteNav />
 
       <main>
-        <section className="relative overflow-hidden bg-bone pb-16 pt-36 sm:pb-20 sm:pt-52">
+        <section className="relative overflow-hidden bg-bone pb-10 pt-32 sm:pt-40">
           <Container width="default" className="relative z-10">
             <Eyebrow>{accessibility.eyebrow}</Eyebrow>
             <Headline as="h1" className="mt-6 text-ink">
@@ -83,16 +83,16 @@ export function AccessibilityPage({ locale }: { locale: Locale }) {
           </Container>
         </section>
 
-        <section className="relative overflow-hidden bg-bone pb-28 sm:pb-40">
+        <section className="relative overflow-hidden bg-bone pb-16 sm:pb-20">
           <Container width="default" className="relative z-10">
-            <ol className="flex flex-col gap-12 sm:gap-14">
+            <ol className="flex flex-col gap-7">
               {accessibility.sections.map((section) => (
                 <li
                   key={section.heading}
-                  className="grid gap-x-10 gap-y-3 border-t hairline pt-8 sm:grid-cols-12"
+                  className="grid gap-x-10 gap-y-3 border-t hairline pt-6 sm:grid-cols-12"
                 >
                   <div className="flex items-baseline gap-4 sm:col-span-5">
-                    <h2 className="font-display text-2xl font-light text-ink sm:text-[1.75rem]">
+                    <h2 className="font-rector text-xl text-ink">
                       {section.heading}
                     </h2>
                   </div>

@@ -42,7 +42,7 @@ export function Moments() {
       <Container width="wide">
         <div className="max-w-2xl">
           <Eyebrow>{moments.eyebrow}</Eyebrow>
-          <Headline accent={2} className="moments-headline mt-6 text-ink">
+          <Headline className="moments-headline mt-6 text-ink">
             {moments.headline}
           </Headline>
         </div>

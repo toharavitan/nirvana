@@ -127,7 +127,7 @@ export function FieldNotes() {
           {fieldNotes.eyebrow}
         </Eyebrow>
 
-        <Headline accent={2} className="fieldnotes-headline mt-6 text-ink">
+        <Headline className="fieldnotes-headline mt-6 text-ink">
           {fieldNotes.headline}
         </Headline>
 
