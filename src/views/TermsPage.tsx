@@ -7,27 +7,24 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 
 export function termsMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.terms.title,
-    description: meta.terms.description,
-    alternates: pageAlternates(locale, "/terms"),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(locale, "/terms", meta.terms);
 }
 
 /**
  * Guest policies / house rules, on their own page.
  */
 export function TermsPage({ locale }: { locale: Locale }) {
-  const { terms } = getContent(locale);
+  const { meta, terms } = getContent(locale);
 
   return (
     <>
+      <Breadcrumbs locale={locale} path="/terms" name={meta.terms.title} />
       <SiteNav />
 
       <main>

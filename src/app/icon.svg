@@ -1,13 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#000000" />
-  <text
-    x="32"
-    y="33"
-    fill="#f6f3ee"
-    font-family="Georgia, 'Times New Roman', 'Cormorant Garamond', serif"
-    font-size="44"
-    font-weight="400"
-    text-anchor="middle"
-    dominant-baseline="central"
-  >N</text>
+  <rect width="64" height="64" fill="#111111" />
+  <g fill="none" stroke="#ffffff" stroke-width="4">
+    <circle cx="32" cy="32" r="26" />
+    <circle cx="25.95" cy="39.06" r="16.7" />
+  </g>
 </svg>

@@ -22,16 +22,11 @@ const CROPS = [
   ["concierge/zip-line", guide(8), [0, 1010, 536, 590]],
   ["concierge/boat", guide(11), [110, 105, 850, 265]],
   ["concierge/snorkeling", guide(11), [0, 850, 1200, 550]],
-  ["concierge/scuba", guide(12), [0, 180, 1200, 640]],
   ["concierge/rincon", guide(13), [0, 140, 1200, 400]],
   ["concierge/la-leona", guide(14), [180, 40, 690, 590]],
   ["concierge/buena-vista", guide(15), [0, 130, 860, 430]],
-  ["concierge/guachipelin", guide(16), [300, 0, 770, 610]],
   ["concierge/rio-celeste", guide(17), [300, 0, 760, 390]],
   ["concierge/llanos", guide(19), [300, 0, 760, 420]],
-  ["beaches/langosta", manual(18), [0, 175, 1200, 700]],
-  ["beaches/conchal", guide(3), [600, 130, 600, 530]],
-  ["beaches/minas", guide(1), [0, 270, 1200, 740]],
 ];
 
 await mkdir("src/assets/beaches", { recursive: true });
@@ -54,5 +49,3 @@ const panorama = await sharp({
   .png()
   .toBuffer();
 await save(sharp(panorama), "beaches/tamarindo-bay");
-// Playa Grande is the long beach across the estuary mouth in that photo.
-await save(sharp(panorama).extract({ left: 780, top: 0, width: 720, height: 400 }), "beaches/grande");

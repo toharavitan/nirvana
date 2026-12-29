@@ -1,10 +1,12 @@
 import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
+import { CookieSettings } from "@/components/ui/CookieSettings";
 import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
 import { getContent } from "@/content";
 import { localePath, type Locale } from "@/i18n/config";
 
+import almendroLogo from "@/assets/almendro-logo.svg";
 import nirvanaLogo from "@/assets/nirvana-logo-bold.png";
 import leadstrikesIcon from "@/assets/leadstrikes-icon.svg";
 
@@ -24,7 +26,7 @@ function Address({ lines }: { lines: readonly string[] }) {
 export function SiteFooter({ locale }: { locale: Locale }) {
   const { footerBrands, manual, site, ui, villas } = getContent(locale);
   const t = ui.footer;
-  const almendro = villas.find((v) => v.collection === "almendro")?.name;
+  const almendro = villas.find((v) => v.collection === "almendro")?.name ?? "Almendro";
   const to = (path: string) => localePath(locale, path);
 
   return (
@@ -39,10 +41,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Address lines={footerBrands.nirvana} />
             </div>
             <div>
-              {/* TODO(client): swap for the Almendro logo once the file arrives. */}
-              <p className="flex h-24 items-end font-rector text-3xl uppercase leading-none tracking-[0.04em]">
-                {almendro}
-              </p>
+              <div className="flex h-24 items-end">
+                <Image src={almendroLogo} alt={almendro} className="h-6 w-auto" />
+              </div>
               <Address lines={footerBrands.almendro} />
             </div>
           </div>
@@ -75,6 +76,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 >
                   {t.houseManual}
                 </GuideFlipbook>
+              </li>
+              <li>
+                <CookieSettings className="w-fit cursor-pointer text-left transition-colors hover:text-bone" />
               </li>
             </ul>
           </div>

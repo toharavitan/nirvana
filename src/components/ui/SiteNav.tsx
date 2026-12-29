@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 import {
   DURATION,
@@ -24,6 +24,8 @@ import {
   type Locale,
 } from "@/i18n/config";
 import { useContent, useLocale } from "@/i18n/LocaleProvider";
+
+import { MobileMenu } from "./MobileMenu";
 
 import nirvanaWordmark from "@/assets/nirvana-wordmark-bold.png";
 
@@ -116,21 +118,8 @@ export function SiteNav({ overHero = false }: {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   // The mobile full-screen menu.
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  // Lock scroll and close on Escape while the mobile menu is open.
-  useEffect(() => {
-    if (!mobileOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [mobileOpen]);
+  const closeMobile = useCallback(() => setMobileOpen(false), [setMobileOpen]);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // The home page is one scrolled document; every other route is a plain page.
   // Off home the bar has no dark hero to sit over, so it starts solid and skips
@@ -307,6 +296,7 @@ export function SiteNav({ overHero = false }: {
 
         {/* Menu toggle, left on phones and tablets. */}
           <button
+            ref={toggleRef}
             type="button"
             aria-label={ui.nav.openMenu}
             aria-expanded={mobileOpen}
@@ -358,76 +348,18 @@ export function SiteNav({ overHero = false }: {
       </div>
     </header>
 
-      {/* Mobile full-screen menu. Rendered outside <header> because GSAP leaves
+      {/* Phone and tablet menu. Rendered outside <header> because GSAP leaves
           a transform on the bar, which would otherwise contain this fixed
           overlay to the header's box instead of the viewport. */}
-      {mobileOpen ? (
-        <div
-          data-lenis-prevent
-          className="fixed inset-0 z-[120] flex flex-col overscroll-contain bg-bone text-ink lg:hidden"
-        >
-          <div className="flex items-center justify-between px-6 py-5">
-            <Image
-              src={nirvanaWordmark}
-              alt={site.fullName}
-              className="h-6 w-auto select-none brightness-0"
-            />
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label={ui.nav.closeMenu}
-              className="-mr-1 flex size-9 items-center justify-center text-clay transition-colors hover:text-ink"
-            >
-              <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-              </svg>
-            </button>
-          </div>
-
-          <nav className="flex flex-1 flex-col justify-center gap-8 overflow-y-auto px-8 pb-12">
-            {nav.map((item) => (
-              <div key={item.label}>
-                <Link
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="font-display text-4xl font-light text-ink"
-                >
-                  {item.label}
-                </Link>
-                {item.menu ? (
-                  <div className="mt-4 flex flex-col gap-3 border-l hairline pl-5">
-                    {item.menu
-                      .filter((sub) => sub.href !== item.href)
-                      .map((sub) => (
-                        <Link
-                          key={sub.href}
-                          href={sub.href}
-                          onClick={() => setMobileOpen(false)}
-                          className="font-sans text-[0.75rem] uppercase tracking-[0.22em] text-clay transition-colors hover:text-teak"
-                        >
-                          {sub.label}
-                        </Link>
-                      ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </nav>
-
-          <div className="px-8 pb-10">
-            <LanguageSwitch className="mb-6 font-sans text-[0.75rem] uppercase tracking-[0.24em] text-ink" />
-            <a
-              href={site.contact.airbnb}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="block border border-ink px-6 py-4 text-center font-sans text-[0.7rem] uppercase tracking-[0.24em] text-ink transition-colors hover:border-teak hover:bg-teak hover:text-bone"
-            >
-              {ui.nav.bookYourStay}
-            </a>
-          </div>
-        </div>
-      ) : null}
+      <MobileMenu
+        open={mobileOpen}
+        onClose={closeMobile}
+        nav={nav}
+        toggleRef={toggleRef}
+        language={
+          <LanguageSwitch className="mb-6 font-sans text-[0.75rem] uppercase tracking-[0.24em] text-ink" />
+        }
+      />
     </>
   );
 }

@@ -6,15 +6,11 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { pageMetadata } from "@/i18n/metadata";
 
 export function reservationMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.reservation.title,
-    description: meta.reservation.description,
-    alternates: pageAlternates(locale, "/reservation"),
-  };
+  return pageMetadata(locale, "/reservation", meta.reservation);
 }
 
 /**

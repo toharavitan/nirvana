@@ -10,17 +10,14 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs, JsonLd } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 import bay from "@/assets/beaches/tamarindo-bay.webp";
 
 export function tamarindoMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.tamarindo.title,
-    description: meta.tamarindo.description,
-    alternates: pageAlternates(locale, "/tamarindo"),
-  };
+  return pageMetadata(locale, "/tamarindo", meta.tamarindo, "tamarindo");
 }
 
 /**
@@ -29,10 +26,25 @@ export function tamarindoMetadata(locale: Locale): Metadata {
  * the foot. Then the taped shoreline print, the beaches and the town's map.
  */
 export function TamarindoPage({ locale }: { locale: Locale }) {
-  const { tamarindoPage: t } = getContent(locale);
+  const { meta, site, tamarindoPage: t, ui } = getContent(locale);
 
   return (
     <>
+      <Breadcrumbs locale={locale} path="/tamarindo" name={ui.nav.tamarindo} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TouristDestination",
+          name: `${site.location.town}, ${site.location.province}, ${site.location.country}`,
+          description: meta.tamarindo.description,
+          includesAttraction: t.beaches.items.map((beach) => ({
+            "@type": "Beach",
+            name: beach.name,
+            // The client's bold lines are marked **…** in the copy.
+            description: beach.paragraphs[0].replaceAll("**", ""),
+          })),
+        }}
+      />
       <SiteNav />
 
       <main>

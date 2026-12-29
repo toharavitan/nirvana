@@ -649,23 +649,24 @@ export const shoreline = {
 } as const;
 
 // The two marks in the footer, each with its location under it.
-// TODO(client): the Almendro logo file, and Almendro's street address if it
-// differs. Until then its name is set in the title face.
 export const footerBrands = {
   nirvana: ["Corona St, Tamarindo", "Guanacaste, Costa Rica"],
-  almendro: ["Tamarindo", "Guanacaste, Costa Rica"],
+  almendro: ["Vascos St, Tamarindo", "Guanacaste, Costa Rica"],
 } as const;
 
 export const map = {
   headline: "On the map",
-  // The town itself, not the property (the client's request).
-  query: "Tamarindo, Guanacaste, Costa Rica",
-  mapTitle: "Map of Tamarindo, Guanacaste",
+  // Both houses, by the names of their own Google Maps listings, so each pin
+  // is the real one. The addresses are the footer's.
+  places: [
+    { brand: "nirvana", name: "Nirvana Boutique Villas", query: "Nirvana Boutique Villas, Tamarindo, Costa Rica" },
+    { brand: "almendro", name: "Almendro Boutique Villa", query: "Almendro Boutique Villa, Tamarindo, Costa Rica" },
+  ],
+  mapTitle: "Map showing {name}",
   consent:
-    "The interactive map is served by Google Maps, which may set its own " +
-    "cookies. Load it to see Tamarindo on the map.",
-  load: "Load the map",
-  openFallback: "Or open in Google Maps",
+    "The interactive maps are served by Google Maps, which may set its own " +
+    "cookies. Load them to see where our villas are.",
+  load: "Load the maps",
   open: "Open in Google Maps",
 } as const;
 
@@ -749,6 +750,14 @@ export const ui = {
   },
   whatsapp: { messageUs: "Message us on WhatsApp" },
   availability: { label: "Check availability" },
+  cookies: {
+    label: "Cookies",
+    body: "We'd like to show you where our villas are on Google Maps, which may set Google's cookies. Is that OK?",
+    accept: "Accept",
+    decline: "Decline",
+    // In the footer; brings the question back.
+    settings: "Cookie settings",
+  },
   footer: {
     info: "Info",
     faq: "FAQ",
@@ -768,27 +777,30 @@ export const ui = {
 export const meta = {
   // The site-wide default title, and the suffix every page title gets.
   defaultTitle: "Nirvana Tamarindo Boutique Villas — Luxury Villas in Tamarindo, Costa Rica",
-  ogTitle: "Nirvana Tamarindo Boutique Villas — Luxury Villas in Tamarindo",
+  // Kept near 155 characters, about what a search result shows.
+  description:
+    "Family-owned luxury villas in the heart of Tamarindo, Costa Rica. Six private " +
+    "villas, each with its own pool, a short walk from the beach.",
   titleSuffix: "Nirvana Tamarindo",
   ogImageAlt: "Nirvana Tamarindo Boutique Villas, Tamarindo, Costa Rica",
   slogan: "Your home in paradise.",
   villas: {
-    title: "Our Villas in Tamarindo",
+    title: "Private Pool Villas in Tamarindo",
     description:
-      "The six private villas of Nirvana Tamarindo — each with its own pool, " +
-      "three bedrooms and an eight-minute walk to Playa Tamarindo, Guanacaste, Costa Rica.",
+      "Six private villas in Tamarindo, Costa Rica, each with its own pool, for six " +
+      "to eight guests, an eight-minute walk from the beach.",
   },
   experiences: {
-    title: "Concierge",
+    title: "Tamarindo Tours & Concierge",
     description:
-      "The Nirvana Concierge — ocean, adventure, nature, volcano, wellness and " +
-      "more, arranged across Tamarindo and beyond so your stay feels effortless.",
+      "Surfing, boat trips, zip lines, Río Celeste, volcano day trips and massages at " +
+      "the villa: tours from Tamarindo, arranged for you by the Nirvana concierge.",
   },
   tamarindo: {
-    title: "Tamarindo",
+    title: "Tamarindo, Costa Rica: Town & Beaches",
     description:
-      "Tamarindo and the pura vida lifestyle — the surf town by the sea, and the " +
-      "beaches around it, from Playa Langosta to Las Catalinas.",
+      "Get to know Tamarindo, Costa Rica: the surf town by the sea and the beaches " +
+      "around it, from Playa Langosta and Playa Grande to Conchal and Las Catalinas.",
   },
   reservation: {
     title: "Reservation",
@@ -799,9 +811,8 @@ export const meta = {
   faq: {
     title: "Frequently Asked Questions",
     description:
-      "Answers to common questions about staying at Nirvana Villas Tamarindo — " +
-      "check-in and check-out, the villas, cancellations, getting here, parking, " +
-      "accessibility, and what's nearby.",
+      "Check-in times, cancellations, parking, getting here and what's nearby: answers " +
+      "to common questions about staying at Nirvana Tamarindo.",
   },
   terms: {
     title: "Terms & Conditions",
@@ -827,8 +838,7 @@ export const meta = {
 // The client's text (Dec 2026): the article, then the beaches as a grid of
 // pictures whose descriptions open in place, then the map. `**…**` marks the
 // lines the client set in bold.
-// TODO(client): a photo of each beach. Until they arrive the grid borrows
-// pictures from the client's two books (see BeachGrid.tsx).
+// The beach photos are the client's own, one per slug (see BeachGrid.tsx).
 // ---------------------------------------------------------------------------
 export const tamarindoPage = {
   title: "Tamarindo",
@@ -1278,12 +1288,12 @@ export const privacy = {
   lead: "What we collect when you enquire about a stay, and how we look after it.",
   sections: [
     {
+      // TODO(client): add the legal entity name and registered address.
       heading: "Who we are",
       body:
         "Nirvana Villas Tamarindo (“Nirvana”, “we”, “us”) operates this website " +
         "to present our villas and to receive reservation enquiries. This policy " +
-        "explains what information we collect and how we handle it. " +
-        "TODO(client): add the legal entity name and registered address.",
+        "explains what information we collect and how we handle it.",
     },
     {
       heading: "Information we collect",
@@ -1322,18 +1332,18 @@ export const privacy = {
       body:
         "This website does not set advertising or cross-site tracking cookies, " +
         "and our own visitor analytics are cookieless. Your browser may store " +
-        "small preferences needed for the site to work. The interactive location " +
-        "map is provided by Google Maps and only loads after you choose to load " +
-        "it; doing so may set Google's own cookies, so we leave that choice to " +
-        "you. TODO(client): update this section if analytics or marketing tools " +
-        "are added later.",
+        "small preferences needed for the site to work, such as your cookie " +
+        "choice. The interactive location map is provided by Google Maps, which " +
+        "may set Google's own cookies. We ask when you arrive, and the map loads " +
+        "by itself only if you accept. You can change your answer at any time " +
+        "with “Cookie settings” at the foot of every page.",
     },
     {
+      // TODO(client): confirm a specific retention period.
       heading: "Data retention",
       body:
         "We keep enquiry details for as long as needed to respond to you and to " +
-        "keep a record of bookings, then delete or anonymise them. " +
-        "TODO(client): confirm a specific retention period.",
+        "keep a record of bookings, then delete or anonymise them.",
     },
     {
       heading: "Your rights",

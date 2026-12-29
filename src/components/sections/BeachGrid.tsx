@@ -9,31 +9,28 @@ import { Rich } from "@/components/ui/Rich";
 import { fill } from "@/i18n/config";
 import { useContent } from "@/i18n/LocaleProvider";
 
+import avellanas from "@/assets/beaches/avellanas.webp";
+import catalinas from "@/assets/beaches/catalinas.webp";
 import conchal from "@/assets/beaches/conchal.webp";
 import grande from "@/assets/beaches/grande.webp";
 import langosta from "@/assets/beaches/langosta.webp";
 import minas from "@/assets/beaches/minas.webp";
-import snorkeling from "@/assets/concierge/snorkeling.webp";
-import surf from "@/assets/concierge/ocean.webp";
-import surfboards from "@/assets/decor/cr-surfboards.jpg";
-import palmBeach from "@/assets/decor/cr-beach.jpg";
+import negra from "@/assets/beaches/negra.webp";
+import piratas from "@/assets/beaches/piratas.webp";
 
 /**
- * TODO(client): replace with a real photo of each beach. Only `grande` (across
- * the estuary, in the client's aerial of the bay), `langosta` (as paired in
- * the house manual) and `catalinas` (the guide's snorkelling trip there) come
- * from material about that place; the rest are mood pictures. Because of
- * that, the pictures carry no alt text claiming to show the beach.
+ * The client's photo of each beach (scripts/prepare-beach-photos.mjs).
+ * `position` keeps the subject in frame where the wide crop would lose it.
  */
 const PHOTOS: Record<string, { src: StaticImageData; position?: string }> = {
   langosta: { src: langosta },
   grande: { src: grande },
-  avellanas: { src: surfboards, position: "50% 52%" },
-  catalinas: { src: snorkeling },
+  avellanas: { src: avellanas, position: "50% 70%" },
+  catalinas: { src: catalinas, position: "50% 74%" },
   conchal: { src: conchal },
-  piratas: { src: palmBeach, position: "50% 88%" },
-  minas: { src: minas },
-  negra: { src: surf },
+  piratas: { src: piratas, position: "50% 83%" },
+  minas: { src: minas, position: "50% 18%" },
+  negra: { src: negra },
 };
 
 /** A picture per beach; clicking one opens its description over the page. */
@@ -82,7 +79,7 @@ export function BeachGrid() {
                 <span className="relative block aspect-[4/3] overflow-hidden lg:aspect-[8/5] bg-limestone">
                   <Image
                     src={PHOTOS[item.slug].src}
-                    alt=""
+                    alt={item.name}
                     fill
                     sizes="(max-width: 1024px) 50vw, 17rem"
                     style={{ objectPosition: PHOTOS[item.slug].position }}
@@ -116,7 +113,7 @@ export function BeachGrid() {
             <div className="relative aspect-[16/8] w-full">
               <Image
                 src={PHOTOS[beach.slug].src}
-                alt=""
+                alt={beach.name}
                 fill
                 sizes="42rem"
                 style={{ objectPosition: PHOTOS[beach.slug].position }}

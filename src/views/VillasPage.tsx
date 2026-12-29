@@ -7,16 +7,13 @@ import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import { image, villaGallery, type ImageKey } from "@/content/media";
 import { fill, type Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 
 export function villasMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.villas.title,
-    description: meta.villas.description,
-    alternates: pageAlternates(locale, "/villas"),
-  };
+  return pageMetadata(locale, "/villas", meta.villas, "villas");
 }
 
 // A villa without its own photography yet (Villa 02) shows the shared house
@@ -38,7 +35,7 @@ const SHARED_PHOTOS: ImageKey[] = [
  * introduction: the client wants the page to open straight on Villa 1.
  */
 export function VillasPage({ locale }: { locale: Locale }) {
-  const { villas, villasPage } = getContent(locale);
+  const { ui, villas, villasPage } = getContent(locale);
 
   const showcase: ShowcaseVilla[] = villas.map((villa) => {
     const own = villaGallery(villa.slug, villa.name).map((photo, i) => ({
@@ -64,6 +61,7 @@ export function VillasPage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <Breadcrumbs locale={locale} path="/villas" name={ui.nav.villas} />
       <SiteNav />
 
       <main className="pt-28 sm:pt-32">

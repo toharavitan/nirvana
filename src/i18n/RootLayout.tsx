@@ -5,11 +5,12 @@ import type { ReactNode } from "react";
 
 import { SmoothScrollProvider } from "@leadstrikes/motion-engine";
 
+import { CookieNotice } from "@/components/ui/CookieNotice";
 import { getContent } from "@/content";
 
 import { localePath, localeTags, type Locale } from "./config";
+import { JsonLd } from "./JsonLd";
 import { LocaleProvider } from "./LocaleProvider";
-import { pageAlternates } from "./metadata";
 
 import "@/app/globals.css";
 
@@ -37,12 +38,14 @@ const dancingScript = Dancing_Script({
   preload: false,
 });
 
-const ogImage = "/images/pool-dusk.webp";
+const mainPhoto = "/images/pool-dusk.webp";
 
 export const viewport: Viewport = {
   themeColor: "#111111",
 };
 
+/** Site-wide defaults. What differs per page (canonical, language links, link
+ *  preview) comes from pageMetadata, so an error page never claims to be home. */
 export function rootMetadata(locale: Locale): Metadata {
   const { site, meta } = getContent(locale);
   return {
@@ -51,28 +54,9 @@ export function rootMetadata(locale: Locale): Metadata {
       default: meta.defaultTitle,
       template: `%s — ${meta.titleSuffix}`,
     },
-    description: site.description,
+    description: meta.description,
     keywords: [...site.keywords],
     applicationName: site.fullName,
-    alternates: pageAlternates(locale, "/"),
-    openGraph: {
-      title: meta.ogTitle,
-      description: site.description,
-      url: localePath(locale, "/"),
-      siteName: site.fullName,
-      type: "website",
-      locale: localeTags[locale].og,
-      alternateLocale: Object.values(localeTags)
-        .map((t) => t.og)
-        .filter((og) => og !== localeTags[locale].og),
-      images: [{ url: ogImage, alt: meta.ogImageAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: meta.ogTitle,
-      description: site.description,
-      images: [ogImage],
-    },
     robots: {
       index: true,
       follow: true,
@@ -106,7 +90,7 @@ function structuredData(locale: Locale) {
     alternateName: "Nirvana Villas Tamarindo",
     description: site.description,
     url: home,
-    image: [`${site.url}${ogImage}`],
+    image: [`${site.url}${mainPhoto}`],
     email: site.contact.email,
     telephone: site.contact.phone,
     priceRange: "$$$",
@@ -166,7 +150,8 @@ function structuredData(locale: Locale) {
       name: v.name,
       url: `${site.url}${localePath(locale, `/villas#${v.slug}`)}`,
       accommodationCategory: "Villa",
-      numberOfBedrooms: 3,
+      // Almendro's bedroom count is still to be confirmed by the client.
+      ...(v.collection === "nirvana" ? { numberOfBedrooms: 3 } : {}),
       occupancy: { "@type": "QuantitativeValue", maxValue: v.guests, unitText: "guests" },
     })),
     potentialAction: {
@@ -214,16 +199,12 @@ export function RootLayout({ locale, children }: { locale: Locale; children: Rea
           }}
         />
         {/* Structured data: the website and the local lodging business. */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData(locale)),
-          }}
-        />
+        <JsonLd data={structuredData(locale)} />
       </head>
       <body className="bg-bone text-ink">
         <LocaleProvider locale={locale}>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <CookieNotice />
         </LocaleProvider>
 
         {/* Cloudflare Web Analytics beacon — loads only when a token is set. */}

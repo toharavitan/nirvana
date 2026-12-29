@@ -70,3 +70,4 @@ next-env.d.ts
 
 # Raw image/source archives — never commit (optimized output lives in public/images)
 *.zip
+/beaches_images/

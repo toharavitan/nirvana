@@ -291,16 +291,16 @@ export const es: Translation<typeof content> = {
 
   footerBrands: {
     nirvana: ["Calle Corona, Tamarindo", "Guanacaste, Costa Rica"],
+    almendro: ["Calle Vascos, Tamarindo", "Guanacaste, Costa Rica"],
   },
 
   map: {
     headline: "En el mapa",
-    mapTitle: "Mapa de Tamarindo, Guanacaste",
+    mapTitle: "Mapa de {name}",
     consent:
-      "El mapa interactivo lo ofrece Google Maps, que puede guardar sus propias " +
-      "cookies. Cárguelo para ver Tamarindo en el mapa.",
-    load: "Cargar el mapa",
-    openFallback: "O abrir en Google Maps",
+      "Los mapas interactivos los ofrece Google Maps, que puede guardar sus " +
+      "propias cookies. Cárguelos para ver dónde están nuestras villas.",
+    load: "Cargar los mapas",
     open: "Abrir en Google Maps",
   },
 
@@ -377,6 +377,13 @@ export const es: Translation<typeof content> = {
     },
     whatsapp: { messageUs: "Escríbanos por WhatsApp" },
     availability: { label: "Ver disponibilidad" },
+    cookies: {
+      label: "Cookies",
+      body: "Nos gustaría mostrarle dónde están nuestras villas en Google Maps, que puede guardar cookies de Google. ¿Está de acuerdo?",
+      accept: "Aceptar",
+      decline: "Rechazar",
+      settings: "Preferencias de cookies",
+    },
     footer: {
       info: "Información",
       faq: "Preguntas frecuentes",
@@ -393,28 +400,28 @@ export const es: Translation<typeof content> = {
   meta: {
     defaultTitle:
       "Nirvana Tamarindo Boutique Villas — Villas de lujo en Tamarindo, Costa Rica",
-    ogTitle: "Nirvana Tamarindo Boutique Villas — Villas de lujo en Tamarindo",
+    description:
+      "Villas de lujo de gestión familiar en el corazón de Tamarindo, Costa Rica. Seis " +
+      "villas privadas con piscina propia, a pocos pasos de la playa.",
     ogImageAlt: "Nirvana Tamarindo Boutique Villas, Tamarindo, Costa Rica",
     slogan: "Su hogar en el paraíso.",
     villas: {
-      title: "Nuestras villas en Tamarindo",
+      title: "Villas con piscina privada en Tamarindo",
       description:
-        "Las seis villas privadas de Nirvana Tamarindo, cada una con su propia " +
-        "piscina, tres habitaciones y a poca distancia de Playa Tamarindo, " +
-        "Guanacaste, Costa Rica.",
+        "Seis villas privadas en Tamarindo, Costa Rica, cada una con su propia piscina, " +
+        "para seis a ocho huéspedes, a ocho minutos a pie de la playa.",
     },
     experiences: {
-      title: "Concierge",
+      title: "Tours en Tamarindo y concierge",
       description:
-        "El Nirvana Concierge: mar, aventura, naturaleza, volcanes, bienestar y " +
-        "más, coordinado en Tamarindo y sus alrededores para que su estadía sea " +
-        "sencilla.",
+        "Surf, paseos en barco, zip line, Río Celeste, volcanes y masajes en la villa: " +
+        "tours desde Tamarindo, coordinados por el concierge de Nirvana.",
     },
     tamarindo: {
-      title: "Tamarindo",
+      title: "Tamarindo, Costa Rica: pueblo y playas",
       description:
-        "Tamarindo y el estilo de vida pura vida: el pueblo de surf junto al mar y " +
-        "las playas cercanas, de Playa Langosta a Las Catalinas.",
+        "Conozca Tamarindo, Costa Rica: el pueblo de surf junto al mar y sus playas " +
+        "cercanas, de Playa Langosta y Playa Grande a Conchal y Las Catalinas.",
     },
     reservation: {
       title: "Reservación",
@@ -425,10 +432,8 @@ export const es: Translation<typeof content> = {
     faq: {
       title: "Preguntas frecuentes",
       description:
-        "Respuestas a las preguntas más comunes sobre hospedarse en Nirvana " +
-        "Villas Tamarindo: ubicación, villas y piscinas, horarios de entrada, " +
-        "reservaciones, comodidades, el concierge, cómo llegar desde el " +
-        "aeropuerto de Liberia y políticas de la casa.",
+        "Horarios de entrada, cancelaciones, parqueo, cómo llegar y qué hay cerca: " +
+        "respuestas a las preguntas más comunes sobre hospedarse en Nirvana Tamarindo.",
     },
     terms: {
       title: "Términos y condiciones",
@@ -863,13 +868,13 @@ export const es: Translation<typeof content> = {
     lead: "Qué recopilamos cuando consulta por una estadía y cómo lo cuidamos.",
     sections: [
       {
+        // TODO(client): agregar el nombre legal de la empresa y el domicilio registrado.
         heading: "Quiénes somos",
         body:
           "Nirvana Villas Tamarindo (“Nirvana”, “nosotros”) opera este sitio web " +
           "para presentar nuestras villas y recibir solicitudes de reservación. " +
           "Esta política explica qué información recopilamos y cómo la " +
-          "manejamos. TODO(client): agregar el nombre legal de la empresa y el " +
-          "domicilio registrado.",
+          "manejamos.",
       },
       {
         heading: "Información que recopilamos",
@@ -911,19 +916,19 @@ export const es: Translation<typeof content> = {
           "Este sitio no usa cookies publicitarias ni de seguimiento entre " +
           "sitios, y nuestra propia analítica de visitas no usa cookies. Su " +
           "navegador puede guardar pequeñas preferencias necesarias para que el " +
-          "sitio funcione. El mapa interactivo de ubicación lo ofrece Google " +
-          "Maps y solo se carga cuando usted decide cargarlo; al hacerlo, Google " +
-          "puede guardar sus propias cookies, por eso dejamos esa decisión en " +
-          "sus manos. TODO(client): actualizar esta sección si más adelante se " +
-          "agregan herramientas de analítica o marketing.",
+          "sitio funcione, como su decisión sobre las cookies. El mapa " +
+          "interactivo de ubicación lo ofrece Google Maps, que puede guardar sus " +
+          "propias cookies. Se lo preguntamos al llegar, y el mapa se carga solo " +
+          "únicamente si usted acepta. Puede cambiar su respuesta cuando quiera en " +
+          "“Preferencias de cookies”, al pie de cada página.",
       },
       {
+        // TODO(client): confirmar un plazo de conservación específico.
         heading: "Conservación de datos",
         body:
           "Conservamos los datos de las solicitudes el tiempo necesario para " +
           "responderle y llevar un registro de las reservaciones, y luego los " +
-          "eliminamos o anonimizamos. TODO(client): confirmar un plazo de " +
-          "conservación específico.",
+          "eliminamos o anonimizamos.",
       },
       {
         heading: "Sus derechos",

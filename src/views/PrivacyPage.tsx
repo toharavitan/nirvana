@@ -7,17 +7,13 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 
 export function privacyMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.privacy.title,
-    description: meta.privacy.description,
-    alternates: pageAlternates(locale, "/privacy"),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(locale, "/privacy", meta.privacy);
 }
 
 /**
@@ -25,10 +21,11 @@ export function privacyMetadata(locale: Locale): Metadata {
  * enquiry form), with TODO(client) markers where a legal specific is needed.
  */
 export function PrivacyPage({ locale }: { locale: Locale }) {
-  const { privacy, site } = getContent(locale);
+  const { meta, privacy, site } = getContent(locale);
 
   return (
     <>
+      <Breadcrumbs locale={locale} path="/privacy" name={meta.privacy.title} />
       <SiteNav />
 
       <main>

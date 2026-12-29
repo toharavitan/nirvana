@@ -8,19 +8,15 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 import accessEntrance from "@/assets/decor/access-entrance.webp";
 import accessPath from "@/assets/decor/access-path.webp";
 
 export function accessibilityMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.accessibility.title,
-    description: meta.accessibility.description,
-    alternates: pageAlternates(locale, "/accessibility"),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(locale, "/accessibility", meta.accessibility);
 }
 
 /**
@@ -29,11 +25,12 @@ export function accessibilityMetadata(locale: Locale): Metadata {
  * zoom) and how to get help.
  */
 export function AccessibilityPage({ locale }: { locale: Locale }) {
-  const { accessibility, site } = getContent(locale);
+  const { meta, accessibility, site } = getContent(locale);
   const { figures } = accessibility;
 
   return (
     <>
+      <Breadcrumbs locale={locale} path="/accessibility" name={meta.accessibility.title} />
       <SiteNav />
 
       <main>

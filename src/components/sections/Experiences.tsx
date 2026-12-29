@@ -14,6 +14,7 @@ import { useContent } from "@/i18n/LocaleProvider";
 import guachipelin from "@/assets/concierge/guachipelin.webp";
 import laLeona from "@/assets/concierge/la-leona.webp";
 import rincon from "@/assets/concierge/rincon.webp";
+import scuba from "@/assets/concierge/scuba.webp";
 import zipLine from "@/assets/concierge/zip-line.webp";
 import atv from "@/assets/concierge/stock/atv.webp";
 import boat from "@/assets/concierge/stock/boat.webp";
@@ -26,15 +27,16 @@ import llanos from "@/assets/concierge/stock/llanos.webp";
 import massage from "@/assets/concierge/stock/massage.webp";
 import northernBeaches from "@/assets/concierge/stock/northern-beaches.webp";
 import rioCeleste from "@/assets/concierge/stock/rio-celeste.webp";
-import scuba from "@/assets/concierge/stock/scuba.webp";
 import sloth from "@/assets/concierge/stock/sloth.webp";
 import snorkeling from "@/assets/concierge/stock/snorkeling.webp";
 import surfing from "@/assets/concierge/stock/surfing.webp";
 import transportation from "@/assets/concierge/stock/transportation.webp";
 
 /**
- * The first four come from the client's concierge book and show the tour
- * itself (scripts/extract-book-photos.mjs). The rest are licensed stock
+ * The first four show the tour itself: `guachipelin` is a photo the client
+ * sent, the others come from their concierge book
+ * (scripts/extract-book-photos.mjs). `scuba` is the client's pick too, but not
+ * taken on the tour. The rest are licensed stock
  * (scripts/fetch-concierge-photos.mjs), so they carry no alt text claiming to
  * show the client's own tours.
  */
@@ -53,7 +55,7 @@ const PHOTOS: Record<string, { src: StaticImageData; position?: string }> = {
   atv: { src: atv },
   boat: { src: boat, position: "50% 60%" },
   snorkeling: { src: snorkeling },
-  scuba: { src: scuba, position: "80% 50%" },
+  scuba: { src: scuba, position: "50% 62%" },
   "buena-vista": { src: buenaVista },
   "rio-celeste": { src: rioCeleste, position: "50% 60%" },
   sloth: { src: sloth },

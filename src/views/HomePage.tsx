@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import { Essence } from "@/components/sections/Essence";
 import { GuestReviews } from "@/components/sections/GuestReviews";
 import { HeroVideo } from "@/components/sections/HeroVideo";
@@ -6,6 +8,12 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/config";
+import { pageMetadata } from "@/i18n/metadata";
+
+export function homeMetadata(locale: Locale): Metadata {
+  const { meta } = getContent(locale);
+  return pageMetadata(locale, "/", { title: meta.defaultTitle, description: meta.description });
+}
 
 /**
  * One page, read top to bottom as a single arrival.

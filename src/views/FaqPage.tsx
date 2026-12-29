@@ -7,17 +7,13 @@ import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
 import { localePath, localeTags, type Locale } from "@/i18n/config";
-import { pageAlternates } from "@/i18n/metadata";
+import { Breadcrumbs, JsonLd } from "@/i18n/JsonLd";
+import { pageMetadata } from "@/i18n/metadata";
 
 
 export function faqMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
-  return {
-    title: meta.faq.title,
-    description: meta.faq.description,
-    alternates: pageAlternates(locale, "/faq"),
-    robots: { index: true, follow: true },
-  };
+  return pageMetadata(locale, "/faq", meta.faq);
 }
 
 /**
@@ -50,23 +46,10 @@ export function FaqPage({ locale }: { locale: Locale }) {
     })),
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}${localePath(locale, "/")}` },
-      { "@type": "ListItem", position: 2, name: ui.footer.faq, item: url },
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([faqJsonLd, breadcrumbJsonLd]),
-        }}
-      />
+      <JsonLd data={faqJsonLd} />
+      <Breadcrumbs locale={locale} path="/faq" name={ui.footer.faq} />
       <SiteNav />
 
       <main>

@@ -1,58 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 import { reveal, textReveal, useGSAPAnimation } from "@leadstrikes/motion-engine";
 
 import { Container } from "@/components/ui/Container";
 import { Headline } from "@/components/ui/Typography";
-import { map as mapContent } from "@/content/site";
+import { fill } from "@/i18n/config";
 import { useContent, useLocale } from "@/i18n/LocaleProvider";
+import { setCookieConsent, useCookieConsent } from "@/lib/cookie-consent";
 
-// The town of Tamarindo, not the property — the client's request.
-const QUERY = encodeURIComponent(mapContent.query);
-
-// Classic Google Maps embed — no API key required.
-const mapSrc = (lang: string) =>
-  `https://maps.google.com/maps?q=${QUERY}&z=14&hl=${lang}&output=embed`;
-const OPEN_IN_MAPS = `https://www.google.com/maps/search/?api=1&query=${QUERY}`;
-
-// Remember the visitor's "load the map" consent so they aren't asked again on
-// return visits. Loading Google Maps can set Google's own cookies, so the
-// embed stays off until the visitor explicitly opts in (cookie-consent
-// compliant by default — no third-party cookies drop before this click).
-const CONSENT_KEY = "nirvana:maps-consent";
+// Classic Google Maps embed — no API key required, but one pin to a map.
+const mapSrc = (query: string, lang: string) =>
+  `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&hl=${lang}&output=embed`;
+const openInMaps = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 /**
- * Tamarindo on a live Google map (the key-free classic embed).
+ * Where the two houses are, each pinned on its own live Google map.
  *
- * The Google embed is deferred behind an explicit "load the map" click so no
- * third-party (Google) cookies are set until the visitor consents — this keeps
- * the site free of a sitewide cookie banner for its own, cookieless analytics.
+ * Google Maps can set Google's own cookies, so nothing is requested from it
+ * until the visitor agrees: in the cookie notice on arrival, or, having
+ * declined there, with the button in the map's place.
  */
 export function LocationMap() {
   const scope = useRef<HTMLDivElement>(null);
   const locale = useLocale();
-  const { map } = useContent();
-  const [loaded, setLoaded] = useState(false);
-
-  // Restore a previously-given consent (stored per browser).
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(CONSENT_KEY) === "1") setLoaded(true);
-    } catch {
-      // localStorage can throw in private mode — fall back to asking.
-    }
-  }, []);
-
-  const loadMap = () => {
-    setLoaded(true);
-    try {
-      localStorage.setItem(CONSENT_KEY, "1");
-    } catch {
-      // Ignore storage failures; the map still loads for this visit.
-    }
-  };
+  const { footerBrands, map } = useContent();
+  const loaded = useCookieConsent() === "accepted";
 
   useGSAPAnimation(() => {
     const cleanup = textReveal(".map-headline", { split: "lines", scroll: true });
@@ -65,54 +40,55 @@ export function LocationMap() {
       <Container >
         <Headline className="map-headline text-ink">{map.headline}</Headline>
 
-        <div className="map-frame mt-10 overflow-hidden border hairline bg-limestone" data-reveal>
-          <div className="relative aspect-[16/10] w-full sm:aspect-[16/6] sm:max-h-[calc(100svh-18rem)]">
-            {loaded ? (
-              <iframe
-                title={map.mapTitle}
-                src={mapSrc(locale)}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            ) : (
-              // Consent placeholder — no Google request is made until the click.
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
-                <p className="max-w-md font-sans text-[0.78rem] leading-relaxed tracking-[0.04em] text-clay">
-                  {map.consent}
+        <div className="map-frame mt-10" data-reveal>
+          {loaded ? null : (
+            // Consent placeholder — no Google request is made until the visitor agrees.
+            <div className="mb-8 flex flex-col items-center gap-5 border hairline bg-limestone px-6 py-16 text-center sm:py-20">
+              <p className="max-w-md font-sans text-[0.78rem] leading-relaxed tracking-[0.04em] text-clay">
+                {map.consent}
+              </p>
+              <button
+                type="button"
+                onClick={() => setCookieConsent(true)}
+                className="inline-flex items-center gap-2 bg-ink px-6 py-3 font-sans text-[0.65rem] uppercase tracking-[0.2em] text-bone transition-opacity hover:opacity-90"
+              >
+                {map.load}
+              </button>
+            </div>
+          )}
+
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+            {map.places.map((place) => (
+              <li key={place.brand}>
+                {loaded ? (
+                  <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden border hairline bg-limestone">
+                    <iframe
+                      title={fill(map.mapTitle, { name: place.name })}
+                      src={mapSrc(place.query, locale)}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </div>
+                ) : null}
+                <h3 className="font-rector text-xl text-ink">{place.name}</h3>
+                <p className="mt-1.5 font-sans text-sm font-light leading-relaxed text-clay">
+                  {footerBrands[place.brand].join(", ")}
                 </p>
-                <button
-                  type="button"
-                  onClick={loadMap}
-                  className="inline-flex items-center gap-2 bg-ink px-6 py-3 font-sans text-[0.65rem] uppercase tracking-[0.2em] text-bone transition-opacity hover:opacity-90"
-                >
-                  {map.load}
-                </button>
                 <a
-                  href={OPEN_IN_MAPS}
+                  href={openInMaps(place.query)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[0.62rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
+                  className="mt-3 inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
                 >
-                  {map.openFallback} ↗
+                  {map.open}
+                  <span aria-hidden>↗</span>
                 </a>
-              </div>
-            )}
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {loaded ? (
-          <a
-            href={OPEN_IN_MAPS}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.22em] text-teak transition-colors hover:text-ink"
-          >
-            {map.open}
-            <span aria-hidden>↗</span>
-          </a>
-        ) : null}
       </Container>
     </section>
   );

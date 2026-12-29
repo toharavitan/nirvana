@@ -28,7 +28,6 @@ const PHOTOS = [
   ["atv", "1582959746698-660400376dd6", "zZeh-USTxeE", 1400],
   ["boat", "1674043502789-cc138dacf27c", "URlMC9uHYMw", 1800],
   ["snorkeling", "1682686581030-7fa4ea2b96c3", "Oj8w6hWC0dU", 1400],
-  ["scuba", "1637804438194-a638908197b2", "M7jr_1lBoKk", 1400],
   ["sloth", "1742857235277-6f8a9c76e862", "PGteJuNIrBc", 1400],
 ];
 
