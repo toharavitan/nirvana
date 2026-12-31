@@ -990,11 +990,12 @@ export const villasPage = {
     "Outdoor shower",
     "Charcoal BBQ",
     "Washer, dryer & laundry detergent",
-    "Wheelchair access",
   ],
-  // Shown under the amenities list. Not "fully accessible": bathrooms, showers
+  // `amenity` ends the amenities list and the note goes under it, on every villa
+  // but Almendro, which has stairs. Not "fully accessible": bathrooms, showers
   // and pool entry haven't been confirmed with the client.
   accessibility: {
+    amenity: "Wheelchair access",
     title: "Accessibility",
     body:
       "Step-free access and spacious passageways for guests with mobility needs. " +
@@ -1151,8 +1152,10 @@ export const faq = {
     {
       q: "Are your villas wheelchair accessible?",
       a:
-        "Yes, our villas are wheelchair accessible, with step-free access and " +
-        "wide doorways and pathways for easy movement throughout the property.",
+        "Yes, Villas 1 to 5 are wheelchair accessible, with step-free access and " +
+        "wide doorways and pathways for easy movement throughout the property. " +
+        "Almendro has two floors connected by stairs, so please contact us " +
+        "before booking it if you have mobility needs.",
     },
     {
       q: "Is the water safe to drink?",

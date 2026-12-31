@@ -114,6 +114,10 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
   const id = useId();
   const panels = useRef<Record<PanelName, HTMLDivElement | null>>({ know: null, amenities: null });
 
+  // Almendro has stairs, so it makes no promise of step-free access.
+  const stepFree = villa.collection !== "almendro";
+  const amenities = stepFree ? [...t.amenities, t.accessibility.amenity] : t.amenities;
+
   const toggle = (name: PanelName) => {
     const panel = panels.current[name];
     if (!panel) return;
@@ -227,7 +231,7 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
           "amenities",
           <div className="max-w-lg pt-6 lg:mx-auto">
             <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-              {t.amenities.map((item, i) => (
+              {amenities.map((item, i) => (
                 <li
                   key={item}
                   data-item
@@ -238,12 +242,14 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
                 </li>
               ))}
             </ul>
-            <div data-item className="invisible mt-6 border-t hairline pt-5">
-              <h3 className="font-rector text-lg text-ink">{t.accessibility.title}</h3>
-              <p className="mt-1.5 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
-                {t.accessibility.body}
-              </p>
-            </div>
+            {stepFree ? (
+              <div data-item className="invisible mt-6 border-t hairline pt-5">
+                <h3 className="font-rector text-lg text-ink">{t.accessibility.title}</h3>
+                <p className="mt-1.5 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
+                  {t.accessibility.body}
+                </p>
+              </div>
+            ) : null}
           </div>,
         )}
 

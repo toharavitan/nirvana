@@ -585,9 +585,9 @@ export const es: Translation<typeof content> = {
       "Ducha exterior",
       "Parrilla de carbón",
       "Lavadora, secadora y detergente",
-      "Acceso para silla de ruedas",
     ],
     accessibility: {
+      amenity: "Acceso para silla de ruedas",
       title: "Accesibilidad",
       body:
         "Acceso sin escalones y pasillos amplios para huéspedes con movilidad " +
@@ -737,9 +737,10 @@ export const es: Translation<typeof content> = {
       {
         q: "¿Las villas son accesibles en silla de ruedas?",
         a:
-          "Sí, nuestras villas son accesibles en silla de ruedas, con acceso sin " +
+          "Sí, las Villas 1 a 5 son accesibles en silla de ruedas, con acceso sin " +
           "escalones y puertas y pasillos amplios para moverse con facilidad por " +
-          "toda la propiedad.",
+          "toda la propiedad. Almendro tiene dos pisos conectados por escaleras; " +
+          "si tiene necesidades de movilidad, contáctenos antes de reservarla.",
       },
       {
         q: "¿El agua es potable?",
