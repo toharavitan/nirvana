@@ -3,7 +3,6 @@ import Image from "next/image";
 
 import { BeachGrid } from "@/components/sections/BeachGrid";
 import { LocationMap } from "@/components/sections/LocationMap";
-import { Shoreline } from "@/components/sections/Shoreline";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { Container } from "@/components/ui/Container";
 import { FloatingActions } from "@/components/ui/FloatingActions";
@@ -22,8 +21,9 @@ export function tamarindoMetadata(locale: Locale): Metadata {
 
 /**
  * About Tamarindo, set like the spread in the client's house manual: a title
- * with a smaller second half, small text in two columns, and the bay across
- * the foot. Then the taped shoreline print, the beaches and the town's map.
+ * with a smaller second half, the text in columns, and the bay across the
+ * foot. Then the beaches and the town's map. (The taped shoreline print,
+ * components/sections/Shoreline.tsx, was taken off at the client's request.)
  */
 export function TamarindoPage({ locale }: { locale: Locale }) {
   const { meta, site, tamarindoPage: t, ui } = getContent(locale);
@@ -54,7 +54,7 @@ export function TamarindoPage({ locale }: { locale: Locale }) {
               <span className="text-4xl uppercase sm:text-5xl">{t.title}</span>{" "}
               <span className="text-xl sm:text-2xl">{t.titleRest}</span>
             </h1>
-            <div className="mt-5 gap-10 font-sans text-[0.85rem] font-light leading-[1.65] text-clay md:columns-2 lg:columns-3">
+            <div className="mt-5 gap-10 font-sans text-[0.95rem] font-light leading-[1.65] text-clay md:columns-2 lg:columns-3">
               {t.paragraphs.map((p) => (
                 <p key={p} className="mb-3 text-pretty">
                   {p}
@@ -71,7 +71,6 @@ export function TamarindoPage({ locale }: { locale: Locale }) {
           </Container>
         </article>
 
-        <Shoreline />
         <BeachGrid />
         <LocationMap />
       </main>

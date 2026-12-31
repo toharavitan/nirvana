@@ -5,7 +5,7 @@ import { VillaShowcase, type ShowcaseVilla } from "@/components/sections/VillaSh
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
-import { image, villaGallery, type ImageKey } from "@/content/media";
+import { image, VILLA_02_LEAD, villaGallery, type ImageKey } from "@/content/media";
 import { fill, type Locale } from "@/i18n/config";
 import { Breadcrumbs } from "@/i18n/JsonLd";
 import { pageMetadata } from "@/i18n/metadata";
@@ -17,8 +17,9 @@ export function villasMetadata(locale: Locale): Metadata {
 }
 
 // A villa without its own photography yet (Villa 02) shows the shared house
-// set instead, led by its own cover image.
+// set instead, led by the one photo known to be its own, then its cover image.
 const SHARED_PHOTOS: ImageKey[] = [
+  "terrace-pool",
   "pool-villa-day",
   "bedroom-poolside",
   "pool-palapa",
@@ -42,13 +43,16 @@ export function VillasPage({ locale }: { locale: Locale }) {
       ...photo,
       alt: fill(villasPage.photoAlt, { name: villa.name, n: i + 1 }),
     }));
-    const photos =
-      own.length > 0
-        ? own
-        : [villa.image, ...SHARED_PHOTOS.filter((k) => k !== villa.image)].map((key) => {
-            const img = image(key);
-            return { ...img, alt: `${villa.name} — ${img.alt}` };
-          });
+    const shared = () =>
+      [villa.image, ...SHARED_PHOTOS.filter((k) => k !== villa.image)].map((key) => {
+        const img = image(key);
+        return { ...img, alt: `${villa.name} — ${img.alt}` };
+      });
+    const lead =
+      villa.slug === "villa-02"
+        ? [{ ...VILLA_02_LEAD, alt: fill(villasPage.photoAlt, { name: villa.name, n: 1 }) }]
+        : [];
+    const photos = own.length > 0 ? own : [...lead, ...shared()];
     return {
       slug: villa.slug,
       name: villa.name,

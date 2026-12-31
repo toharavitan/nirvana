@@ -191,7 +191,15 @@ export function SiteNav({ overHero = false }: {
         className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-teak"
       />
 
-      <div className="relative mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 px-5 sm:gap-x-4 py-4 sm:px-10 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8">
+      {/* Over the home page video the bar hangs a little below the top edge;
+          it rises to its usual place as it turns solid. */}
+      <div
+        className={`relative mx-auto grid max-w-[100rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 px-5 sm:gap-x-4 py-4 sm:px-10 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] lg:gap-x-8 ${
+          overHero && isHome
+            ? "transition-[padding] duration-500 motion-reduce:transition-none group-data-[solid=false]:pt-8 sm:group-data-[solid=false]:pt-12"
+            : ""
+        }`}
+      >
         {/* Links, left. The bar is a three-column grid whose side columns
             share the leftover space equally, so the logo sits dead centre. */}
         <nav className="col-start-1 row-start-1 hidden items-center gap-7 justify-self-start lg:flex xl:gap-9">

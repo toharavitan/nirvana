@@ -155,12 +155,36 @@ const VILLA_GALLERIES = new Map(
  * and so every other photo keeps its number.
  */
 const HIDDEN_PHOTOS: Record<string, number[]> = {
-  "villa-01": [4, 5],
+  "villa-01": [4, 5, 29], // 29 is Villa 2's: see VILLA_02_LEAD
+};
+
+/**
+ * Villa 2's living room, delivered among Villa 1's photos. The client moved it
+ * (Dec 2026) to lead Villa 2, which has no gallery of its own yet; the file
+ * keeps its place on disk so the gallery script's numbering still holds.
+ */
+export const VILLA_02_LEAD = {
+  src: "/images/villas/villa-01/29.webp",
+  width: 1620,
+  height: 1080,
+};
+
+/**
+ * The client's pick for each villa's preview — the photo its gallery opens on
+ * — by NN.webp number. The rest keep their order after it; a villa not listed
+ * opens on its first photo.
+ */
+const PREVIEW_PHOTO: Record<string, number> = {
+  "villa-01": 36,
+  "villa-03": 22,
+  "villa-04": 2,
+  "villa-05": 19,
+  "almendro": 44,
 };
 
 /**
  * The photographs for one villa, as delivered by the client and encoded by
- * `scripts/prepare-villa-galleries.mjs`, minus any in HIDDEN_PHOTOS. Alt text
+ * `scripts/prepare-villa-galleries.mjs`, minus any in HIDDEN_PHOTOS and led by its PREVIEW_PHOTO. Alt text
  * is generic per villa — the set is one villa's rooms, pool and terraces —
  * which is enough for assistive tech without a hand-written line per frame.
  * Returns [] for a villa with no gallery yet (e.g. Villa 02), so callers can
@@ -171,7 +195,10 @@ export function villaGallery(slug: string, label: string): SiteImage[] {
   if (!entry) return [];
 
   const hidden = new Set(HIDDEN_PHOTOS[slug] ?? []);
-  return entry.images.filter((_, i) => !hidden.has(i + 1)).map((img, i) => ({
+  const shown = entry.images.filter((_, i) => !hidden.has(i + 1));
+  const preview = shown.find((img) => img === entry.images[PREVIEW_PHOTO[slug] - 1]);
+  const ordered = preview ? [preview, ...shown.filter((img) => img !== preview)] : shown;
+  return ordered.map((img, i) => ({
     src: img.src,
     width: img.width,
     height: img.height,

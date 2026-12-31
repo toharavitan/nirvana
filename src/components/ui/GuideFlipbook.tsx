@@ -14,8 +14,8 @@ const GuideBook = dynamic(
 );
 
 /**
- * A trigger button that opens a flip-book (the concierge guide, the house
- * manual, …). The book is code-split and mounted only when opened, at the end
+ * A trigger button that opens a flip-book (the concierge guide).
+ * The book is code-split and mounted only when opened, at the end
  * of <body> so nothing around the trigger can trap or cover it. Every prop
  * other than the book's own is spread onto the trigger.
  */

@@ -236,7 +236,7 @@ export const es: Translation<typeof content> = {
     openBook: "Abrir el libro de concierge",
     contact: {
       headline: "Contacte a nuestro equipo de concierge",
-      body: "Cuéntenos qué tiene en mente o pídanos más información. Le ayudamos a planearlo.",
+      body: "Cuéntenos qué tiene en mente y nosotros nos encargamos de los detalles.",
       email: "Envíenos un correo",
       whatsapp: "Escríbanos por WhatsApp",
     },
@@ -266,10 +266,6 @@ export const es: Translation<typeof content> = {
   guide: {
     title: "Qué hacer durante su visita a Tamarindo",
     subtitle: "La guía de experiencias de Nirvana",
-  },
-
-  manual: {
-    title: "Manual de la casa",
   },
 
   moments: {
@@ -325,8 +321,6 @@ export const es: Translation<typeof content> = {
       whatsappMessage:
         "¡Hola! Nos encantaría la ayuda del Nirvana Concierge para planear " +
         "experiencias durante nuestra estadía.",
-      viewAndBook: "Ver y reservar",
-      openInBook: "{title}: ver y reservar en el libro de concierge",
       book: "Reservar {title}",
       bookMessage:
         "¡Hola! Nos gustaría reservar: {title}.\nFecha:\nNúmero de personas:",
@@ -389,8 +383,6 @@ export const es: Translation<typeof content> = {
       faq: "Preguntas frecuentes",
       terms: "Términos y condiciones",
       privacy: "Política de privacidad",
-      accessibility: "Accesibilidad",
-      houseManual: "Manual de la casa",
       contact: "Contacto",
       rights: "Todos los derechos reservados.",
       operatedBy: "Operado con orgullo por",
@@ -446,12 +438,6 @@ export const es: Translation<typeof content> = {
       description:
         "Cómo Nirvana Villas Tamarindo recopila, usa y protege la información " +
         "que usted comparte al consultar por una estadía.",
-    },
-    accessibility: {
-      title: "Accesibilidad",
-      description:
-        "Nuestro compromiso de mantener el sitio de Nirvana Villas Tamarindo " +
-        "accesible para todos, y cómo contactarnos si algo le dificulta el uso.",
     },
   },
 
@@ -599,7 +585,15 @@ export const es: Translation<typeof content> = {
       "Ducha exterior",
       "Parrilla de carbón",
       "Lavadora, secadora y detergente",
+      "Acceso para silla de ruedas",
     ],
+    accessibility: {
+      title: "Accesibilidad",
+      body:
+        "Acceso sin escalones y pasillos amplios para huéspedes con movilidad " +
+        "reducida. Contacte a nuestro equipo si tiene necesidades específicas de " +
+        "accesibilidad.",
+    },
     stayHere: "Hospédese aquí",
     photosLabel: "Fotos de {name}",
     previousPhoto: "Foto anterior de {name}",
@@ -761,11 +755,7 @@ export const es: Translation<typeof content> = {
   },
 
   terms: {
-    eyebrow: "Políticas para huéspedes",
     headline: "Términos y condiciones",
-    lead:
-      "Algunas reglas de la casa que mantienen cada villa, y cada estadía, tan " +
-      "tranquila y privada como debe ser.",
     sections: [
       {
         heading: "Horario de check-in / check-out",
@@ -857,163 +847,93 @@ export const es: Translation<typeof content> = {
           "cada baño.",
       },
     ],
-    closing:
-      "Gracias por ayudarnos a cuidar nuestras villas y por respetar la " +
-      "comodidad y la privacidad de todos en Nirvana Villas.",
   },
 
   privacy: {
     eyebrow: "Legal",
     headline: "Política de privacidad",
-    lead: "Qué recopilamos cuando consulta por una estadía y cómo lo cuidamos.",
+    lead:
+      "En Nirvana Villas Tamarindo respetamos su privacidad. Esta política " +
+      "explica cómo manejamos la información personal cuando usted visita " +
+      "nuestro sitio web, nos contacta, hace una reservación o se hospeda con " +
+      "nosotros.",
+    effectiveLabel: "Fecha de vigencia:",
     sections: [
-      {
-        // TODO(client): agregar el nombre legal de la empresa y el domicilio registrado.
-        heading: "Quiénes somos",
-        body:
-          "Nirvana Villas Tamarindo (“Nirvana”, “nosotros”) opera este sitio web " +
-          "para presentar nuestras villas y recibir solicitudes de reservación. " +
-          "Esta política explica qué información recopilamos y cómo la " +
-          "manejamos.",
-      },
       {
         heading: "Información que recopilamos",
         body:
-          "Cuando nos envía una solicitud de reservación, recopilamos los datos " +
-          "que usted ingresa en el formulario: su nombre, correo electrónico, la " +
-          "villa que le interesa, sus fechas de llegada y salida, el número de " +
-          "huéspedes y cualquier mensaje que agregue. No solicitamos datos de " +
-          "pago en este sitio web.",
+          "Recopilamos y conservamos su nombre, correo electrónico, número de " +
+          "teléfono, información de la reservación y del viaje, datos de los " +
+          "huéspedes, registros de pago y correspondencia. Cuando sea necesario, " +
+          "podemos solicitar una identificación o la información requerida para " +
+          "los servicios de concierge. Nuestro sitio web puede recopilar " +
+          "información técnica y de navegación. La información sobre menores debe " +
+          "ser proporcionada por un adulto autorizado. Los campos obligatorios se " +
+          "indican al momento de recopilar los datos; sin ellos, es posible que " +
+          "no podamos brindar el servicio solicitado. Los demás campos son " +
+          "opcionales.",
       },
       {
         heading: "Cómo usamos su información",
         body:
-          "Usamos estos datos únicamente para responder su consulta, verificar " +
-          "disponibilidad y ayudarle a organizar su estadía. No vendemos ni " +
-          "alquilamos su información personal a nadie.",
+          "Usamos su información para responder consultas, procesar reservaciones " +
+          "y pagos, coordinar estadías y servicios de concierge, atender a los " +
+          "huéspedes, mejorar nuestro sitio web, mantener la seguridad y cumplir " +
+          "obligaciones legales. Obtenemos su consentimiento expreso y " +
+          "documentado cuando se requiere. Las comunicaciones de mercadeo se " +
+          "envían solo con el permiso requerido; puede cancelar la suscripción en " +
+          "cualquier momento.",
       },
       {
-        heading: "Cómo se comparte",
+        heading: "Cómo compartimos su información",
         body:
-          "Las solicitudes llegan a nuestro propio equipo de reservaciones y " +
-          "concierge mediante una conexión segura. Compartimos su información " +
-          "con proveedores de servicios solo cuando es necesario para " +
-          "responderle y gestionar su estadía, y solo en la medida requerida.",
+          "Divulgamos la información pertinente únicamente a miembros autorizados " +
+          "del equipo, plataformas de reservación, proveedores de pago y de " +
+          "tecnología, proveedores de concierge solicitados, asesores " +
+          "profesionales o autoridades, según sea necesario y lo permita la ley. " +
+          "Los proveedores externos tienen sus propias políticas de privacidad.",
       },
       {
-        heading: "Servicios de terceros",
+        heading: "Seguridad y conservación de datos",
         body:
-          "Algunos enlaces y funciones lo llevan a servicios con sus propias " +
-          "políticas de privacidad: reservar en Airbnb, escribirnos por WhatsApp " +
-          "y la guía alojada en Google Drive. El sitio también usa Google Fonts " +
-          "para la tipografía y se sirve a través de nuestro proveedor de " +
-          "hosting. No controlamos cómo esos terceros procesan los datos en sus " +
-          "plataformas.",
+          "Aplicamos medidas técnicas y organizativas adecuadas y restringimos el " +
+          "acceso a personas autorizadas. Conservamos la información solo durante " +
+          "el tiempo necesario para los fines descritos y para cumplir las " +
+          "obligaciones legales, contables o de resolución de disputas aplicables.",
       },
       {
-        heading: "Cookies y analítica",
+        heading: "Cookies",
         body:
-          "Este sitio no usa cookies publicitarias ni de seguimiento entre " +
-          "sitios, y nuestra propia analítica de visitas no usa cookies. Su " +
+          "Nuestro sitio web puede usar cookies y tecnologías similares. Su " +
           "navegador puede guardar pequeñas preferencias necesarias para que el " +
           "sitio funcione, como su decisión sobre las cookies. El mapa " +
           "interactivo de ubicación lo ofrece Google Maps, que puede guardar sus " +
-          "propias cookies. Se lo preguntamos al llegar, y el mapa se carga solo " +
-          "únicamente si usted acepta. Puede cambiar su respuesta cuando quiera en " +
-          "“Preferencias de cookies”, al pie de cada página.",
+          "propias cookies; se carga solo únicamente si usted acepta. Puede " +
+          "cambiar su respuesta cuando quiera en “Preferencias de cookies”, al " +
+          "pie de cada página.",
       },
       {
-        // TODO(client): confirmar un plazo de conservación específico.
-        heading: "Conservación de datos",
+        heading: "Sus derechos de privacidad",
         body:
-          "Conservamos los datos de las solicitudes el tiempo necesario para " +
-          "responderle y llevar un registro de las reservaciones, y luego los " +
-          "eliminamos o anonimizamos.",
-      },
-      {
-        heading: "Sus derechos",
-        body:
-          "Puede solicitarnos acceder, corregir o eliminar la información " +
-          "personal que nos ha compartido. Escríbanos al correo de abajo y con " +
-          "gusto le ayudamos.",
-      },
-      {
-        heading: "Privacidad de menores",
-        body:
-          "Este sitio está dirigido a adultos que planean una estadía. No " +
-          "recopilamos intencionalmente información personal de menores.",
-      },
-      {
-        heading: "Cambios a esta política",
-        body:
-          "Podemos actualizar esta política de vez en cuando. Cualquier cambio se " +
-          "publicará en esta página.",
+          "Conforme a la Ley N.º 8968 de Costa Rica, usted puede solicitar el " +
+          "acceso, la corrección o la eliminación de su información personal " +
+          "cuando corresponda, retirar su consentimiento y ejercer sus derechos " +
+          "sobre la transferencia de datos. Las solicitudes cubiertas por la ley " +
+          "se resuelven gratuitamente en un plazo de cinco días hábiles desde su " +
+          "recepción. Puede contactar a la autoridad de protección de datos de " +
+          "Costa Rica (PRODHAB).",
       },
     ],
-    closing: "¿Preguntas sobre su privacidad? Escríbanos a",
-  },
-
-  accessibility: {
-    eyebrow: "Legal",
-    headline: "Accesibilidad",
-    lead:
-      "Cómo mantenemos este sitio accesible para todos, y cómo contactarnos si " +
-      "algo falla.",
-    figures: {
-      entranceAlt: "Una cinta métrica que muestra el ancho del umbral de la entrada de huéspedes",
-      entranceCaption: "Entrada de huéspedes de más de 81 cm de ancho",
-      pathAlt: "Un sendero pavimentado, iluminado y a nivel que lleva a la entrada de huéspedes",
-      pathCaption: "Un sendero iluminado y a nivel hasta la entrada",
+    contact: {
+      heading: "Contáctenos",
+      responsible:
+        "El responsable de nuestras bases de datos personales es Nirvana Villas " +
+        "Tamarindo, Calle Corona, Tamarindo, Guanacaste, Costa Rica.",
+      ask: "Para ejercer sus derechos o hacer una consulta, escriba a",
+      or: "o llame al",
+      updates:
+        "Podemos actualizar esta política; cualquier cambio se publicará en esta " +
+        "página.",
     },
-    sections: [
-      {
-        heading: "Nuestro compromiso",
-        body:
-          "Queremos que todas las personas puedan explorar nuestras villas y " +
-          "planear su estadía, sin importar el dispositivo o la tecnología de " +
-          "asistencia que usen. Buscamos cumplir el espíritu de las pautas WCAG " +
-          "2.1 AA y seguir mejorando.",
-      },
-      {
-        heading: "Lo que hemos hecho",
-        body:
-          "El sitio está construido con encabezados y secciones con sentido, se " +
-          "puede navegar con el teclado y las imágenes tienen texto alternativo " +
-          "descriptivo. Los colores se eligieron para un contraste legible, y el " +
-          "diseño se adapta a pantallas pequeñas y al zoom.",
-      },
-      {
-        heading: "Movimiento y animación",
-        body:
-          "Si su dispositivo está configurado para reducir el movimiento, el " +
-          "sitio lo respeta: las animaciones decorativas y las ligadas al " +
-          "desplazamiento se suavizan para que el contenido se mantenga quieto y " +
-          "tranquilo.",
-      },
-      {
-        heading: "Limitaciones conocidas",
-        body:
-          "Algunas funciones dependen de lo visual: la guía del concierge se " +
-          "presenta como un libro que se hojea, por eso incluimos al lado una " +
-          "versión en PDF, y algunas herramientas externas (como Airbnb) siguen " +
-          "sus propios estándares de accesibilidad cuando usted sale de nuestro " +
-          "sitio.",
-      },
-      {
-        heading: "¿Necesita ayuda?",
-        body:
-          "Si algo de este sitio le dificulta el uso, o prefiere planear una " +
-          "reservación de otra forma, contáctenos: con gusto le ayudamos por " +
-          "correo, teléfono o WhatsApp.",
-      },
-      {
-        heading: "Trabajo continuo",
-        body:
-          "La accesibilidad nunca está terminada. Revisamos el sitio a medida " +
-          "que lo ampliamos y agradecemos los comentarios que nos ayudan a " +
-          "mejorar.",
-      },
-    ],
-    closing: "Escríbanos a",
   },
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow, Headline, Lead } from "@/components/ui/Typography";
+import { Headline } from "@/components/ui/Typography";
 import { FloatingActions } from "@/components/ui/FloatingActions";
 import { SiteNav } from "@/components/ui/SiteNav";
 import { getContent } from "@/content";
@@ -30,13 +30,9 @@ export function TermsPage({ locale }: { locale: Locale }) {
       <main>
         <section className="relative overflow-hidden bg-bone pb-10 pt-32 text-center sm:pt-40">
           <Container width="default" className="relative z-10">
-            <Eyebrow className="justify-center">
-              {terms.eyebrow}
-            </Eyebrow>
-            <Headline as="h1" className="mt-6 text-ink">
+            <Headline as="h1" className="text-ink">
               {terms.headline}
             </Headline>
-            <Lead className="mx-auto mt-8 max-w-2xl">{terms.lead}</Lead>
           </Container>
         </section>
 
@@ -59,10 +55,6 @@ export function TermsPage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ol>
-
-            <p className="mt-16 border-t hairline pt-10 font-rector text-lg leading-relaxed text-ink">
-              {terms.closing}
-            </p>
           </Container>
         </section>
       </main>

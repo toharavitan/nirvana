@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  AirVent, Bath, Bed, BedDouble, BedSingle, Blinds, Car, Clock, CookingPot, Dices, Droplets,
+  Accessibility, AirVent, Bath, Bed, BedDouble, BedSingle, Blinds, Car, Clock, CookingPot, Dices, Droplets,
   Fan, Flame, GlassWater, Layers, MapPin, ScrollText, ShowerHead, SoapDispenserDroplet, Sofa, Tv, Users,
   Utensils, WashingMachine, WavesLadder, Wifi, type LucideIcon,
 } from "lucide-react";
@@ -92,6 +92,7 @@ const AMENITY_ICONS = [
   ShowerHead, // outdoor shower
   Flame, // BBQ
   WashingMachine,
+  Accessibility, // wheelchair access
 ];
 
 /** Thin line icon; decorative, since the words beside it say the same. */
@@ -163,8 +164,10 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
       id={villa.slug}
       className="villa-row grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-x-16"
     >
+      {/* On desktop the copy is centred in its column, between the page edge and
+          the photo; on phones and tablets it stays left-aligned. */}
       <div className={`lg:col-span-5 ${flipped ? "lg:order-2" : ""}`}>
-        <p className="flex items-center gap-3 font-sans text-[0.68rem] uppercase tracking-[0.24em] text-stone">
+        <p className="flex items-center gap-3 font-sans text-[0.68rem] uppercase tracking-[0.24em] text-stone lg:justify-center">
           {villa.number ? (
             <>
               <span className="text-ink">#{villa.number}</span>
@@ -173,10 +176,10 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
           ) : null}
           {t.rowEyebrow[villa.collection]}
         </p>
-        <h2 className="mt-5 font-rector text-5xl leading-none text-ink sm:text-6xl">
+        <h2 className="mt-5 font-rector text-5xl leading-none text-ink sm:text-6xl lg:text-center">
           {villa.name}
         </h2>
-        <ul className="mt-6 grid w-fit grid-cols-2 gap-x-10 gap-y-3 font-sans text-sm font-light text-clay">
+        <ul className="mt-6 grid w-fit grid-cols-2 gap-x-10 gap-y-3 font-sans text-sm font-light text-clay lg:mx-auto">
           {fill(t.facts, { guests: villa.guests })
             .split(" · ")
             .map((fact, i) => (
@@ -187,14 +190,14 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
             ))}
         </ul>
 
-        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+        <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 lg:justify-center">
           {button("know", t.thingsToKnow)}
           {button("amenities", t.viewAmenities)}
         </div>
 
         {panel(
           "know",
-          <div className="max-w-lg pt-6">
+          <div className="max-w-lg pt-6 lg:mx-auto">
             <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {t.know.map((group, i) => (
                 <div key={group.title} data-item className="invisible border-t hairline pt-3">
@@ -222,21 +225,29 @@ function VillaRow({ villa, flipped }: { villa: ShowcaseVilla; flipped: boolean }
 
         {panel(
           "amenities",
-          <ul className="grid max-w-lg gap-x-8 gap-y-3 pt-6 sm:grid-cols-2">
-            {t.amenities.map((item, i) => (
-              <li
-                key={item}
-                data-item
-                className="invisible flex items-start gap-3 border-t hairline pt-3 font-sans text-sm font-light text-clay"
-              >
-                <Icon icon={AMENITY_ICONS[i]} className="mt-px" />
-                <span>{fill(item, { guests: villa.guests })}</span>
-              </li>
-            ))}
-          </ul>,
+          <div className="max-w-lg pt-6 lg:mx-auto">
+            <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {t.amenities.map((item, i) => (
+                <li
+                  key={item}
+                  data-item
+                  className="invisible flex items-start gap-3 border-t hairline pt-3 font-sans text-sm font-light text-clay"
+                >
+                  <Icon icon={AMENITY_ICONS[i]} className="mt-px" />
+                  <span>{fill(item, { guests: villa.guests })}</span>
+                </li>
+              ))}
+            </ul>
+            <div data-item className="invisible mt-6 border-t hairline pt-5">
+              <h3 className="font-rector text-lg text-ink">{t.accessibility.title}</h3>
+              <p className="mt-1.5 font-sans text-sm font-light leading-relaxed text-clay text-pretty">
+                {t.accessibility.body}
+              </p>
+            </div>
+          </div>,
         )}
 
-        <div className="mt-10">
+        <div className="mt-10 lg:text-center">
           {/* Booking goes through Airbnb while the reservation page is off. */}
           <a
             href={site.contact.airbnb}

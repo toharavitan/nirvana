@@ -16,7 +16,6 @@ const PAGES: { path: string; priority: number; images?: string[] }[] = [
   { path: "/faq", priority: 0.6 },
   { path: "/terms", priority: 0.3 },
   { path: "/privacy", priority: 0.3 },
-  { path: "/accessibility", priority: 0.3 },
 ];
 
 /**

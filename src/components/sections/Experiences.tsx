@@ -8,7 +8,6 @@ import { Container } from "@/components/ui/Container";
 import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
 import { Headline, Lead } from "@/components/ui/Typography";
 import { useGuideBookings } from "@/components/ui/useGuideBookings";
-import { fill } from "@/i18n/config";
 import { useContent } from "@/i18n/LocaleProvider";
 
 import guachipelin from "@/assets/concierge/guachipelin.webp";
@@ -68,32 +67,20 @@ const OUTLINE_BUTTON = `${BUTTON} border-ink hover:bg-ink hover:text-bone`;
 
 type Activity = { image: string; page: number; title: string; body: string; includes: string };
 
-/** An activity's picture. Clicking it opens the concierge book on its page. */
+/** An activity's picture: decorative, since the words beside it name the activity. */
 function Photo({ activity, sizes, className }: { activity: Activity; sizes: string; className: string }) {
-  const { guide, ui } = useContent();
-  const bookings = useGuideBookings();
   const { src, position } = PHOTOS[activity.image];
   return (
-    <GuideFlipbook
-      book={guide}
-      page={activity.page}
-      bookings={bookings}
-      aria-haspopup="dialog"
-      aria-label={fill(ui.experiences.openInBook, { title: activity.title })}
-      className={`relative block w-full cursor-pointer overflow-hidden outline-offset-4 ${className}`}
-    >
+    <div className={`relative w-full overflow-hidden ${className}`}>
       <Image
         src={src}
         alt=""
         fill
         sizes={sizes}
         style={{ objectPosition: position }}
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+        className="object-cover"
       />
-      <span className="absolute bottom-3 left-3 bg-bone px-4 py-2 font-sans text-[0.8rem] text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-bone">
-        {ui.experiences.viewAndBook}
-      </span>
-    </GuideFlipbook>
+    </div>
   );
 }
 
@@ -121,7 +108,7 @@ function Details({ activity, large = false }: { activity: Activity; large?: bool
 
 function Card({ activity, sizes }: { activity: Activity; sizes: string }) {
   return (
-    <li className="group">
+    <li>
       <Photo activity={activity} sizes={sizes} className="mb-4 aspect-[4/3]" />
       <Details activity={activity} />
     </li>
@@ -131,7 +118,8 @@ function Card({ activity, sizes }: { activity: Activity; sizes: string }) {
 /**
  * The concierge page: a full-screen arrival, then what to do in four chapters,
  * each led by one large picture with the rest as cards, and the invitation to
- * write. Every picture opens the concierge book on its page, to book there. No prices, at the client's request.
+ * write. The concierge book opens from the button at the top; the pictures
+ * don't link to it. No prices, at the client's request.
  */
 export function Experiences() {
   const { experiences: t, guide, site, ui } = useContent();
@@ -192,7 +180,7 @@ export function Experiences() {
         <section id={water.id} className="scroll-mt-20 py-14 sm:py-20">
           <Container width="wide">
             <Headline>{water.title}</Headline>
-            <div className="group mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
               <Photo
                 activity={pick(water.lead)}
                 sizes="(max-width: 1024px) 100vw, 62rem"
@@ -213,7 +201,7 @@ export function Experiences() {
         <section id={land.id} className="scroll-mt-20 bg-sand py-14 sm:py-20">
           <Container width="wide">
             <Headline>{land.title}</Headline>
-            <div className="group mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="mt-7 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
               <Photo
                 activity={pick(land.lead)}
                 sizes="(max-width: 1024px) 100vw, 62rem"
@@ -236,7 +224,7 @@ export function Experiences() {
           <Container width="wide">
             <Headline>{dayTrips.title}</Headline>
             <div className="mt-7 grid gap-12 lg:grid-cols-12 lg:gap-10">
-              <div className="group self-start lg:sticky lg:top-28 lg:col-span-5">
+              <div className="self-start lg:sticky lg:top-28 lg:col-span-5">
                 <Photo
                   activity={pick(dayTrips.lead)}
                   sizes="(max-width: 1024px) 100vw, 38rem"

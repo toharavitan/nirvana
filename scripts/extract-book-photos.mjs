@@ -4,7 +4,10 @@
  * house manual (public/manual). Each box is a text-free region of its page,
  * located by eye — re-check them if either book is re-exported.
  *
- * Run with `node scripts/extract-book-photos.mjs`. Safe to re-run.
+ * The manual was taken off the site (Dec 2026), so restore public/manual from
+ * git history before re-running; the cropped photos are already saved.
+ *
+ * Run with `node scripts/extract-book-photos.mjs`.
  */
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";

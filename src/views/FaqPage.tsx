@@ -69,8 +69,8 @@ export function FaqPage({ locale }: { locale: Locale }) {
                   key={item.q}
                   className="grid gap-x-10 gap-y-3 border-t hairline pt-6 sm:grid-cols-12"
                 >
-                  <div className="flex gap-4 sm:col-span-5">
-                    <h2 className="font-sans text-[0.95rem] font-semibold text-ink">
+                  <div className="flex items-baseline gap-4 sm:col-span-5">
+                    <h2 className="font-rector text-xl text-ink">
                       {item.q}
                     </h2>
                   </div>

@@ -10,6 +10,8 @@ import type { Locale } from "@/i18n/config";
 import { Breadcrumbs } from "@/i18n/JsonLd";
 import { pageMetadata } from "@/i18n/metadata";
 
+const LINK =
+  "text-teak underline decoration-teak/30 underline-offset-4 transition-colors hover:text-ink";
 
 export function privacyMetadata(locale: Locale): Metadata {
   const { meta } = getContent(locale);
@@ -17,8 +19,8 @@ export function privacyMetadata(locale: Locale): Metadata {
 }
 
 /**
- * Privacy policy. Written to this site's actual data flow (the reservation
- * enquiry form), with TODO(client) markers where a legal specific is needed.
+ * Privacy policy — the client's text, with TODO(client) markers in
+ * content/site.ts where their document still has a blank to fill.
  */
 export function PrivacyPage({ locale }: { locale: Locale }) {
   const { meta, privacy, site } = getContent(locale);
@@ -36,6 +38,11 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
               {privacy.headline}
             </Headline>
             <Lead className="mt-8 max-w-2xl">{privacy.lead}</Lead>
+            {privacy.effectiveDate ? (
+              <p className="mt-6 font-sans text-sm font-light text-clay">
+                {privacy.effectiveLabel} {privacy.effectiveDate}
+              </p>
+            ) : null}
           </Container>
         </section>
 
@@ -57,18 +64,23 @@ export function PrivacyPage({ locale }: { locale: Locale }) {
                   </p>
                 </li>
               ))}
+              <li className="grid gap-x-10 gap-y-3 border-t hairline pt-6 sm:grid-cols-12">
+                <div className="flex items-baseline gap-4 sm:col-span-5">
+                  <h2 className="font-rector text-xl text-ink">{privacy.contact.heading}</h2>
+                </div>
+                <p className="font-sans text-[0.95rem] font-light leading-relaxed text-clay text-pretty sm:col-span-7">
+                  {privacy.contact.responsible} {privacy.contact.ask}{" "}
+                  <a href={`mailto:${site.contact.email}`} className={LINK}>
+                    {site.contact.email}
+                  </a>{" "}
+                  {privacy.contact.or}{" "}
+                  <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={`${LINK} whitespace-nowrap`}>
+                    {site.contact.phone}
+                  </a>
+                  . {privacy.contact.updates}
+                </p>
+              </li>
             </ol>
-
-            <p className="mt-16 border-t hairline pt-10 font-sans text-[0.95rem] font-light leading-relaxed text-clay">
-              {privacy.closing}{" "}
-              <a
-                href={`mailto:${site.contact.email}`}
-                className="text-teak underline decoration-teak/30 underline-offset-4 transition-colors hover:text-ink"
-              >
-                {site.contact.email}
-              </a>
-              .
-            </p>
           </Container>
         </section>
       </main>

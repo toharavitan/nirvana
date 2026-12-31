@@ -59,8 +59,9 @@ export const site = {
   },
 
   contact: {
-    // Confirmed with the client (website brief, Nov 2026).
-    email: "stay@nirvanavillastamarindo.com",
+    // Email is interim (Dec 2026); the brief gave stay@nirvanavillastamarindo.com.
+    // The rest is confirmed with the client (website brief, Nov 2026).
+    email: "Nirvanatamarindo@gmail.com",
     phone: "+506 8506 2238",
     whatsapp: "+50685062238",
     airbnb: "https://www.airbnb.com/rooms/53234685",
@@ -416,7 +417,7 @@ export const experiences = {
   openBook: "Open the concierge book",
   contact: {
     headline: "Contact our concierge team",
-    body: "Tell us what you have in mind, or ask us for more information. We'll help you plan it.",
+    body: "Let us know what you have in mind, and we'll take care of the details.",
     email: "Email us",
     whatsapp: "Write on WhatsApp",
   },
@@ -594,17 +595,6 @@ export const guide = {
     "https://drive.google.com/file/d/1FRC7_vWeAnR_i_WGnuQRmMNzwUToxPnx/view",
 } as const;
 
-// The House Manual, shown on-site as the same page-flip book. Pages live in
-// /public/manual as page-01.webp … page-NN.webp; the download link points at
-// the original PDF in /public/pdfs.
-export const manual = {
-  title: "House Manual",
-  subtitle: "Nirvana Villas Tamarindo",
-  pageCount: 28,
-  pathBase: "/manual/page-",
-  downloadUrl: "/pdfs/nirvana-house-manual.pdf",
-} as const;
-
 // ---------------------------------------------------------------------------
 // The individual villas
 //
@@ -619,7 +609,7 @@ export const manual = {
 // ---------------------------------------------------------------------------
 export const villas = [
   { slug: "villa-01", label: "Villa 1", name: "Villa 1", number: "1", collection: "nirvana", image: "pool-villa-day", guests: 6 },
-  { slug: "villa-02", label: "Villa 2", name: "Villa 2", number: "2", collection: "nirvana", image: "terrace-pool", guests: 6 },
+  { slug: "villa-02", label: "Villa 2", name: "Villa 2", number: "2", collection: "nirvana", image: "living-dining", guests: 6 },
   { slug: "villa-03", label: "Villa 3", name: "Villa 3", number: "3", collection: "nirvana", image: "bedroom-poolside", guests: 6 },
   { slug: "villa-04", label: "Villa 4", name: "Villa 4", number: "4", collection: "nirvana", image: "indoor-outdoor", guests: 6 },
   { slug: "villa-05", label: "Villa 5", name: "Villa 5", number: "5", collection: "nirvana", image: "pool-palapa", guests: 6 },
@@ -698,8 +688,6 @@ export const ui = {
   experiences: {
     whatsappMessage:
       "Hello! We'd love the Nirvana Concierge's help planning experiences for our stay.",
-    viewAndBook: "View and book",
-    openInBook: "{title}: view and book in the concierge book",
     book: "Book {title}",
     bookMessage:
       "Hello! We'd like to book: {title}.\nDate:\nNumber of people:",
@@ -763,8 +751,6 @@ export const ui = {
     faq: "FAQ",
     terms: "Terms & Conditions",
     privacy: "Privacy Policy",
-    accessibility: "Accessibility",
-    houseManual: "House Manual",
     contact: "Contact",
     rights: "All rights reserved.",
     operatedBy: "Proudly operated by",
@@ -823,12 +809,6 @@ export const meta = {
     description:
       "How Nirvana Villas Tamarindo collects, uses and protects the information " +
       "you share when enquiring about a stay.",
-  },
-  accessibility: {
-    title: "Accessibility",
-    description:
-      "Our commitment to keeping the Nirvana Villas Tamarindo website usable for " +
-      "everyone, and how to reach us if something gets in your way.",
   },
 } as const;
 
@@ -1010,7 +990,16 @@ export const villasPage = {
     "Outdoor shower",
     "Charcoal BBQ",
     "Washer, dryer & laundry detergent",
+    "Wheelchair access",
   ],
+  // Shown under the amenities list. Not "fully accessible": bathrooms, showers
+  // and pool entry haven't been confirmed with the client.
+  accessibility: {
+    title: "Accessibility",
+    body:
+      "Step-free access and spacious passageways for guests with mobility needs. " +
+      "Please contact our team for specific accessibility requirements.",
+  },
   stayHere: "Stay here",
   photosLabel: "{name} photos",
   previousPhoto: "Previous {name} photo",
@@ -1182,11 +1171,7 @@ export const faq = {
 // Legal pages
 // ---------------------------------------------------------------------------
 export const terms = {
-  eyebrow: "Guest policies",
   headline: "Terms and Conditions",
-  lead:
-    "A few house rules that keep every villa — and every stay — as peaceful and " +
-    "private as it should be.",
   // The client's terms, from their website brief.
   // TODO(client): "Standard payment" is still to be written — add it here as
   // the first section once the client sends it.
@@ -1277,154 +1262,95 @@ export const terms = {
         "each bathroom.",
     },
   ],
-  closing:
-    "Thank you for helping us care for our villas and for respecting the comfort " +
-    "and privacy of everyone at Nirvana Villas.",
 } as const;
 
 export const privacy = {
+  // The client's policy (Dec 2026). Still blank in their document, so left out
+  // here rather than guessed:
+  // TODO(client): effective date — shown under the introduction once set.
+  // TODO(client): payment provider, card-data handling, overseas processing.
+  // TODO(client): actual retention periods.
+  // TODO(client): registered legal name and full business address.
   eyebrow: "Legal",
   headline: "Privacy Policy",
-  lead: "What we collect when you enquire about a stay, and how we look after it.",
+  lead:
+    "At Nirvana Villas Tamarindo, we respect your privacy. This policy explains " +
+    "how we handle personal information when you visit our website, contact us, " +
+    "make a reservation or stay with us.",
+  effectiveLabel: "Effective date:",
+  effectiveDate: "" as string,
   sections: [
     {
-      // TODO(client): add the legal entity name and registered address.
-      heading: "Who we are",
+      heading: "Information We Collect",
       body:
-        "Nirvana Villas Tamarindo (“Nirvana”, “we”, “us”) operates this website " +
-        "to present our villas and to receive reservation enquiries. This policy " +
-        "explains what information we collect and how we handle it.",
+        "We collect and maintain your name, email, phone number, reservation and " +
+        "travel information, guest details, payment records and correspondence. " +
+        "Where required, we may request identification or information needed for " +
+        "concierge services. Our website may collect technical and browsing " +
+        "information. Information about minors should be provided by an " +
+        "authorized adult. Required fields are identified at collection; without " +
+        "them, we may be unable to provide the requested service. Other fields " +
+        "are optional.",
     },
     {
-      heading: "Information we collect",
+      heading: "How We Use Your Information",
       body:
-        "When you send a reservation enquiry we collect the details you provide " +
-        "in the form: your name, email address, the villa you're interested in, " +
-        "your arrival and departure dates, the number of guests, and any message " +
-        "you add. We do not ask for payment details on this website.",
+        "We use your information to respond to inquiries, process reservations " +
+        "and payments, coordinate stays and concierge services, provide guest " +
+        "support, improve our website, maintain security and meet legal " +
+        "obligations. We obtain express, documented consent where required. " +
+        "Marketing communications are sent only with the required permission; " +
+        "you may unsubscribe at any time.",
     },
     {
-      heading: "How we use your information",
+      heading: "Sharing Your Information",
       body:
-        "We use these details only to respond to your enquiry, check " +
-        "availability, and help arrange your stay. We do not sell or rent your " +
-        "personal information to anyone.",
+        "We disclose relevant information only to authorized team members, " +
+        "booking platforms, payment and technology providers, requested " +
+        "concierge providers, professional advisers or authorities as necessary " +
+        "and permitted by law. External providers have their own privacy policies.",
     },
     {
-      heading: "How it's shared",
+      heading: "Data Security & Retention",
       body:
-        "Enquiries are delivered to our own booking and concierge team through a " +
-        "secured connection. We share your information with service providers " +
-        "only as needed to respond to you and manage your stay, and only to the " +
-        "extent required to do so.",
+        "We use appropriate technical and organizational safeguards and restrict " +
+        "access to authorized persons. We retain information only as needed for " +
+        "the purposes described above and applicable legal, accounting or " +
+        "dispute-resolution obligations.",
     },
     {
-      heading: "Third-party services",
+      // The client's text points to a separate Cookie Policy, which the site
+      // doesn't have; the details are given here instead.
+      heading: "Cookies",
       body:
-        "Some links and features take you to services with their own privacy " +
-        "policies — booking on Airbnb, messaging us on WhatsApp, and the guide " +
-        "hosted on Google Drive. The site also uses Google Fonts for typography " +
-        "and is served through our hosting provider. We don't control how those " +
-        "third parties process data on their platforms.",
+        "Our website may use cookies and similar technologies. Your browser may " +
+        "store small preferences needed for the site to work, such as your " +
+        "cookie choice. The interactive location map is provided by Google Maps, " +
+        "which may set Google's own cookies; it loads by itself only if you " +
+        "accept. You can change your answer at any time with “Cookie settings” " +
+        "at the foot of every page.",
     },
     {
-      heading: "Cookies & analytics",
+      heading: "Your Privacy Rights",
       body:
-        "This website does not set advertising or cross-site tracking cookies, " +
-        "and our own visitor analytics are cookieless. Your browser may store " +
-        "small preferences needed for the site to work, such as your cookie " +
-        "choice. The interactive location map is provided by Google Maps, which " +
-        "may set Google's own cookies. We ask when you arrive, and the map loads " +
-        "by itself only if you accept. You can change your answer at any time " +
-        "with “Cookie settings” at the foot of every page.",
-    },
-    {
-      // TODO(client): confirm a specific retention period.
-      heading: "Data retention",
-      body:
-        "We keep enquiry details for as long as needed to respond to you and to " +
-        "keep a record of bookings, then delete or anonymise them.",
-    },
-    {
-      heading: "Your rights",
-      body:
-        "You may ask us to access, correct, or delete the personal information " +
-        "you've shared with us. Contact us at the email below and we'll help.",
-    },
-    {
-      heading: "Children's privacy",
-      body:
-        "This website is intended for adults planning a stay. We do not knowingly " +
-        "collect personal information from children.",
-    },
-    {
-      heading: "Changes to this policy",
-      body:
-        "We may update this policy from time to time. Any changes will be posted " +
-        "on this page.",
+        "Under Costa Rica's Law No. 8968, you may request access to, correction " +
+        "or deletion of your personal information where applicable, withdraw " +
+        "consent, and exercise your rights concerning data transfers. Requests " +
+        "covered by the law are resolved free of charge within five business " +
+        "days of receipt. You may contact Costa Rica's data protection authority " +
+        "(PRODHAB).",
     },
   ],
-  // The email address follows this line.
-  closing: "Questions about your privacy? Write to us at",
-} as const;
-
-export const accessibility = {
-  eyebrow: "Legal",
-  headline: "Accessibility",
-  lead: "Keeping this site usable for everyone — and how to reach us if it falls short.",
-  figures: {
-    entranceAlt: "A tape measure showing the width of the guest entrance threshold",
-    entranceCaption: "Guest entrance wider than 32 inches",
-    pathAlt: "A lit, level paved path leading to the guest entrance",
-    pathCaption: "A lit, level path to the guest entrance",
+  // The email and phone are placed between `ask`, `or` and `updates`.
+  contact: {
+    heading: "Contact Us",
+    responsible:
+      "The party responsible for our personal data records is Nirvana Villas " +
+      "Tamarindo, Corona St, Tamarindo, Guanacaste, Costa Rica.",
+    ask: "To exercise your rights or ask a question, contact",
+    or: "or",
+    updates: "We may update this policy; any changes will be posted on this page.",
   },
-  sections: [
-    {
-      heading: "Our commitment",
-      body:
-        "We want everyone to be able to explore our villas and plan a stay, " +
-        "whatever device or assistive technology they use. We aim to meet the " +
-        "spirit of the WCAG 2.1 AA guidelines and to keep improving.",
-    },
-    {
-      heading: "What we've done",
-      body:
-        "The site is built with meaningful headings and landmarks, is navigable " +
-        "by keyboard, and gives images descriptive alternative text. Colours are " +
-        "chosen for readable contrast, and the layout adapts to small screens " +
-        "and to zooming in.",
-    },
-    {
-      heading: "Motion & animation",
-      body:
-        "If your device is set to reduce motion, the site honours that — " +
-        "scroll-driven and decorative animations are eased off so the content " +
-        "stays calm and still.",
-    },
-    {
-      heading: "Known limitations",
-      body:
-        "A few features rely on visuals: the concierge guide is presented as a " +
-        "page-turning book, so a plain PDF version is linked alongside it, and " +
-        "some external tools (such as Airbnb) follow their own accessibility " +
-        "standards once you leave our site.",
-    },
-    {
-      heading: "Need a hand?",
-      body:
-        "If anything on this site gets in your way, or you'd like help planning " +
-        "a reservation another way, please contact us — we're glad to assist by " +
-        "email, phone or WhatsApp.",
-    },
-    {
-      heading: "Ongoing work",
-      body:
-        "Accessibility is never finished. We review the site as we add to it and " +
-        "welcome feedback that helps us do better.",
-    },
-  ],
-  // The email address follows this line.
-  closing: "Reach us at",
 } as const;
 
 /**
@@ -1445,7 +1371,6 @@ export const content = {
   experiences,
   reviews,
   guide,
-  manual,
   villas,
   moments,
   shoreline,
@@ -1458,5 +1383,4 @@ export const content = {
   faq,
   terms,
   privacy,
-  accessibility,
 } as const;

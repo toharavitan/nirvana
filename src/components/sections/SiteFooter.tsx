@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/Container";
 import { CookieSettings } from "@/components/ui/CookieSettings";
-import { GuideFlipbook } from "@/components/ui/GuideFlipbook";
 import { getContent } from "@/content";
 import { localePath, type Locale } from "@/i18n/config";
 
@@ -24,7 +23,7 @@ function Address({ lines }: { lines: readonly string[] }) {
 
 /** The two houses and where they are, the essential links, and how to reach us. */
 export function SiteFooter({ locale }: { locale: Locale }) {
-  const { footerBrands, manual, site, ui, villas } = getContent(locale);
+  const { footerBrands, site, ui, villas } = getContent(locale);
   const t = ui.footer;
   const almendro = villas.find((v) => v.collection === "almendro")?.name ?? "Almendro";
   const to = (path: string) => localePath(locale, path);
@@ -41,7 +40,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Address lines={footerBrands.nirvana} />
             </div>
             <div>
-              <div className="flex h-24 items-end">
+              <div className="flex h-24 items-center">
                 <Image src={almendroLogo} alt={almendro} className="h-6 w-auto" />
               </div>
               <Address lines={footerBrands.almendro} />
@@ -57,7 +56,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 { label: t.faq, href: to("/faq") },
                 { label: t.terms, href: to("/terms") },
                 { label: t.privacy, href: to("/privacy") },
-                { label: t.accessibility, href: to("/accessibility") },
               ].map((page) => (
                 <li key={page.href}>
                   <a
@@ -68,15 +66,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                   </a>
                 </li>
               ))}
-              <li>
-                {/* Opens the House Manual as an on-site flip-book. */}
-                <GuideFlipbook
-                  book={manual}
-                  className="w-fit cursor-pointer text-left transition-colors hover:text-bone"
-                >
-                  {t.houseManual}
-                </GuideFlipbook>
-              </li>
               <li>
                 <CookieSettings className="w-fit cursor-pointer text-left transition-colors hover:text-bone" />
               </li>
